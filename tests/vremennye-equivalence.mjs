@@ -27,7 +27,8 @@ const ctx = {
 };
 vm.createContext(ctx);
 mk('catSel').value = 'A1'; mk('subSel').value = 'A1'; mk('partSel').value = '0';
-vm.runInContext(code, ctx);
+// сравниваем именно расчёт страницы (локальный): режим server/shadow в тесте отключаем
+vm.runInContext(code.replace(/const CALC_MODE = '[a-z]+'/, "const CALC_MODE = 'local'"), ctx);
 
 const clean = o => JSON.parse(JSON.stringify(o)); // как после JSON-передачи
 const ids = vm.runInContext('CATS.flatMap(g => g.items.map(c => c.id))', ctx);
