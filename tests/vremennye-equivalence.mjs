@@ -21,7 +21,9 @@ const mk = (id) => els[id] || (els[id] = {
 const ctx = {
   document: { getElementById: mk, addEventListener() {}, querySelectorAll() { return []; } },
   localStorage: { getItem() { return null; }, setItem() {} },
-  navigator: {}, window: {}, console, Blob: class {}, URL: {}, setTimeout,
+  navigator: {}, window: {}, console, Blob: class {}, URL: {},
+  // таймеры и сеть заглушены: режим сверки страницы (shadow) в тесте не должен реально ходить на сервер
+  setTimeout: () => 0, clearTimeout() {}, fetch: () => Promise.reject(new Error('no network in test')), AbortController: class { constructor() { this.signal = {}; } abort() {} },
 };
 vm.createContext(ctx);
 mk('catSel').value = 'A1'; mk('subSel').value = 'A1'; mk('partSel').value = '0';
