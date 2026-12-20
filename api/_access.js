@@ -22,7 +22,10 @@ export async function getAccess(req) {
   const hit = cache.get(token);
   if (hit && hit.until > Date.now()) return { level: levelFor(hit.user), user: hit.user };
   let user = null;
-  try { user = await verifyFirebaseToken(req); } catch (e) { user = null; }
+  try {
+    // проверка не должна зависать: не ответил Firebase за 4 с — считаем гостем (расчёт всё равно выполнится)
+    user = await Promise.race([verifyFirebaseToken(req), new Promise(r => setTimeout(() => r(null), 4000))]);
+  } catch (e) { user = null; }
   if (!user) return { level: 'guest', user: null };            // недействительный токен = гость
   if (cache.size > 500) cache.clear();
   cache.set(token, { user, until: Date.now() + TTL_MS });

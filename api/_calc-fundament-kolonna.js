@@ -44,7 +44,7 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!isAllowedOrigin(req)) return res.status(403).json({ error: 'Forbidden' });
-  const rl = checkRateLimit(req, { limit: 120, windowMs: 60_000 });
+  const rl = checkRateLimit(req, { limit: 400, windowMs: 60_000 });
   if (!rl.ok) { res.setHeader('Retry-After', String(rl.retryAfter)); return res.status(429).json({ error: 'Слишком много запросов' }); }
 
   try {
