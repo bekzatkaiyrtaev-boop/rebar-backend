@@ -1,7 +1,20 @@
 {
   "rewrites": [
-    { "source": "/api/calc-vremennye", "destination": "/api/calc?calc=vremennye" },
-    { "source": "/api/calc-lentochny", "destination": "/api/calc?calc=lentochny" },
-    { "source": "/api/calc-fundament-kolonna", "destination": "/api/calc?calc=fundament-kolonna" }
+    {
+      "source": "/api/calc-vremennye",
+      "destination": "/api/calc?calc=vremennye"
+    },
+    {
+      "source": "/api/calc-lentochny",
+      "destination": "/api/calc?calc=lentochny"
+    },
+    {
+      "source": "/api/calc-fundament-kolonna",
+      "destination": "/api/calc?calc=fundament-kolonna"
+    },
+    {
+      "source": "/api/calc-raschet-kolonny",
+      "destination": "/api/calc?calc=raschet-kolonny"
+    }
   ]
 }

@@ -6,12 +6,14 @@
 import vremennye from './_calc-vremennye.js';
 import lentochny from './_calc-lentochny.js';
 import fundamentKolonna from './_calc-fundament-kolonna.js';
+import raschetKolonny from './_calc-raschet-kolonny.js';
 import { applyCors } from './_cors.js';
 
 const CALCS = {
   'vremennye': vremennye,
   'lentochny': lentochny,
   'fundament-kolonna': fundamentKolonna,
+  'raschet-kolonny': raschetKolonny,
 };
 
 export default async function handler(req, res) {
