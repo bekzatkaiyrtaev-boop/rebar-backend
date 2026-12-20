@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расчёт монолитной колонны — PSD PRO</title>
+<meta name="description" content="Проверка сжато-изгибаемого железобетонного элемента (монолитной колонны): гибкость, эффекты второго рода методом номинальной кривизны, несущая способность сечения при одноосном и двухосном изгибе, детализация армирования по СП РК EN 1992-1-1.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSD PRO">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Расчёт монолитной колонны — PSD PRO">
+<meta property="og:description" content="Проверка сжато-изгибаемого железобетонного элемента: гибкость, эффекты второго рода, несущая способность сечения при одноосном и двухосном изгибе.">
+<meta property="og:url" content="https://www.psdpro.kz/raschet-kolonny.html">
+<meta property="og:image" content="https://www.psdpro.kz/icons/Shapka.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg:       #0f1117;
+  --surface:  #1a1d27;
+  --surface2: #22263a;
+  --border:   #2e3347;
+  --accent:   #2f7dfa;
+  --green:    #7dd3a8;
+  --warn:     #f4b942;
+  --red:      #ef4444;
+  --text:     #d6daf0;
+  --muted:    #6b7099;
+  --mono:     'JetBrains Mono','Courier New',monospace;
+  --sans:     'Inter','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;padding:24px 16px 48px;}
+.page-wrap{max-width:1100px;margin:0 auto;}
+
+.page-title{text-align:center;margin-bottom:6px;font-size:22px;font-weight:700;color:#fff;}
+.page-sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;}
+.page-sub .ref{font-family:var(--mono);color:var(--accent);}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;}
+.card-header{background:var(--surface2);padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.card-header .title{font-size:13px;font-weight:700;color:#fff;}
+.card-header .ref{font-family:var(--mono);font-size:10.5px;color:var(--accent);opacity:.85;}
+.card-body{padding:14px 16px;}
+
+table.input-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.input-table td{padding:7px 16px;border-bottom:1px solid var(--border);vertical-align:middle;}
+table.input-table tr:last-child td{border-bottom:none;}
+table.input-table td.it-label{color:var(--muted);font-size:13px;font-weight:600;padding-right:16px;width:62%;}
+table.input-table td.it-value{width:38%;text-align:right;}
+table.input-table td.it-value input,table.input-table td.it-value select{
+  width:100%;text-align:right;background:transparent;border:1px solid transparent;border-radius:6px;
+  color:var(--text);font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:6px 10px;outline:none;transition:background .15s,border-color .15s;
+}
+table.input-table td.it-value input::placeholder{color:var(--text);opacity:.65;}
+table.input-table td.it-value input:hover,table.input-table td.it-value select:hover{background:var(--surface2);border-color:var(--border);}
+table.input-table td.it-value input:focus,table.input-table td.it-value select:focus{background:var(--surface2);border-color:var(--accent);}
+table.input-table td.it-value input.invalid{background:rgba(239,68,68,.08);border-color:var(--red);}
+table.input-table td.it-note{font-size:10.5px;color:var(--muted);padding-top:0;}
+
+.grid-caption{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--accent);opacity:.8;margin:14px 16px 6px;}
+
+.result-box{margin:4px 16px 0;padding:20px;border-radius:8px;text-align:center;border:1px solid var(--border);background:var(--surface2);}
+.result-box .verdict{font-size:19px;font-weight:800;letter-spacing:.3px;margin-bottom:8px;}
+.result-box.pass{border-color:var(--green);}
+.result-box.pass .verdict{color:var(--green);}
+.result-box.fail{border-color:var(--red);}
+.result-box.fail .verdict{color:var(--red);}
+.result-box .detail{font-family:var(--mono);font-size:12.5px;color:var(--text);line-height:1.8;}
+.result-box .detail b{color:#fff;}
+
+.check-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px solid var(--border);background:var(--surface);flex-wrap:wrap;}
+.check-row:first-of-type{border-top:none;}
+.check-row .cname{font-size:12px;color:var(--muted);}
+.check-row .cval{font-family:var(--mono);font-size:12.5px;color:var(--text);text-align:right;}
+.check-row .cval b{font-weight:700;}
+.cval.ok{color:var(--green);}
+.cval.fail{color:var(--red);}
+
+.text-block{padding:16px;font-size:12.5px;line-height:1.8;color:var(--text);}
+.text-block p{margin-bottom:10px;}
+.text-block p:last-child{margin-bottom:0;}
+.text-block b{color:#fff;}
+
+.warn-note{margin:10px 16px;padding:10px 12px;border-radius:6px;background:rgba(244,185,66,.08);border:1px solid rgba(244,185,66,.35);color:var(--warn);font-size:12px;line-height:1.6;}
+.err-note{margin:10px 16px;padding:10px 12px;border-radius:6px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);color:var(--red);font-size:12px;line-height:1.6;}
+.info-note{margin:14px 16px 0;padding:10px 12px;border-radius:6px;background:rgba(47,125,250,.08);border:1px solid rgba(47,125,250,.35);color:var(--text);font-size:12px;line-height:1.6;}
+
+details{margin-top:2px;}
+summary.card-header{cursor:pointer;list-style:none;user-select:none;}
+summary.card-header::-webkit-details-marker{display:none;}
+.details-arrow{display:inline-block;margin-right:8px;font-size:10px;color:var(--accent);transition:transform .15s ease;}
+details[open] > summary.card-header .details-arrow{transform:rotate(90deg);}
+.collapsed-summary{display:none;}
+details:not([open]) > summary.card-header .collapsed-summary{display:inline;}
+details:not([open]) > summary.card-header .ref:not(.collapsed-summary){display:none;}
+
+.steps{padding:16px;font-size:13px;line-height:2.1;color:var(--text);}
+.steps p{margin:10px 0 2px;}
+.steps p:first-child{margin-top:0;}
+.steps b{color:#fff;}
+.steps h4{margin:18px 0 4px;font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;}
+.steps h4:first-child{margin-top:0;}
+.steps .katex{color:var(--text);font-size:1.0em;}
+.steps .katex-display{margin:2px 0 10px;}
+.cap-breakdown-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;margin:6px 0 10px;}
+.cap-breakdown-table th,.cap-breakdown-table td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--border);}
+.cap-breakdown-table th:first-child,.cap-breakdown-table td:first-child{text-align:left;}
+.cap-breakdown-table th{color:var(--muted);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;}
+
+.hdr-btns{display:flex;gap:8px;}
+.hdr-btn{width:auto;padding:8px 14px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:var(--sans);font-weight:600;font-size:12.5px;cursor:pointer;transition:all .15s;}
+.hdr-btn:hover:not(:disabled){background:var(--surface);border-color:var(--accent);}
+.hdr-btn:disabled{opacity:.4;cursor:not-allowed;}
+.hdr-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.hdr-btn.primary:hover:not(:disabled){background:#4a8ffb;}
+
+/* ── Расчётная записка. Только печать: расчётные функции не затронуты. ── */
+#printArea{display:none;}
+@media print {
+  /* Chrome 131+ поддерживает штатные колонтитулы и counter(page/pages). */
+  @page {
+    size:A4;
+    margin:18mm 15mm 18mm;
+    @top-left {
+      content:"PSD PRO  |  ИНЖЕНЕРНЫЕ РАСЧЁТЫ";
+      font:700 7.5pt Arial,sans-serif;
+      color:#263955;
+      border-bottom:0.35pt solid #b9c5d3;
+      padding-bottom:2mm;
+    }
+    @top-right {
+      content:"МОНОЛИТНАЯ КОЛОННА · СП РК EN 1992-1-1";
+      font:400 7pt Arial,sans-serif;
+      color:#526174;
+      border-bottom:0.35pt solid #b9c5d3;
+      padding-bottom:2mm;
+    }
+    @bottom-left {
+      content:"PSD PRO  ·  www.psdpro.kz";
+      font:400 7.5pt Arial,sans-serif;
+      color:#526174;
+      border-top:0.35pt solid #b9c5d3;
+      padding-top:2mm;
+    }
+    @bottom-right {
+      content:"Страница " counter(page) " из " counter(pages);
+      font:600 7.5pt Arial,sans-serif;
+      color:#263955;
+      border-top:0.35pt solid #b9c5d3;
+      padding-top:2mm;
+    }
+  }
+  html,body{background:#fff!important;}
+  body{padding:0!important;margin:0!important;}
+  .page-wrap,#site-footer,#helpModal{display:none!important;}
+  #printArea {
+    display:block!important;
+    background:#fff;
+    color:#17202d;
+    font:9.5pt/1.43 Arial,'Segoe UI',sans-serif;
+    --bg:#fff;--surface:#fff;--surface2:#f3f6fa;--border:#ccd5df;
+    --accent:#245a9d;--green:#166534;--warn:#805500;--red:#a12b25;
+    --text:#17202d;--muted:#475569;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  #printArea *,#printArea *::before,#printArea *::after{box-sizing:border-box;}
+  #printArea table{border-spacing:0;}
+  .pr-head{border-bottom:1.5pt solid #243b5b;padding-bottom:5mm;margin-bottom:4mm;break-inside:avoid;}
+  .pr-head .pr-kicker{font-size:8pt;letter-spacing:1.1px;font-weight:700;color:#245a9d;text-transform:uppercase;margin-bottom:1.5mm;}
+  .pr-head h1{font-size:17pt;letter-spacing:-.35px;line-height:1.16;margin:0 0 3mm;color:#13253d;font-weight:750;}
+  .pr-head .meta{display:flex;justify-content:space-between;align-items:end;gap:8mm;font-size:8.2pt;color:#536171;line-height:1.45;}
+  .pr-head .meta .ref{max-width:70%;}
+  .pr-head .meta .date{text-align:right;white-space:nowrap;}
+  .pr-status {display:flex;align-items:center;gap:4mm;justify-content:space-between;
+    padding:2.5mm 3.5mm;margin:0 0 4.5mm;border-left:3pt solid #64748b;
+    background:#f1f5f9;break-inside:avoid;}
+  .pr-status.pass{background:#edf7f0;border-left-color:#16703d;}
+  .pr-status.fail{background:#fff0ef;border-left-color:#ac322d;}
+  .pr-status .pr-status-label{font-size:7.5pt;color:#475569;text-transform:uppercase;letter-spacing:.4px;min-width:22mm;}
+  .pr-status strong{font-size:9.4pt;line-height:1.2;color:#17202d;text-align:center;flex:1;}
+  .pr-status .pr-status-detail{font-size:7.8pt;color:#475569;text-align:right;max-width:35mm;}
+  .pr-sec{margin-bottom:5mm;}
+  .pr-sec h2{display:flex;align-items:baseline;gap:2mm;font-size:11.2pt;font-weight:700;line-height:1.25;
+    padding-bottom:1.4mm;margin:0 0 2.2mm;border-bottom:.65pt solid #c4ced8;color:#1b3556;
+    break-after:avoid;page-break-after:avoid;}
+  .pr-sec h2 .pr-secn{color:#245a9d;font-size:9pt;}
+  .pr-sec .pr-data-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;}
+  .pr-sec .pr-data-table tr{break-inside:avoid;page-break-inside:avoid;}
+  .pr-sec .pr-data-table td{padding:1.4mm 2.5mm;border-bottom:.35pt solid #e1e7ef;
+    vertical-align:top;overflow-wrap:break-word;}
+  .pr-sec .pr-data-table tr:nth-child(even){background:#f7f9fc;}
+  .pr-sec .pr-data-table td:first-child{width:58%;color:#475569;font-weight:400;}
+  .pr-sec .pr-data-table td:last-child{width:42%;color:#17202d;font-weight:600;}
+
+  /* Схемы — компактные, чтобы не переносить целый большой блок на новую страницу. */
+  .pr-diagrams{break-inside:avoid;page-break-inside:avoid;}
+  .pr-diagram-row{display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm;align-items:start;}
+  .pr-diagram{min-width:0;text-align:center;break-inside:avoid;}
+  .pr-diagram .cap{font-size:8.2pt;color:#44566d;margin-bottom:1mm;font-weight:600;}
+  .pr-diagram svg{display:block;width:100%;height:auto;max-height:55mm;margin:0 auto;}
+  .pr-diagram.pr-diagram-wide{grid-column:1/-1;}
+  .pr-diagram.pr-diagram-wide svg{max-height:70mm;max-width:80mm;}
+  .pr-diagram svg text{fill:#334155!important;}
+  .pr-diagram svg [stroke="#91a4c6"],.pr-diagram svg [stroke="#d6e4ff"]{stroke:#52677d!important;}
+
+  /* Таблицы в методике имеют собственную сетку: 58% ширины первой колонки
+     применяется ТОЛЬКО к таблицам исходных данных, не к расчётным таблицам. */
+  #printArea .steps{padding:0!important;font-size:9.1pt;line-height:1.5;color:#17202d;}
+  #printArea .steps h4{font-size:9.7pt;font-weight:700;color:#1e477a;letter-spacing:.2px;
+    text-transform:none;margin:4.5mm 0 1.5mm;break-after:avoid;page-break-after:avoid;}
+  #printArea .steps h4:first-child{margin-top:0;}
+  #printArea .steps p{margin:1.6mm 0;line-height:1.42;orphans:3;widows:3;}
+  #printArea .steps .katex{color:#17202d;font-size:.92em;}
+  #printArea .steps .katex-display{margin:1.5mm 0 2.2mm;padding:1mm 0;
+    overflow:visible;max-width:100%;break-inside:avoid;page-break-inside:avoid;}
+  #printArea .steps .katex-display>.katex{max-width:100%;white-space:normal;}
+  #printArea .steps svg{display:block;max-width:70mm;height:auto;margin:2mm auto 3mm;break-inside:avoid;}
+  #printArea .steps svg text{fill:#334155!important;}
+  #printArea .cap-breakdown-table{display:table!important;width:100%;table-layout:auto!important;
+    border-collapse:collapse;font:8pt/1.3 Arial,sans-serif;margin:2mm 0 3mm;break-inside:auto;}
+  #printArea .cap-breakdown-table th,#printArea .cap-breakdown-table td{
+    width:auto!important;text-align:right!important;border-bottom:.35pt solid #d8e0e8;
+    padding:1.3mm 1.1mm;vertical-align:middle;white-space:normal;overflow-wrap:break-word;}
+  #printArea .cap-breakdown-table th{font-size:7.3pt;font-weight:700;color:#34465a;background:#edf2f8;}
+  #printArea .cap-breakdown-table th:first-child,#printArea .cap-breakdown-table td:first-child{
+    width:auto!important;text-align:left!important;}
+  #printArea .cap-breakdown-table td:last-child{font-weight:400;}
+  #printArea .cap-breakdown-table tr{break-inside:avoid;page-break-inside:avoid;}
+
+  /* Итоги: три равные колонки; предотвращение раздавленной таблицы. */
+  .pr-summary{border:1pt solid #abb9c8;border-radius:1.5mm;padding:2.4mm 3mm;margin:0 0 2.5mm;
+    break-inside:avoid;page-break-inside:avoid;}
+  .pr-summary .elhead{font-size:8pt;color:#475569;margin-bottom:1.8mm;}
+  .pr-summary .verdict{font-size:12pt;line-height:1.3;font-weight:700;color:#19314c;margin-bottom:3mm;}
+  .pr-summary.pass .verdict{color:#166534;}
+  .pr-summary.fail .verdict{color:#a12b25;}
+  .pr-tiles{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:2mm;margin-bottom:3mm;}
+  .pr-tile{border:.5pt solid #cbd5e1;border-radius:1mm;padding:1.6mm 1.8mm;text-align:center;min-width:0;}
+  .pr-tile .lbl{font-size:7.2pt;line-height:1.2;color:#475569;min-height:7mm;}
+  .pr-tile .num{font-size:13pt;line-height:1.2;font-weight:700;color:#19314c;margin-top:1mm;
+    overflow-wrap:anywhere;}
+  .pr-tile.ok .num{color:#166534;}
+  .pr-tile.bad .num{color:#a12b25;}
+  .pr-tile .sub{font-size:7pt;line-height:1.24;color:#566477;margin-top:1.1mm;}
+  .pr-mini-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt;}
+  .pr-mini-table td{padding:1.35mm 1mm;border-bottom:.35pt solid #e1e7ef;vertical-align:top;
+    overflow-wrap:break-word;}
+  .pr-mini-table td:first-child{color:#526174;width:41%;}
+  .pr-mini-table td:last-child{font-weight:600;text-align:right;width:59%;}
+  .pr-concl{margin-top:2.5mm;font-size:8.6pt;line-height:1.35;border-left:2pt solid #a2adba;
+    padding:1.4mm 2.5mm;color:#243246;background:#f7f9fb;}
+  .pr-checklist .check-row{display:flex;flex-wrap:nowrap;gap:4mm;justify-content:space-between;align-items:flex-start;
+    padding:1mm 1mm;border-bottom:.4pt solid #e0e6ee;background:transparent;
+    break-inside:avoid;page-break-inside:avoid;}
+  .pr-checklist .check-row:nth-child(even){background:#f7f9fc;}
+  .pr-checklist .check-row .cname{color:#526174;flex:0 1 43%;min-width:0;font:8.4pt/1.36 Arial,sans-serif;}
+  .pr-checklist .check-row .cval{flex:1 1 57%;min-width:0;text-align:right;color:#213145;
+    font:8.2pt/1.36 Arial,sans-serif;overflow-wrap:break-word;word-break:normal;}
+  .pr-checklist .check-row .cval.ok{color:#166534;}
+  .pr-checklist .check-row .cval.fail{color:#a12b25;}
+  .pr-checklist .check-row .cval b{font-weight:600;}
+  .pr-verify-inline{break-inside:avoid;page-break-inside:avoid;margin-top:3mm;}
+  .pr-verify-inline h2{font-size:9pt;color:#426487;border-bottom:none;margin-bottom:1mm;}
+  .pr-qrrow{display:flex;gap:5mm;align-items:center;justify-content:flex-start;break-inside:avoid;}
+  .pr-qr{width:33mm;flex:0 0 33mm;text-align:center;}
+  .pr-qr img{width:32mm;height:32mm;display:block;margin:0 auto;padding:1mm;border:.4pt solid #cbd5e1;}
+  .pr-qrrow .pr-qrdesc{font-size:8.3pt;line-height:1.45;max-width:95mm;color:#475569;}
+  .pr-qrrow .pr-qrdesc strong{font-size:9pt;color:#19314c;}
+  .pr-foot{margin-top:4mm;padding-top:2mm;border-top:.5pt solid #cbd5e1;
+    font-size:7.7pt;line-height:1.4;color:#475569;break-inside:avoid;}
+  .pr-notefirst{font-size:8pt;color:#64748b;margin-top:2mm;}
+}
+
+/* Схема задаваемых усилий */
+.column-load-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.column-load-views .column-diagram-view{margin-top:0;}
+.column-load-views .column-diagram-view h3{font-size:12px;letter-spacing:0;text-transform:none;}
+.column-load-views h3 small{display:block;margin-top:2px;color:#a0aac6;font-size:10.5px;font-weight:400;}
+.column-load-views .column-diagram-view svg{max-height:none;}
+.column-load-views .load-direction-h{color:#69a6ff;}
+.column-load-views .load-direction-b{color:#f4b942;}
+@media(max-width:600px){
+  .column-load-views{grid-template-columns:1fr;}
+  .column-load-views .column-diagram-view svg{max-width:280px;max-height:none;margin:0 auto;}
+}
+
+/* Живая схема колонны */
+.column-geometry-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start;}
+.column-geometry-fields{min-width:0;}
+.column-diagram-card{position:sticky;top:16px;min-width:0;}
+.column-diagram-card .card-header .ref{font-family:var(--sans);color:var(--green);font-size:11px;}
+.column-diagram-body{padding:16px;}
+.column-diagram-summary{color:#fff;font-size:15px;font-weight:700;letter-spacing:.2px;}
+.column-diagram-summary small{display:block;margin-top:3px;font-size:12px;color:#a0aac6;font-weight:400;letter-spacing:0;}
+.column-diagram-view{margin-top:14px;background:linear-gradient(145deg,#171d2c,#121722);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.column-diagram-view h3{padding:10px 12px 0;color:#aebbd7;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;}
+.column-diagram-view svg{display:block;width:100%;height:auto;max-height:270px;}
+.column-diagram-view svg text{font-family:Inter,'Segoe UI',sans-serif;}
+.column-diagram-note{margin-top:12px;font-size:11px;line-height:1.6;color:#a0aac6;}
+.column-diagram-message{margin-top:12px;padding:10px 12px;border:1px solid rgba(244,185,66,.35);border-radius:6px;background:rgba(244,185,66,.06);font-size:12px;color:var(--warn);}
+.column-diagram-card [hidden]{display:none!important;}
+/* Поперечная арматура: хомут и шпильки в сечении */
+#columnSection{max-height:none;}
+.column-tie-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 12px 10px;font-size:10.5px;color:#aebbd7;}
+.column-tie-legend span{display:inline-flex;align-items:center;gap:6px;}
+.column-tie-legend i{display:inline-block;width:16px;border-top:2px solid;}
+.column-tie-legend .tie-swatch{border-color:#729cc6;}
+.column-tie-legend .crosstie-swatch{border-color:#f4b942;}
+.column-tie-layout{padding:0 12px 12px;font-size:11px;line-height:1.6;color:#d6daf0;}
+.column-tie-layout strong{display:block;color:#f4b942;font-weight:600;}
+.column-tie-layout small{display:block;margin-top:4px;font-size:10.5px;color:#a0aac6;}
+#lapRow1,#lapRow2,#lapRow3{display:none;}
+body.lap-on #lapRow1,body.lap-on #lapRow2,body.lap-on #lapRow3{display:table-row;}
+@media(max-width:960px){
+  .column-geometry-layout{grid-template-columns:1fr;gap:0;}
+  .column-diagram-card{position:static;}
+  .column-diagram-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+}
+@media(max-width:600px){
+  .column-diagram-views{grid-template-columns:1fr;gap:0;}
+  .column-diagram-body{padding:12px;}
+  .column-diagram-view svg{max-height:300px;}
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="site-footer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Расчёт монолитной колонны — PSD PRO",
+      "url": "https://www.psdpro.kz/raschet-kolonny.html",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Любой браузер",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KZT" },
+      "publisher": { "@type": "Organization", "name": "PSD PRO", "url": "https://www.psdpro.kz/" },
+      "description": "Проверка сжато-изгибаемого железобетонного элемента: гибкость, эффекты второго рода методом номинальной кривизны, несущая способность сечения при одноосном и двухосном изгибе, детализация армирования по СП РК EN 1992-1-1."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.psdpro.kz/" },
+        { "@type": "ListItem", "position": 2, "name": "Расчёты", "item": "https://www.psdpro.kz/raschety.html" },
+        { "@type": "ListItem", "position": 3, "name": "Расчёт монолитной колонны — PSD PRO" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="page-wrap">
+
+<div id="site-header"></div>
+
+<div class="page-title">Расчёт монолитной колонны</div>
+<div class="page-sub">Прямоугольное/квадратное сечение · проверка заданного армирования · <span class="ref">СП РК EN 1992-1-1:2004/2011, §5.2, §5.8, §6.1, §9.5</span></div>
+
+<div id="inputsCard">
+
+<!-- ══════ Сечение и материалы (во всю ширину, с объёмным видом) ══════ -->
+<div class="card">
+  <details open>
+    <summary class="card-header">
+      <span class="title"><span class="details-arrow">▶</span>Сечение и материалы</span>
+      <span class="ref">§3.1 · §5.2 · §5.8.3.2</span>
+      <span class="ref collapsed-summary" id="sectionCollapsedSummary"></span>
+    </summary>
+    <div class="column-geometry-layout">
+      <div class="card-body" style="padding:0;">
+        <table class="input-table">
+          <tr><td class="it-label">Ширина сечения b, мм</td><td class="it-value"><input type="number" id="colB" value="400" min="200" max="1000" step="10"></td></tr>
+          <tr><td class="it-label">Высота сечения h, мм</td><td class="it-value"><input type="number" id="colH" value="400" min="200" max="1000" step="10"></td></tr>
+          <tr><td class="it-label">Геометрическая длина колонны l, мм</td><td class="it-value"><input type="number" id="colL" value="3000" min="300" step="50"></td></tr>
+          <tr>
+            <td class="it-label">Коэффициент приведения длины μ (l<sub>0</sub>=μ·l), одинаков по обоим направлениям</td>
+            <td class="it-value">
+              <select id="colMu">
+                <option value="1.0">1,0 — шарнир–шарнир</option>
+                <option value="0.7">0,7 — шарнир–заделка</option>
+                <option value="0.5" selected>0,5 — заделка–заделка</option>
+                <option value="2.0">2,0 — заделка–свободный верх (консоль)</option>
+              </select>
+            </td>
+          </tr>
+          <tr><td class="it-label">Класс бетона (по EN 1992-1-1, табл. 3.1)</td><td class="it-value"><select id="concreteClass"></select></td></tr>
+        </table>
+      </div>
+      <div class="column-diagram-body">
+        <div class="column-diagram-summary" id="columnDiagramSummary" hidden></div>
+        <div class="column-diagram-view">
+          <h3>Объёмный вид</h3>
+          <svg id="columnIso" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" role="img" aria-label="Объёмный вид колонны"></svg>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- ══════ Нагрузки ══════ -->
+<div class="card">
+  <details open>
+    <summary class="card-header">
+      <span class="title"><span class="details-arrow">▶</span>Расчётные усилия</span>
+      <span class="ref">§5.8.3.1 · §5.8.8.2</span>
+      <span class="ref collapsed-summary" id="loadsCollapsedSummary"></span>
+    </summary>
+    <div class="column-geometry-layout">
+    <div class="card-body" style="padding:0;">
+    <table class="input-table">
+      <tr><td class="it-label">Расчётная продольная сила N<sub>Ed</sub>, тс</td><td class="it-value"><input type="number" id="NEd" value="120" min="0" step="5"></td></tr>
+      <tr><td class="it-label" colspan="2" style="padding-top:10px;color:var(--accent);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;">Изгиб по направлению h (ось изгиба ∥ b)</td></tr>
+      <tr><td class="it-label">Момент на конце M<sub>01,h</sub>, тс·м</td><td class="it-value"><input type="number" id="M01h" value="4" step="0.5"></td></tr>
+      <tr><td class="it-label">Момент на конце M<sub>02,h</sub>, тс·м (|M<sub>02</sub>|≥|M<sub>01</sub>|)</td><td class="it-value"><input type="number" id="M02h" value="6" step="0.5"></td></tr>
+      <tr><td class="it-label" colspan="2" style="padding-top:10px;color:var(--accent);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;">Изгиб по направлению b (ось изгиба ∥ h)</td></tr>
+      <tr><td class="it-label">Момент на конце M<sub>01,b</sub>, тс·м</td><td class="it-value"><input type="number" id="M01b" value="1.5" step="0.5"></td></tr>
+      <tr><td class="it-label">Момент на конце M<sub>02,b</sub>, тс·м (|M<sub>02</sub>|≥|M<sub>01</sub>|)</td><td class="it-value"><input type="number" id="M02b" value="2" step="0.5"></td></tr>
+      <tr><td class="it-note" colspan="2">Одинаковый знак M<sub>01</sub> и M<sub>02</sub> — однозначная кривизна (изгиб в одну сторону по всей длине); разный знак — реверсивная кривизна (п. 5.8.3.1(1)).</td></tr>
+    </table>
+    </div>
+    <div class="column-diagram-body">
+      <div class="column-load-views">
+        <div class="column-diagram-view">
+          <h3 class="load-direction-h">Изгиб по h<small>Ось момента ∥ b</small></h3>
+          <svg id="columnLoadsH" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350" role="img" aria-label="Схема усилий по направлению h"></svg>
+        </div>
+        <div class="column-diagram-view">
+          <h3 class="load-direction-b">Изгиб по b<small>Ось момента ∥ h</small></h3>
+          <svg id="columnLoadsB" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350" role="img" aria-label="Схема усилий по направлению b"></svg>
+        </div>
+      </div>
+    </div>
+    </div>
+  </details>
+</div>
+
+<!-- ══════ Армирование (во всю ширину, со схемой) ══════ -->
+<div class="card">
+  <details open>
+    <summary class="card-header">
+      <span class="title"><span class="details-arrow">▶</span>Армирование</span>
+      <span class="ref">§9.5.2 · §9.5.3</span>
+    </summary>
+    <div class="column-geometry-layout">
+      <div class="card-body" style="padding:0;">
+    <table class="input-table">
+      <tr><td class="it-label">Класс арматуры</td><td class="it-value"><select id="steelClass"></select></td></tr>
+      <tr><td class="it-label">Защитный слой до оси продольной арматуры a, мм</td><td class="it-value"><input type="number" id="coverA" value="40" min="15" step="1"></td></tr>
+      <tr><td colspan="2" style="padding-top:4px;padding-bottom:10px;">
+        <button type="button" class="hdr-btn" id="autoMainBarsBtn" style="width:100%;">Подобрать армирование по минимуму нормы</button>
+      </td></tr>
+      <tr><td class="it-label">Диаметр угловых стержней Ø, мм (по расчёту)</td><td class="it-value"><select id="barDia"></select></td></tr>
+      <tr><td class="it-label">Диаметр промежуточных стержней Ø, мм (конструктивно)</td><td class="it-value"><select id="interDia"></select></td></tr>
+      <tr><td class="it-label">Стержней по сторонам b / h, включая угловые, n<sub>b</sub> / n<sub>h</sub></td><td class="it-value">
+        <div style="display:flex;gap:6px;align-items:center;justify-content:flex-end;">
+          <input type="number" id="nBarB" value="3" min="2" step="1" style="width:56px;text-align:center;">
+          <span style="color:var(--muted);">/</span>
+          <input type="number" id="nBarH" value="3" min="2" step="1" style="width:56px;text-align:center;">
+        </div>
+      </td></tr>
+      <tr><td class="it-label" colspan="2" style="color:var(--text);font-weight:600;" id="barsInfo">—</td></tr>
+      <tr><td class="it-label">Диаметр хомутов Ø<sub>sw</sub>, мм</td><td class="it-value"><select id="tieDia"></select></td></tr>
+      <tr><td class="it-label" colspan="2" style="padding-top:10px;color:var(--accent);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;">Шаг хомутов по зонам высоты (§9.5.3)</td></tr>
+      <tr><td colspan="2" style="padding-top:4px;padding-bottom:10px;">
+        <button type="button" class="hdr-btn" id="autoTiesBtn" style="width:100%;">Подобрать хомуты по минимуму нормы</button>
+      </td></tr>
+      <tr><td class="it-label">Отступ первого/последнего хомута от стыка, мм</td><td class="it-value"><input type="number" id="tieEndOffset" value="50" min="50" max="100" step="5"></td></tr>
+      <tr><td class="it-note" colspan="2">Числового предела в СП РК EN 1992-1-1 для колонн нет; принято по конструктивной практике (аналогично первому хомуту у опоры балки) — 50…100 мм.</td></tr>
+      <tr><td class="it-label">Верхняя зона — длина L<sub>3</sub> / шаг s<sub>3</sub>, мм</td><td class="it-value">
+        <div style="display:flex;gap:6px;align-items:center;justify-content:flex-end;">
+          <input type="number" id="tieZoneL3" value="500" min="0" step="10" style="width:70px;text-align:center;">
+          <span style="color:var(--muted);">/</span>
+          <input type="number" id="tieZoneS3" value="100" min="30" step="10" style="width:70px;text-align:center;">
+        </div>
+      </td></tr>
+      <tr><td class="it-label">Средняя зона — шаг s<sub>2</sub>, мм (длина — остаток)</td><td class="it-value"><input type="number" id="tieZoneS2" value="200" min="30" step="10"></td></tr>
+      <tr><td class="it-label">Нижняя зона — длина L<sub>1</sub> / шаг s<sub>1</sub>, мм</td><td class="it-value">
+        <div style="display:flex;gap:6px;align-items:center;justify-content:flex-end;">
+          <input type="number" id="tieZoneL1" value="500" min="0" step="10" style="width:70px;text-align:center;">
+          <span style="color:var(--muted);">/</span>
+          <input type="number" id="tieZoneS1" value="100" min="30" step="10" style="width:70px;text-align:center;">
+        </div>
+      </td></tr>
+      <tr><td class="it-note" colspan="2" id="tieZoneInfo">—</td></tr>
+      <tr><td class="it-label">Учитывать отдельную зону нахлёста продольной арматуры</td><td class="it-value"><input type="checkbox" id="lapEnabled" style="width:auto;accent-color:var(--accent);cursor:pointer;"></td></tr>
+      <tr id="lapRow1"><td class="it-label">Нахлёст — начало от низа колонны z<sub>0</sub>, мм</td><td class="it-value"><input type="number" id="lapZ0" value="0" min="0" step="10"></td></tr>
+      <tr id="lapRow2"><td class="it-label">Нахлёст — длина зоны, мм</td><td class="it-value"><input type="number" id="lapLen" value="800" min="10" step="10"></td></tr>
+      <tr id="lapRow3"><td class="it-label">Нахлёст — шаг хомутов, мм</td><td class="it-value"><input type="number" id="lapStep" value="100" min="30" step="10"></td></tr>
+    </table>
+      </div>
+      <div class="column-diagram-body">
+        <div class="column-diagram-views">
+          <div class="column-diagram-view">
+            <h3>Поперечное сечение</h3>
+            <svg id="columnSection" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 430" role="img" aria-label="Сечение колонны с продольной и поперечной арматурой"></svg>
+            <div class="column-tie-legend" aria-hidden="true"><span><i class="tie-swatch"></i>Наружный хомут</span><span><i class="crosstie-swatch"></i>Дополнительные шпильки</span></div>
+            <div id="columnTieLayout" class="column-tie-layout"></div>
+          </div>
+          <div class="column-diagram-view">
+            <h3>Расстановка хомутов по высоте</h3>
+            <svg id="columnElevation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-label="Фактическая расстановка хомутов по зонам высоты"></svg>
+          </div>
+        </div>
+        <p class="column-diagram-message" id="columnDiagramMessage" role="status" hidden></p>
+        <p class="column-diagram-note">Размеры — в мм. Пропорции сохранены; масштабы видов различаются. Армирование показано в сечении; a — расстояние от грани бетона до оси стержня.</p>
+      </div>
+    </div>
+  </details>
+</div>
+
+</div><!-- /inputsCard -->
+
+<!-- ══════ Результат ══════ -->
+<input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importDataFile(this)">
+<div class="card">
+  <div class="card-header">
+    <span class="title">Результат проверки</span>
+    <div class="hdr-btns">
+      <button type="button" class="hdr-btn" onclick="openHelpModal()">📖 Справка</button>
+      <button type="button" class="hdr-btn" onclick="window.PSDPRO.openSaveCalcModal(exportDataFile)">💾 Сохранить</button>
+      <button type="button" class="hdr-btn" onclick="document.getElementById('importFileInput').click()">📂 Загрузить</button>
+      <button type="button" class="hdr-btn primary" onclick="printReport()" id="printBtn" disabled>🖨️ Расчётная записка</button>
+    </div>
+  </div>
+  <div class="result-box" id="resultBox">
+    <div class="verdict" id="verdict">—</div>
+    <div class="detail" id="detail"></div>
+  </div>
+  <div id="checkRows"></div>
+  <div id="errNote"></div>
+  <div id="warnNote"></div>
+</div>
+
+<!-- ══════ Промежуточные шаги ══════ -->
+<!-- Шаги расчёта не показываются на странице — они выводятся в расчётной записке -->
+<div class="steps" id="steps" style="display:none;"></div>
+
+
+
+<div id="site-footer"></div>
+</div>
+
+<div id="printArea"></div>
+
+<!-- ══════ Справка: что учтено и что не входит в расчёт ══════ -->
+<div id="helpModal" onclick="if(event.target===this) closeHelpModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:760px;width:100%;max-height:85vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 16px 0;">
+      <h2 style="margin:0;font-size:14px;font-weight:700;color:#fff;">Что учтено и что не входит в расчёт (v1)</h2>
+      <button type="button" class="hdr-btn" onclick="closeHelpModal()">✕ Закрыть</button>
+    </div>
+    <div class="text-block">
+      <p><b>Учтено:</b> геометрические несовершенства (§5.2, упрощённо e<sub>i</sub>=l<sub>0</sub>/400), критерий гибкости (§5.8.3.1), эффекты второго рода методом номинальной кривизны (§5.8.8) при превышении предельной гибкости, минимальный эксцентриситет (§6.1(4)), несущая способность сечения по деформационной модели с упрощённым прямоугольным блоком напряжений бетона (§3.1.7(3), f<sub>ck</sub>≤50 МПа), двухосный изгиб (§5.8.9, критерий 5.38 и взаимодействие 5.39), детализация продольной и поперечной арматуры (§9.5.2, §9.5.3): шаг хомутов по трём зонам высоты со сокращением ×0,6 у балки/плиты и у нахлёста (п.(4)), требуемая длина сокращённой зоны ≥max(b,h) (п.(4и)), и закрепление промежуточных (не угловых) продольных стержней — проверка расстояния ≤150 мм от углового стержня при простом периметральном хомуте (п.(6): проверяется простой периметральный хомут; на сечении дополнительно показан предварительный вариант шпилек для незакреплённых промежуточных стержней, без учёта этой схемы в проверке); минимальный диаметр продольных стержней 12 мм (для РК — строже рекомендуемых EN 1992-1-1 8 мм, требование — для любого стержня, включая промежуточные) и шаг между их осями 50…400 мм (числового предела в СП РК EN нет — значения приняты по справочникам проектировщика); справочная (не блокирующая) рекомендация — при меньшей стороне сечения ≥250 мм диаметр продольной арматуры принимать не менее 16 мм. Угловые стержни (4 шт.) принимаются по расчёту прочности, промежуточные — конструктивно, минимальным допустимым диаметром из сортамента (их добавляют только ради шага между осями, не ради прочности); диаметр хомутов и их максимальный шаг считаются по наибольшему и наименьшему из двух диаметров соответственно (п.9.5.3(1),(3)).</p>
+      <p><b>Сознательно не входит:</b> круглые и прочие нестандартные сечения; сейсмическое конструирование (критические зоны, сгущение хомутов, capacity design); точный расчёт расчётной длины через жёсткости примыкающих элементов k₁/k₂ (§5.8.3.2(3)) — используется табличный коэффициент μ, одинаковый по обоим направлениям; эффективный коэффициент ползучести φ<sub>ef</sub> принят равным 0 (§5.8.4); изменение направления продольных стержней при сужении колонны (§9.5.3(5)) — сечение по всей длине постоянное; автоподбор продольного армирования и проверенный подбор схемы поперечного армирования по п.(6). Шпильки на рисунке показывают предварительную компоновку; форма загибов, анкеровка и увязка связей уточняются при конструировании.</p>
+    </div>
+  </div>
+</div>
+<script>
+function openHelpModal(){ document.getElementById('helpModal').style.display = 'flex'; }
+function closeHelpModal(){ document.getElementById('helpModal').style.display = 'none'; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+</script>
+
+<script src="site-structure.js"></script>
+<script src="site-header.js"></script>
+<script src="site-footer.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   Константы материалов и сортамента
+   ══════════════════════════════════════════════════════════════ */
+const CONCRETE = [ // [класс, fck МПа]
+  ['C12/15',12],['C16/20',16],['C20/25',20],['C25/30',25],
+  ['C30/37',30],['C35/45',35],['C40/50',40],['C45/55',45],['C50/60',50]
+];
+const STEEL = [ // [класс, fyk МПа]
+  ['А400',400],['А500',500]
+];
+const BAR_DIAMETERS = [12,14,16,18,20,22,25,28,32];
+const TIE_DIAMETERS = [6,8,10,12];
+const Es = 200000;        // МПа
+const GAMMA_C = 1.5, GAMMA_S = 1.15, ALPHA_CC = 0.85;   // Национальное приложение к СП РК EN 1992-1-1, п. 3.1.6(1)
+const TS = 9.80665;        // 1 тс = 9,80665 кН — нагрузки вводятся в тоннах, расчёт внутри идёт в кН
+const EPS_CU = 0.0035;     // предельная деформация бетона при изгибе, fck≤50
+const LAMBDA_BLOCK = 0.8, ETA_BLOCK = 1.0; // упрощённый прямоугольный блок, §3.1.7(3)
+
+function populate(){
+  document.getElementById('concreteClass').innerHTML =
+    CONCRETE.map(([n,f])=>`<option value="${f}">${n} (f_ck=${f} МПа)</option>`).join('');
+  document.getElementById('concreteClass').value = 25;
+  document.getElementById('steelClass').innerHTML =
+    STEEL.map(([n,f])=>`<option value="${f}">${n} (f_yk=${f} МПа)</option>`).join('');
+  document.getElementById('steelClass').value = 400;
+  document.getElementById('barDia').innerHTML =
+    BAR_DIAMETERS.map(d=>`<option value="${d}">Ø${d}</option>`).join('');
+  document.getElementById('barDia').value = 20;
+  document.getElementById('interDia').innerHTML =
+    BAR_DIAMETERS.map(d=>`<option value="${d}">Ø${d}</option>`).join('');
+  document.getElementById('interDia').value = BAR_DIAMETERS[0];
+  document.getElementById('tieDia').innerHTML =
+    TIE_DIAMETERS.map(d=>`<option value="${d}">Ø${d}</option>`).join('');
+  document.getElementById('tieDia').value = 8;
+}
+populate();
+
+/* ══════════════════════════════════════════════════════════════
+   Общие утилиты (как на остальных калькуляторах PSD PRO)
+   ══════════════════════════════════════════════════════════════ */
+function fmt(v, n){ if(v==null||isNaN(v)) return '—'; return (Math.round(v*Math.pow(10,n))/Math.pow(10,n)).toFixed(n).replace('.', ','); }
+function restraintMsg(side, rr){
+  if (!rr.maxSpacingOK) return `сторона ${side}: шаг стержней ${fmt(rr.step,0)} мм > 400 мм — добавьте стержни, нужно не менее ${rr.minBars}`;
+  if (!rr.minSpacingOK) return `сторона ${side}: шаг стержней ${fmt(rr.step,0)} мм < 50 мм — уберите стержни, допустимо не более ${rr.maxBars}`;
+  if (rr.unrestCount>0) return `сторона ${side}: шаг ${fmt(rr.step,0)} мм в норме, доп. ${rr.unrestCount} шпильки/вложенный хомут (см. схему сечения)`;
+  return `сторона ${side}: шаг ${fmt(rr.step,0)} мм, доп. закрепление не требуется`;
+}
+function markInvalid(id, bad){ const el = document.getElementById(id); if(el) el.classList.toggle('invalid', !!bad); }
+function readNum(id, label, errors, opts){
+  opts = opts || {};
+  const min = opts.min !== undefined ? opts.min : -Infinity;
+  const minIncl = opts.minIncl !== undefined ? opts.minIncl : true;
+  const el = document.getElementById(id);
+  const raw = el.value;
+  if (raw === '' || raw == null){ errors.push(`«${label}» — не заполнено`); markInvalid(id,true); return null; }
+  const v = parseFloat(raw);
+  if (isNaN(v)){ errors.push(`«${label}» — введите число`); markInvalid(id,true); return null; }
+  if (minIncl ? (v < min) : (v <= min)){
+    errors.push(`«${label}» должно быть ${minIncl?'не менее':'больше'} ${min}`); markInvalid(id,true); return null;
+  }
+  if (opts.max !== undefined && v > opts.max){
+    errors.push(`«${label}» не должно превышать ${opts.max}`); markInvalid(id,true); return null;
+  }
+  markInvalid(id,false);
+  return v;
+}
+function renderMath(el){
+  if (window.renderMathInElement){
+    renderMathInElement(el, {
+      delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+      throwOnError:false
+    });
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Геометрия армирования — ряды стержней по глубине сечения.
+   Периметральная раскладка: крайние ряды (y=0 и y=depth) несут
+   nEdgeBars стержней каждый (вся сторона) — из них 2 угловых
+   (cornerArea) и остальные промежуточные (interArea); промежуточные
+   ряды — по 2 промежуточных стержня (боковые грани), всего nRows
+   рядов по глубине. Угловые стержни — по расчёту, промежуточные —
+   конструктивно (могут быть меньшего диаметра, если их ставят
+   только ради шага между осями, а не ради прочности).
+   ══════════════════════════════════════════════════════════════ */
+function buildRows(nEdgeBars, nRows, depth, a, cornerArea, interArea){
+  const edgeAs = 2*cornerArea + Math.max(0, nEdgeBars-2)*interArea;
+  const rows = [
+    { y: a,        As: edgeAs },
+    { y: depth-a,  As: edgeAs }
+  ];
+  for (let i = 1; i <= nRows - 2; i++){
+    rows.push({ y: a + (depth-2*a) * i / (nRows - 1), As: 2 * interArea });
+  }
+  return rows.sort((a,b)=>a.y-b.y);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Несущая способность сечения MRd(NEd) — деформационная модель.
+   Деформации — по плоским сечениям, пивот в крайнем сжатом волокне
+   (ε=ε_cu при y=0), бисекция по глубине нейтральной оси c до
+   выполнения ΣF=N. Блок напряжений бетона — упрощённый прямоугольный
+   (§3.1.7(3)): глубина λ·c, ограничена глубиной сечения; площадь
+   стержней внутри блока вычитается из бетона (вытеснение).
+   Возвращает MRd в кН·м для заданного N (кН) при текущем армировании.
+   ══════════════════════════════════════════════════════════════ */
+function solveSectionCapacity(N_kN, width, depth, rows, fcd, fyd){
+  const N = N_kN * 1000; // Н
+  function sectionAt(c){
+    const ablock = Math.min(LAMBDA_BLOCK * c, depth);
+    const Fc = ETA_BLOCK * fcd * width * ablock;
+    const contributors = [{ F: Fc, y: ablock / 2 }];
+    const rowDetails = [];
+    rows.forEach(r=>{
+      const strain = c > 0 ? EPS_CU * (c - r.y) / c : -EPS_CU;
+      let stress = Es * strain;
+      stress = Math.max(-fyd, Math.min(fyd, stress));
+      const displaced = r.y <= ablock;
+      let F = stress * r.As;
+      if (displaced) F -= ETA_BLOCK * fcd * r.As; // вытесненный бетон
+      contributors.push({ F, y: r.y });
+      rowDetails.push({ y:r.y, As:r.As, strain, stress, F, displaced });
+    });
+    const total = contributors.reduce((s,x)=>s+x.F,0);
+    const M = contributors.reduce((s,x)=>s + x.F * (depth/2 - x.y), 0);
+    return { total, M, ablock, Fc, rowDetails };
+  }
+  let lo = 1e-3, hi = depth * 50;
+  const flo = sectionAt(lo).total - N;
+  const fhi = sectionAt(hi).total - N;
+  if ((flo > 0 && fhi > 0) || (flo < 0 && fhi < 0)){
+    return { feasible:false, MRd:0 };
+  }
+  let c = (lo+hi)/2;
+  for (let it = 0; it < 60; it++){
+    c = (lo+hi)/2;
+    const f = sectionAt(c).total - N;
+    if (Math.abs(f) < 1) break;
+    if (f < 0) lo = c; else hi = c;
+  }
+  const res = sectionAt(c);
+  return { feasible:true, MRd: Math.abs(res.M) / 1e6, c, N, ablock: res.ablock, Fc: res.Fc,
+           rowDetails: res.rowDetails, sumF: res.total, sumM: res.M };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Диаграмма взаимодействия N–M для одного направления изгиба —
+   огибающая MRd(N) по тому же solveSectionCapacity при текущем
+   армировании, плюс рабочая точка (NEd, MEd) расчёта.
+   ══════════════════════════════════════════════════════════════ */
+function buildInteractionDiagram(width, depth, rows, fcd, fyd, Ac, As, NEdVal, MEdVal, insideOK, dimLabel){
+  const NRd0 = Ac*fcd + As*fyd;   // Н, чисто сжатая несущая способность
+  const NminN = -As*fyd;          // Н, чисто растянутая (все стержни текут)
+  const steps_n = 24;
+  const pts = [];
+  for (let i=0;i<=steps_n;i++){
+    const Nn = NminN + (NRd0-NminN)*i/steps_n;
+    const cap = solveSectionCapacity(Nn/1000, width, depth, rows, fcd, fyd);
+    if (cap.feasible) pts.push({ N: Nn/1000, M: cap.MRd });
+  }
+  if (pts.length < 2) return '';
+  const maxM = Math.max(...pts.map(p=>p.M), MEdVal) * 1.15;
+  const maxN = NRd0/1000, minN = NminN/1000;
+  const W=320,H=260,padL=46,padR=14,padT=10,padB=30;
+  const xs = m => padL + (m/maxM)*(W-padL-padR);
+  const ys = n => padT + (1-(n-minN)/(maxN-minN))*(H-padT-padB);
+  const pathD = pts.map((p,i)=>`${i===0?'M':'L'}${xs(p.M).toFixed(1)},${ys(p.N).toFixed(1)}`).join(' ');
+  const wx = xs(MEdVal), wy = ys(NEdVal);
+  const markerColor = insideOK ? 'var(--green)' : 'var(--red)';
+  const axisY0 = ys(0);
+  return `<p>Диаграмма взаимодействия N–M (направление «${dimLabel}») — несущая способность M<sub>Rd</sub>(N) при текущем армировании, с рабочей точкой расчёта (N<sub>Ed</sub>, M<sub>Ed,${dimLabel}</sub>):</p>
+  <svg viewBox="0 0 ${W} ${H}" width="320" height="260" style="display:block;margin:6px auto;">
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="var(--border)" stroke-width="1"/>
+    <line x1="${padL}" y1="${(H-padB).toFixed(1)}" x2="${W-padR}" y2="${(H-padB).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
+    <line x1="${padL}" y1="${axisY0.toFixed(1)}" x2="${W-padR}" y2="${axisY0.toFixed(1)}" stroke="var(--border)" stroke-dasharray="2,2" stroke-width="1"/>
+    <path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+    <circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="4" fill="${markerColor}"/>
+    <text x="${padL}" y="${H-8}" font-size="9" fill="var(--muted)">M, кН·м →</text>
+    <text x="6" y="${padT+8}" font-size="9" fill="var(--muted)">N, кН</text>
+    <text x="${Math.min(wx+6,W-90).toFixed(1)}" y="${Math.max(wy-6,padT+10).toFixed(1)}" font-size="9" fill="${markerColor}">N=${fmt(NEdVal,0)}, M=${fmt(MEdVal,1)}</text>
+  </svg>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Основной расчёт
+   ══════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   Чистая функция расчёта — без обращений к DOM. Берёт все исходные
+   данные одним объектом и возвращает полный результат; используется
+   и обычным пересчётом (calc), и перебором вариантов армирования
+   (autofillMainBars), которому нужно прогонять расчёт сотни раз без
+   обновления экрана на каждой попытке.
+   ══════════════════════════════════════════════════════════════ */
+function evaluateColumn(p){
+  const {b,h,l,mu,fck,fyk,coverA,barDia,interDia,nb,nh,tieDia,L1,s1,s2,L3,s3,
+         lapEnabled,lapZ0,lapLen,lapStep,NEd,M01h,M02h,M01b,M02b} = p;
+
+  const fcd = ALPHA_CC * fck / GAMMA_C;
+  const fyd = fyk / GAMMA_S;
+  const epsYd = fyd / Es;
+
+  const Ac = b * h;
+  // Угловых стержней всегда 4 (по расчёту, диаметр barDia); остальные —
+  // промежуточные, конструктивные, диаметром interDia (обычно минимальным,
+  // если их расставили только из-за предела шага между осями).
+  const cornerArea = Math.PI/4 * barDia*barDia;
+  const interArea = Math.PI/4 * interDia*interDia;
+  const nBars = 2*nb + 2*nh - 4;
+  const nInterBars = Math.max(0, nBars - 4);
+  const As = 4*cornerArea + nInterBars*interArea;
+  const rho = As / Ac;
+
+  const rowsH = buildRows(nb, nh, h, coverA, cornerArea, interArea); // изгиб по h: крайние ряды — сторона b
+  const rowsB = buildRows(nh, nb, b, coverA, cornerArea, interArea); // изгиб по b: крайние ряды — сторона h
+
+  const isH = Math.sqrt(rowsH.reduce((s,r)=>s + r.As*(r.y-h/2)*(r.y-h/2), 0) / As);
+  const isB = Math.sqrt(rowsB.reduce((s,r)=>s + r.As*(r.y-b/2)*(r.y-b/2), 0) / As);
+  const dH = h/2 + isH;
+  const dB = b/2 + isB;
+
+  const iH = h / Math.sqrt(12);
+  const iB = b / Math.sqrt(12);
+  const l0 = mu * l;
+  const lambdaH = l0 / iH;
+  const lambdaB = l0 / iB;
+  const ei = l0 / 400;
+
+  const nRatio = Math.max(NEd*1000 / (Ac*fcd), 0.02); // защита от деления на ~0
+  const omega = As*fyd / (Ac*fcd);
+  const Acoef = 1; // phi_ef = 0
+  const Bcoef = Math.sqrt(1 + 2*omega);
+
+  function directionCheck(dimLabel, dim, M01, M02, lambda, d){
+    const Msafe = Math.abs(M02) < 1e-6 ? 1e-6 : M02;
+    let rm = M01 / Msafe;
+    rm = Math.max(-1, Math.min(1, rm));
+    const C = Math.abs(M02) < 1e-6 ? 0.7 : (1.7 - rm);
+    const lambdaLim = 20 * Acoef * Bcoef * C / Math.sqrt(nRatio);
+    const e0min = Math.max(dim/30, 20);
+    const MminKNm = NEd * e0min / 1000;
+    const M0EdFirst = Math.abs(M02) + NEd*ei/1000;
+
+    let M2 = 0, secondOrder = false, oneOverR0=0, Kr=0, curvature=0, e2=0, M0e=0, cCurv=10;
+    if (lambda > lambdaLim){
+      secondOrder = true;
+      oneOverR0 = epsYd / (0.45*d);
+      const nu = 1 + omega, nbal = 0.4;
+      Kr = Math.max(0, Math.min(1, (nu - nRatio) / (nu - nbal)));
+      curvature = Kr * oneOverR0; // Kphi=1 (phi_ef=0)
+      // §5.8.8.2(4): c=10 (≈π²) — общий случай (кривизна по длине переменная,
+      // например при разных по модулю M01/M02). Если момент первого рода
+      // постоянен по длине (rm→1, т.е. |M01|≈|M02| одного знака — однозначная
+      // кривизна без изменения по длине), распределение кривизны ближе к
+      // равномерному, и норма допускает принимать меньшее (более
+      // консервативное) значение, вплоть до c=8.
+      cCurv = rm >= 0.9 ? 8 : 10;
+      e2 = curvature * l0*l0 / cCurv;
+      M2 = NEd * e2 / 1000;
+      M0e = 0.6*Math.abs(M02) + 0.4*Math.abs(M01);
+      M0e = Math.max(M0e, 0.4*Math.abs(M02));
+    }
+    const MEd = Math.max(M0EdFirst, M0e + M2, MminKNm);
+    return { dimLabel, dim, M01, M02, lambda, lambdaLim, rm, C, e0min, MminKNm, M0EdFirst,
+             secondOrder, oneOverR0, Kr, cCurv, e2, M2, M0e, MEd, d };
+  }
+
+  const dirH = directionCheck('h', h, M01h, M02h, lambdaH, dH);
+  const dirB = directionCheck('b', b, M01b, M02b, lambdaB, dB);
+
+  const capH = solveSectionCapacity(NEd, b, h, rowsH, fcd, fyd);
+  const capB = solveSectionCapacity(NEd, h, b, rowsB, fcd, fyd);
+
+  const uH = capH.feasible ? dirH.MEd / capH.MRd : Infinity;
+  const uB = capB.feasible ? dirB.MEd / capB.MRd : Infinity;
+
+  // Критерий совместности §5.8.9 (5.38a/b) — если выполняется, достаточно
+  // раздельных проверок по направлениям; иначе — взаимодействие (5.39).
+  const lamRatio = lambdaH>lambdaB ? lambdaH/lambdaB : lambdaB/lambdaH;
+  const eH = NEd>0 ? dirH.MEd*1000/NEd/h : 0;
+  const eB = NEd>0 ? dirB.MEd*1000/NEd/b : 0;
+  const eccRatio = (eH>=eB) ? (eB>0? eH/eB : Infinity) : (eH>0? eB/eH : Infinity);
+  // (5.38a): λ-отношение по направлениям должно быть БЛИЗКО к 1 (≤2) — похожая
+  // гибкость в обоих направлениях; (5.38b): отношение относительных
+  // эксцентриситетов (ey/heq)/(ez/beq) должно быть ≤0,2 ИЛИ ≥5 — т.е. изгиб
+  // явно доминирует в одном направлении. eccRatio здесь уже нормализован как
+  // «больший/меньший» (всегда ≥1), поэтому условие «≤0,2 или ≥5» эквивалентно
+  // просто eccRatio≥5. Раздельных проверок по направлениям достаточно только
+  // когда ОБА условия выполняются; иначе — взаимодействие (5.39).
+  const simplifiedOK = lamRatio <= 2 && eccRatio >= 5;
+
+  const NRd0 = Ac*fcd + As*fyd; // чисто сжатая несущая способность, для интерполяции a
+  const nForA = Math.max(0, Math.min(1, NEd*1000/NRd0));
+  let aExp;
+  if (nForA <= 0.1) aExp = 1.0;
+  else if (nForA >= 0.7) aExp = 1.5 + (nForA-0.7)/(1.0-0.7)*(2.0-1.5);
+  else aExp = 1.0 + (nForA-0.1)/(0.7-0.1)*(1.5-1.0);
+  aExp = Math.min(aExp, 2.0);
+
+  let interaction = null, biaxOK = true;
+  if (!simplifiedOK && capH.feasible && capB.feasible){
+    interaction = Math.pow(Math.max(uH,0),aExp) + Math.pow(Math.max(uB,0),aExp);
+    biaxOK = interaction <= 1;
+  }
+
+  const feasible = capH.feasible && capB.feasible;
+  const uMax = Math.max(uH, uB, interaction!=null?Math.pow(interaction,1/aExp):0);
+  const strengthOK = feasible && uH<=1 && uB<=1 && biaxOK;
+
+  // ── Детализация §9.5 ──
+  const AsMin = Math.max(0.10*NEd*1000/fyd, 0.002*Ac);
+  const AsMax = 0.04*Ac;
+  // §9.5.2(3): предел 0,04Ac действует вне нахлёстов; в зоне нахлёста допускается
+  // больше (если доказано, что бетон не повреждается и прочность достаточна),
+  // но не более 0,08Ac. Фактическое удвоение площади стержней в зоне нахлёста
+  // этот калькулятор не моделирует (nb/nh считаются постоянными по всей длине) —
+  // значение ниже только справочное, для самостоятельной проверки пользователем.
+  const AsMaxLap = 0.08*Ac;
+  const asMinOK = As >= AsMin;
+  const asMaxOK = As <= AsMax;
+  // §9.5.2(1): рекомендуемое значение Ø_min по EN 1992-1-1 — 8 мм, но оно прямо
+  // отдано на усмотрение национального приложения; для колонн в РК принято 12 мм.
+  // Требование — для ЛЮБОГО продольного стержня, включая промежуточные.
+  const barDiaMax = Math.max(barDia, interDia), barDiaMin = Math.min(barDia, interDia);
+  const barDiaOK = barDiaMin >= 12;
+  // Справочная рекомендация (не норма СП РК EN, не блокирует проверку):
+  // при меньшей стороне сечения ≥250мм диаметр продольной арматуры
+  // рекомендуется принимать не менее 16мм.
+  const barDiaRecMin = Math.min(b,h) >= 250 ? 16 : 12;
+  const barDiaRecOK = barDiaMin >= barDiaRecMin;
+  // §9.5.3(1): диаметр хомута — по наибольшему диаметру продольного стержня.
+  const tieDiaMin = Math.max(6, barDiaMax/4);
+  const tieDiaOK = tieDia >= tieDiaMin;
+  // §9.5.3(3): шаг хомутов — по наименьшему диаметру продольного стержня.
+  const tieStepMax = Math.min(20*barDiaMin, Math.min(b,h), 400);
+  const tieStepMaxReduced = 0.6 * tieStepMax; // §9.5.3(4)(i) — зоны у балки/плиты
+  const minZoneLen = Math.max(b,h); // §9.5.3(4)(i): длина зоны сокращённого шага — не менее большего размера сечения
+  const L2 = l - L1 - L3;
+  const s1OK = s1 <= tieStepMaxReduced;
+  const s2OK = s2 <= tieStepMax;
+  const s3OK = s3 <= tieStepMaxReduced;
+  const L1lenOK = L1 >= minZoneLen;
+  const L3lenOK = L3 >= minZoneLen;
+  const needsLapReduced = barDiaMax > 14; // §9.5.3(4)(ii) — по наибольшему диаметру
+  const lapMaxStep = needsLapReduced ? tieStepMaxReduced : tieStepMax;
+  const lapTiesCount = lapEnabled ? Math.floor(lapLen/lapStep) + 1 : 0;
+  const lapStepOK = !lapEnabled || lapStep <= lapMaxStep;
+  const lapCountOK = !lapEnabled || !needsLapReduced || lapTiesCount >= 3;
+  const lapOK = lapStepOK && lapCountOK;
+
+  // ── Закрепление промежуточных стержней хомутом, §9.5.3(6), + шаг между
+  //    осями продольных стержней ──
+  // Простой периметральный хомут закрепляет напрямую только 4 угловых стержня.
+  // Любой промежуточный стержень должен быть не далее 150 мм от закреплённого —
+  // здесь это угловой стержень. Пока шаг между стержнями не превышает предела
+  // (см. ниже), клаузу всегда можно выполнить добавлением шпилек/вложенного
+  // хомута (в пределе — к каждому стержню), поэтому число нужных шпилек — не
+  // причина провала проверки, а подсказка для конструирования (конкретную
+  // схему выбирает инженер).
+  // Шаг между осями соседних продольных стержней — в СП РК EN 1992-1-1 для
+  // колонн числового предела нет (в отличие от п.9.5.3(6) о хомутах, который
+  // не про сам шаг). По указанию пользователя приняты значения из советских
+  // справочников проектировщика: 50…400 мм между осями.
+  const MIN_BAR_SPACING = 50, MAX_BAR_SPACING = 400;
+  function restraintCheck(dim, n){
+    const span = dim - 2*coverA;
+    const step = n >= 2 ? span/(n-1) : span;
+    const maxSpacingOK = step <= MAX_BAR_SPACING;
+    const minSpacingOK = step >= MIN_BAR_SPACING;
+    const spacingOK = maxSpacingOK && minSpacingOK;
+    const minBars = Math.max(2, Math.ceil(span/MAX_BAR_SPACING) + 1);
+    const maxBars = Math.max(2, Math.floor(span/MIN_BAR_SPACING) + 1);
+    if (n <= 2) return { ok: spacingOK, spacingOK, maxSpacingOK, minSpacingOK, maxDist: step, unrestCount: 0, span, step, minBars, maxBars };
+    let maxDist = 0, unrestCount = 0;
+    for (let i=1;i<=n-2;i++){
+      const d = Math.min(i*step, (n-1-i)*step);
+      if (d>150) unrestCount++;
+      maxDist = Math.max(maxDist, d);
+    }
+    return { ok: spacingOK, spacingOK, maxSpacingOK, minSpacingOK, maxDist, unrestCount, span, step, minBars, maxBars };
+  }
+  const restrB = restraintCheck(b, nb);
+  const restrH = restraintCheck(h, nh);
+  const restraintOK = restrB.ok && restrH.ok;
+
+  const detailingOK = asMinOK && asMaxOK && barDiaOK && tieDiaOK && s1OK && s2OK && s3OK &&
+    L1lenOK && L3lenOK && lapOK && restraintOK && L2 >= 0;
+
+  const ok = feasible && strengthOK && detailingOK;
+
+  return { b,h,l,mu,fck,fyk,coverA,barDia,interDia,nb,nh,tieDia,L1,s1,s2,L3,s3,
+    lapEnabled,lapZ0,lapLen,lapStep,NEd,M01h,M02h,M01b,M02b,
+    fcd,fyd,epsYd,Ac,cornerArea,interArea,nBars,nInterBars,As,rho,rowsH,rowsB,isH,isB,dH,dB,iH,iB,l0,
+    lambdaH,lambdaB,ei,nRatio,omega,Acoef,Bcoef,dirH,dirB,capH,capB,uH,uB,
+    lamRatio,eH,eB,eccRatio,simplifiedOK,NRd0,nForA,aExp,interaction,biaxOK,
+    feasible,uMax,strengthOK,AsMin,AsMax,AsMaxLap,asMinOK,asMaxOK,barDiaOK,barDiaRecMin,barDiaRecOK,tieDiaMin,
+    tieDiaOK,tieStepMax,tieStepMaxReduced,minZoneLen,L2,s1OK,s2OK,s3OK,
+    L1lenOK,L3lenOK,needsLapReduced,lapMaxStep,lapTiesCount,lapStepOK,
+    lapCountOK,lapOK,restrB,restrH,restraintOK,detailingOK,ok };
+}
+
+function calc(){
+  const errors = [];
+
+  const b = readNum('colB','Ширина сечения b', errors, { min:200, max:1000 });
+  const h = readNum('colH','Высота сечения h', errors, { min:200, max:1000 });
+  const l = readNum('colL','Геометрическая длина l', errors, { min:300 });
+
+  if (b != null && h != null){
+    const sideRatio = Math.max(b,h) / Math.min(b,h);
+    if (sideRatio > 4){
+      errors.push(`Отношение сторон сечения ${fmt(sideRatio,1)} превышает 4 — по §9.5.1(1) это уже не колонна, а стена/пилон (§9.6), раздел §9.5 и этот расчёт для таких пропорций не применяются`);
+    }
+  }
+  const mu = parseFloat(document.getElementById('colMu').value);
+  const fck = parseFloat(document.getElementById('concreteClass').value);
+  const fyk = parseFloat(document.getElementById('steelClass').value);
+  const coverA = readNum('coverA','Защитный слой a', errors, { min:15 });
+  const barDia = parseFloat(document.getElementById('barDia').value);
+  const interDia = parseFloat(document.getElementById('interDia').value);
+  const nb = readNum('nBarB','Стержней по стороне b', errors, { min:2 });
+  const nh = readNum('nBarH','Стержней по стороне h', errors, { min:2 });
+  const tieDia = parseFloat(document.getElementById('tieDia').value);
+  const L1 = readNum('tieZoneL1','Длина нижней зоны хомутов L1', errors, { min:0 });
+  const s1 = readNum('tieZoneS1','Шаг хомутов в нижней зоне s1', errors, { min:30 });
+  const s2 = readNum('tieZoneS2','Шаг хомутов в средней зоне s2', errors, { min:30 });
+  const L3 = readNum('tieZoneL3','Длина верхней зоны хомутов L3', errors, { min:0 });
+  const s3 = readNum('tieZoneS3','Шаг хомутов в верхней зоне s3', errors, { min:30 });
+  const lapEnabled = document.getElementById('lapEnabled').checked;
+  document.body.classList.toggle('lap-on', lapEnabled);
+  let lapZ0=0, lapLen=0, lapStep=0;
+  if (lapEnabled){
+    lapZ0 = readNum('lapZ0','Начало зоны нахлёста z0', errors, { min:0 });
+    lapLen = readNum('lapLen','Длина зоны нахлёста', errors, { min:10 });
+    lapStep = readNum('lapStep','Шаг хомутов в зоне нахлёста', errors, { min:30 });
+  }
+  // Поля ввода — в тоннах/тонна-метрах, весь расчёт ниже — в кН/кН·м (как в формулах норм).
+  const NEd_ts = readNum('NEd','Продольная сила N_Ed', errors, { min:0 });
+  const M01h_ts = readNum('M01h','M01,h', errors, { min:-1e9 });
+  const M02h_ts = readNum('M02h','M02,h', errors, { min:-1e9 });
+  const M01b_ts = readNum('M01b','M01,b', errors, { min:-1e9 });
+  const M02b_ts = readNum('M02b','M02,b', errors, { min:-1e9 });
+  const NEd = NEd_ts!=null ? NEd_ts*TS : null;
+  const M01h = M01h_ts!=null ? M01h_ts*TS : null;
+  const M02h = M02h_ts!=null ? M02h_ts*TS : null;
+  const M01b = M01b_ts!=null ? M01b_ts*TS : null;
+  const M02b = M02b_ts!=null ? M02b_ts*TS : null;
+
+  if (l != null && L1 != null && L3 != null && (L1 + L3) > l){
+    errors.push(`Сумма длин нижней и верхней зон хомутов (${L1+L3} мм) превышает длину колонны l = ${l} мм`);
+  }
+  if (lapEnabled && l != null && lapZ0 != null && lapLen != null && (lapZ0 + lapLen) > l){
+    errors.push(`Зона нахлёста (от ${lapZ0} до ${lapZ0+lapLen} мм) выходит за пределы длины колонны l = ${l} мм`);
+  }
+
+  const errNoteEl = document.getElementById('errNote');
+  if (errors.length){
+    errNoteEl.innerHTML = `<div class="err-note"><b>Проверьте исходные данные:</b><br>${errors.join('<br>')}</div>`;
+    document.getElementById('verdict').textContent = '—';
+    document.getElementById('detail').textContent = 'Исправьте отмеченные поля';
+    document.getElementById('resultBox').className = 'result-box';
+    document.getElementById('checkRows').innerHTML = '';
+    document.getElementById('warnNote').innerHTML = '';
+    document.getElementById('steps').innerHTML = '';
+    document.getElementById('printBtn').disabled = true;
+    return;
+  }
+  errNoteEl.innerHTML = '';
+
+  const r = evaluateColumn({b,h,l,mu,fck,fyk,coverA,barDia,interDia,nb,nh,tieDia,
+    L1,s1,s2,L3,s3,lapEnabled,lapZ0,lapLen,lapStep,NEd,M01h,M02h,M01b,M02b});
+  const { fcd,fyd,epsYd,Ac,nBars,nInterBars,As,rho,rowsH,rowsB,iH,iB,l0,lambdaH,lambdaB,ei,nRatio,omega,
+    Acoef,Bcoef,dirH,dirB,capH,capB,uH,uB,lamRatio,eccRatio,simplifiedOK,nForA,aExp,
+    interaction,biaxOK,feasible,uMax,AsMin,AsMax,AsMaxLap,asMinOK,asMaxOK,barDiaOK,barDiaRecMin,barDiaRecOK,tieDiaMin,
+    tieDiaOK,tieStepMax,tieStepMaxReduced,minZoneLen,L2,s1OK,s2OK,s3OK,L1lenOK,L3lenOK,
+    needsLapReduced,lapMaxStep,lapTiesCount,lapStepOK,lapCountOK,lapOK,restrB,restrH,
+    restraintOK,ok } = r;
+
+  document.getElementById('barsInfo').innerHTML = nInterBars>0
+    ? `Всего стержней: ${nBars} — 4Ø${barDia} (угловые) + ${nInterBars}Ø${interDia} (промежуточные) · A<sub>s</sub> = ${fmt(As,0)} мм² (ρ = ${fmt(rho*100,2)} %)`
+    : `Всего стержней: ${nBars} — 4Ø${barDia} (угловые) · A<sub>s</sub> = ${fmt(As,0)} мм² (ρ = ${fmt(rho*100,2)} %)`;
+  document.getElementById('tieZoneInfo').innerHTML =
+    `Средняя зона: длина ${fmt(L2,0)} мм (остаток). По §9.5.3(4)(i) длина нижней и верхней зоны должна быть не менее max(b,h) = ${fmt(minZoneLen,0)} мм.`;
+
+  const box = document.getElementById('resultBox');
+  box.className = 'result-box ' + (ok ? 'pass' : 'fail');
+  document.getElementById('verdict').textContent = !feasible
+    ? 'СЕЧЕНИЕ НЕ ВОСПРИНИМАЕТ ЗАДАННУЮ N_Ed'
+    : (ok ? 'НЕСУЩАЯ СПОСОБНОСТЬ ДОСТАТОЧНА' : 'НЕСУЩАЯ СПОСОБНОСТЬ НЕДОСТАТОЧНА / ЕСТЬ ЗАМЕЧАНИЯ ПО ДЕТАЛИЗАЦИИ');
+  document.getElementById('detail').innerHTML = feasible
+    ? `Коэффициент использования по сечению: <b>${fmt(uMax*100,0)} %</b>`
+    : `N<sub>Ed</sub> = ${fmt(NEd,0)} кН выходит за пределы несущей способности сечения при текущем армировании`;
+
+  function row(name, val, pass){
+    return `<div class="check-row"><span class="cname">${name}</span><span class="cval ${pass?'ok':'fail'}"><b>${val}</b></span></div>`;
+  }
+  let rowsHtml = '';
+  rowsHtml += row('Гибкость λ<sub>h</sub> / λ<sub>lim,h</sub>', `${fmt(lambdaH,1)} / ${fmt(dirH.lambdaLim,1)} ${dirH.secondOrder?'(учтён момент 2-го рода)':'(2-й род не требуется)'}`, lambdaH<=dirH.lambdaLim || true);
+  rowsHtml += row('Гибкость λ<sub>b</sub> / λ<sub>lim,b</sub>', `${fmt(lambdaB,1)} / ${fmt(dirB.lambdaLim,1)} ${dirB.secondOrder?'(учтён момент 2-го рода)':'(2-й род не требуется)'}`, lambdaB<=dirB.lambdaLim || true);
+  rowsHtml += row('M<sub>Ed,h</sub> / M<sub>Rd,h</sub>', feasible?`${fmt(dirH.MEd,1)} / ${fmt(capH.MRd,1)} кН·м (${fmt(uH*100,0)}%)`:'сечение не воспринимает N_Ed', uH<=1);
+  rowsHtml += row('M<sub>Ed,b</sub> / M<sub>Rd,b</sub>', feasible?`${fmt(dirB.MEd,1)} / ${fmt(capB.MRd,1)} кН·м (${fmt(uB*100,0)}%)`:'сечение не воспринимает N_Ed', uB<=1);
+  rowsHtml += row('Критерий совместности (5.38a/b)', simplifiedOK ? 'выполняется — раздельных проверок достаточно' : `не выполняется — требуется взаимодействие (5.39), a=${fmt(aExp,2)}`, true);
+  if (!simplifiedOK && interaction!=null) rowsHtml += row('Взаимодействие (5.39)', `${fmt(interaction,3)} ${biaxOK?'≤':'>'} 1`, biaxOK);
+  rowsHtml += row('A<sub>s</sub> факт. / A<sub>s,min</sub>…A<sub>s,max</sub>', `${fmt(As,0)} / ${fmt(AsMin,0)}…${fmt(AsMax,0)} мм²`, asMinOK && asMaxOK);
+  if (lapEnabled) rowsHtml += row('A<sub>s,max</sub> в зоне нахлёста (§9.5.2(3))', `справочно: до 0,08·A<sub>c</sub> = ${fmt(AsMaxLap,0)} мм² при доказанной прочности — удвоение площади стержней в нахлёсте этим расчётом не считается, проверьте отдельно`, true);
+  rowsHtml += row('Диаметр продольных стержней', `угловые Ø${barDia}, промежуточные Ø${interDia} — оба ${barDiaOK?'≥':'<'} 12 мм`, barDiaOK);
+  rowsHtml += row('Рекомендация по Ø (справочная)', barDiaRecMin>12
+    ? `меньшая сторона ≥250 мм — рекомендуется Ø≥16 мм; фактически min(Ø)=${Math.min(barDia,interDia)} мм ${barDiaRecOK?'— соответствует':'— меньше рекомендованного'}`
+    : 'меньшая сторона <250 мм — рекомендация по Ø≥16 мм не применяется', true);
+  rowsHtml += row('Диаметр хомутов', `Ø${tieDia} ${tieDiaOK?'≥':'<'} ${fmt(tieDiaMin,0)} мм (max(6; Ø/4))`, tieDiaOK);
+  rowsHtml += row(`Шаг хомутов, нижняя зона (L₁=${fmt(L1,0)})`, `s₁=${fmt(s1,0)} ${s1OK?'≤':'>'} ${fmt(tieStepMaxReduced,0)} мм (0,6·s<sub>max</sub>, §9.5.3(4и))`, s1OK);
+  rowsHtml += row('Длина нижней зоны', `L₁=${fmt(L1,0)} ${L1lenOK?'≥':'<'} ${fmt(minZoneLen,0)} мм (max(b,h), §9.5.3(4и))`, L1lenOK);
+  rowsHtml += row(`Шаг хомутов, средняя зона (L₂=${fmt(L2,0)})`, `s₂=${fmt(s2,0)} ${s2OK?'≤':'>'} ${fmt(tieStepMax,0)} мм`, s2OK && L2>=0);
+  rowsHtml += row(`Шаг хомутов, верхняя зона (L₃=${fmt(L3,0)})`, `s₃=${fmt(s3,0)} ${s3OK?'≤':'>'} ${fmt(tieStepMaxReduced,0)} мм (0,6·s<sub>max</sub>)`, s3OK);
+  rowsHtml += row('Длина верхней зоны', `L₃=${fmt(L3,0)} ${L3lenOK?'≥':'<'} ${fmt(minZoneLen,0)} мм (max(b,h))`, L3lenOK);
+  if (lapEnabled) rowsHtml += row(`Хомуты в зоне нахлёста (${fmt(lapZ0,0)}…${fmt(lapZ0+lapLen,0)} мм)`, `s=${fmt(lapStep,0)} ${lapStepOK?'≤':'>'} ${fmt(lapMaxStep,0)} мм${needsLapReduced?`, ${lapTiesCount} хомута ${lapCountOK?'≥':'<'} 3`:''}`, lapOK);
+  rowsHtml += row('Шаг стержней (50…400 мм) и закрепление (§9.5.3(6))', [restraintMsg('b',restrB), restraintMsg('h',restrH)].join('; '), restraintOK);
+  document.getElementById('checkRows').innerHTML = rowsHtml;
+
+  const warnLines = [];
+  if (!feasible) warnLines.push('Заданная продольная сила превышает несущую способность сечения по сжатию при данном армировании даже без учёта изгиба — увеличьте сечение, класс бетона или армирование.');
+  if (nRatio <= 0.02) warnLines.push('Продольная сила близка к нулю — критерий гибкости (5.8.3.1) рассчитан с ограничением n не менее 0,02; для почти чисто изгибаемых элементов метод номинальной кривизны не предназначен.');
+  if (L2 < 0) warnLines.push('Длина средней зоны получилась отрицательной — нижняя и верхняя зоны хомутов в сумме длиннее колонны.');
+  document.getElementById('warnNote').innerHTML = warnLines.length ? `<div class="warn-note">${warnLines.join('<br>')}</div>` : '';
+
+  // ── Промежуточные шаги (KaTeX) ──
+  function dirSteps(dir){
+    const dimOther = dir.dimLabel==='h' ? 'b' : 'h';
+    let s = `<h4>Направление «${dir.dimLabel}»</h4>`;
+    s += `<p>Радиус инерции сечения и гибкость:</p>`;
+    s += `$$i_{${dir.dimLabel}} = \\frac{${dir.dimLabel}}{\\sqrt{12}} = ${fmt(dir.dimLabel==='h'?iH:iB,1)}\\text{ мм}, \\quad \\lambda_{${dir.dimLabel}} = \\frac{l_0}{i_{${dir.dimLabel}}} = \\frac{${fmt(l0,0)}}{${fmt(dir.dimLabel==='h'?iH:iB,1)}} = ${fmt(dir.lambda,1)}$$`;
+    s += `<p>Предельная гибкость (5.13N): A=${fmt(Acoef,2)}, B=${fmt(Bcoef,3)}, r<sub>m</sub>=${fmt(dir.rm,2)}, C=1,7−r<sub>m</sub>=${fmt(dir.C,2)}, n=${fmt(nRatio,3)}:</p>`;
+    s += `$$\\lambda_{lim} = \\frac{20\\cdot A\\cdot B\\cdot C}{\\sqrt{n}} = \\frac{20\\times ${fmt(Acoef,2)}\\times ${fmt(Bcoef,3)}\\times ${fmt(dir.C,2)}}{\\sqrt{${fmt(nRatio,3)}}} = ${fmt(dir.lambdaLim,1)}$$`;
+    if (dir.secondOrder){
+      s += `<p>λ &gt; λ<sub>lim</sub> — эффекты второго рода учитываются методом номинальной кривизны (5.8.8):</p>`;
+      s += `$$\\frac{1}{r_0} = \\frac{\\varepsilon_{yd}}{0{,}45\\cdot d} = \\frac{${fmt(epsYd,5)}}{0{,}45\\times ${fmt(dir.d,0)}} = ${fmt(dir.oneOverR0*1000,5)}\\times10^{-3}\\text{ мм}^{-1}$$`;
+      s += `$$K_r = \\frac{n_u-n}{n_u-n_{bal}} = ${fmt(dir.Kr,3)}\\ (\\le 1), \\quad K_\\varphi=1\\ (\\varphi_{ef}=0)$$`;
+      s += `<p>Коэффициент распределения кривизны (5.8.8.2(4)): c=${dir.cCurv} ${dir.cCurv===8?`(момент первого рода практически постоянен по длине, r_m=${fmt(dir.rm,2)}→1 — принято пониженное, более консервативное значение)`:`(общий случай, r_m=${fmt(dir.rm,2)})`}:</p>`;
+      s += `$$e_2 = K_r\\cdot\\frac{1}{r_0}\\cdot\\frac{l_0^2}{c} = ${fmt(dir.e2,1)}\\text{ мм}, \\quad M_2 = N_{Ed}\\cdot e_2 = ${fmt(dir.M2,2)}\\text{ кН}{\\cdot}\\text{м}$$`;
+      s += `$$M_{0e} = 0{,}6M_{02}+0{,}4M_{01} = ${fmt(dir.M0e,2)}\\text{ кН}{\\cdot}\\text{м}\\ (\\ge 0{,}4M_{02})$$`;
+    } else {
+      s += `<p>λ ≤ λ<sub>lim</sub> — эффекты второго рода не учитываются.</p>`;
+    }
+    s += `<p>Минимальный эксцентриситет (6.1(4)): e<sub>0,min</sub>=max(${dir.dimLabel}/30; 20) = ${fmt(dir.e0min,1)} мм → M<sub>min</sub>=${fmt(dir.MminKNm,2)} кН·м.</p>`;
+    s += `$$M_{Ed,${dir.dimLabel}} = \\max\\big(|M_{02}|+N_{Ed}e_i;\\ M_{0e}+M_2;\\ M_{min}\\big) = ${fmt(dir.MEd,2)}\\text{ кН}{\\cdot}\\text{м}$$`;
+    return s;
+  }
+
+  let steps = `<h4>Материалы и геометрия</h4>`;
+  steps += `$$f_{cd} = \\frac{\\alpha_{cc}f_{ck}}{\\gamma_C} = \\frac{0{,}85\\times ${fck}}{1{,}5} = ${fmt(fcd,2)}\\text{ МПа}, \\quad f_{yd} = \\frac{f_{yk}}{\\gamma_S} = \\frac{${fyk}}{1{,}15} = ${fmt(fyd,2)}\\text{ МПа}$$`;
+  steps += `$$A_c = b\\times h = ${fmt(b,0)}\\times ${fmt(h,0)} = ${fmt(Ac,0)}\\text{ мм}^2$$`;
+  steps += `<p>Угловые стержни (4 шт., по расчёту) + промежуточные (${nInterBars} шт., конструктивно, минимальным допустимым диаметром, если не нужны по прочности):</p>`;
+  steps += `$$A_s = 4\\times\\frac{\\pi}{4}\\varnothing_{\\text{угл}}^2 + ${nInterBars}\\times\\frac{\\pi}{4}\\varnothing_{\\text{пром}}^2 = 4\\times\\frac{\\pi}{4}\\times${barDia}^2 + ${nInterBars}\\times\\frac{\\pi}{4}\\times${interDia}^2 = ${fmt(As,0)}\\text{ мм}^2\\ (\\omega=${fmt(omega,3)})$$`;
+  steps += `<p>Расчётная длина и геометрическое несовершенство:</p>`;
+  steps += `$$l_0 = \\mu\\cdot l = ${fmt(mu,2)}\\times ${fmt(l,0)} = ${fmt(l0,0)}\\text{ мм}, \\quad e_i = \\frac{l_0}{400} = ${fmt(ei,1)}\\text{ мм}$$`;
+  steps += dirSteps(dirH);
+  steps += dirSteps(dirB);
+  function capacitySteps(cap, dimLabel, blockWidth, fullDepth){
+    if (!cap.feasible) return `<p>Направление «${dimLabel}»: сечение не воспринимает N<sub>Ed</sub> при текущем армировании — решение не существует.</p>`;
+    const rows = cap.rowDetails.map(rd => `<tr>
+      <td>${fmt(rd.y,0)}</td><td>${fmt(rd.As,0)}</td><td>${fmt(rd.strain*1000,2)}</td>
+      <td>${fmt(rd.stress,1)}</td><td>${fmt(rd.F/1000,1)}</td><td>${rd.displaced?'да':'нет'}</td>
+    </tr>`).join('');
+    return `
+      <p>Направление «${dimLabel}»: пивот деформаций — крайнее сжатое волокно (ε<sub>cu</sub>=3,5‰), бисекция по глубине нейтральной оси c до ΣF=N<sub>Ed</sub>:</p>
+      $$c = ${fmt(cap.c,1)}\\text{ мм}, \\quad a=\\lambda c = 0{,}8\\times ${fmt(cap.c,1)} = ${fmt(cap.ablock,1)}\\text{ мм}, \\quad F_c=\\eta f_{cd}\\cdot ${fmt(blockWidth,0)}\\times a = ${fmt(cap.Fc/1000,1)}\\text{ кН}$$
+      <table class="cap-breakdown-table">
+        <tr><th>y от сжатой грани, мм</th><th>A<sub>s</sub>, мм²</th><th>ε<sub>s</sub>, ‰</th><th>σ<sub>s</sub>, МПа</th><th>F, кН</th><th>внутри блока a</th></tr>
+        ${rows}
+      </table>
+      <p>Проверка равновесия продольных усилий (бисекция сходится к ΣF≈N<sub>Ed</sub>): ΣF = F<sub>c</sub> + ΣF<sub>s</sub> = ${fmt(cap.sumF/1000,2)} кН, N<sub>Ed</sub> = ${fmt(cap.N/1000,2)} кН. Момент относительно оси, проходящей через середину сечения (${fmt(fullDepth,0)}/2):</p>
+      $$M_{Rd,${dimLabel}} = \\Big|\\textstyle\\sum F_i\\cdot\\big(\\tfrac{${fmt(fullDepth,0)}}{2}-y_i\\big)\\Big| = ${fmt(cap.MRd,2)}\\text{ кН}{\\cdot}\\text{м}$$`;
+  }
+  steps += `<h4>Несущая способность сечения (деформационная модель)</h4>`;
+  steps += capacitySteps(capH, 'h', b, h);
+  steps += capacitySteps(capB, 'b', h, b);
+  steps += `<h4>Диаграммы взаимодействия N–M</h4>`;
+  steps += buildInteractionDiagram(b, h, rowsH, fcd, fyd, Ac, As, NEd, dirH.MEd, uH<=1, 'h');
+  steps += buildInteractionDiagram(h, b, rowsB, fcd, fyd, Ac, As, NEd, dirB.MEd, uB<=1, 'b');
+  if (!simplifiedOK){
+    steps += `<h4>Двухосный изгиб (5.8.9)</h4>`;
+    steps += `<p>Критерий (5.38a/b) не выполняется (λ<sub>h</sub>/λ<sub>b</sub>=${fmt(lamRatio,2)} ${lamRatio<=2?'≤':'&gt;'} 2 и/или отношение эксцентриситетов=${fmt(eccRatio,2)} ${eccRatio>=5?'≥':'&lt;'} 5) — требуется проверка взаимодействия (5.39), экспонента a (по N<sub>Ed</sub>/N<sub>Rd0</sub>=${fmt(nForA,3)}) = ${fmt(aExp,2)}:</p>`;
+    steps += `$$\\left(\\frac{M_{Ed,b}}{M_{Rd,b}}\\right)^a+\\left(\\frac{M_{Ed,h}}{M_{Rd,h}}\\right)^a = ${fmt(interaction,3)} \\ ${biaxOK?'\\le':'>'}\\ 1$$`;
+  }
+  steps += `<h4>Поперечная арматура по зонам высоты (§9.5.3)</h4>`;
+  steps += `<p>Максимальный шаг хомутов в обычной зоне и у балки/плиты (×0,6 по п.(4и)):</p>`;
+  steps += `$$s_{max} = \\min(20\\varnothing_l;\\ \\min(b,h);\\ 400) = ${fmt(tieStepMax,0)}\\text{ мм}, \\quad 0{,}6\\cdot s_{max} = ${fmt(tieStepMaxReduced,0)}\\text{ мм}$$`;
+  steps += `<p>Нижняя зона L<sub>1</sub>=${fmt(L1,0)} мм (треб. ≥max(b,h)=${fmt(minZoneLen,0)} мм): s<sub>1</sub>=${fmt(s1,0)} мм ${s1OK?'≤':'>'} ${fmt(tieStepMaxReduced,0)} мм. Средняя зона L<sub>2</sub>=${fmt(L2,0)} мм: s<sub>2</sub>=${fmt(s2,0)} мм ${s2OK?'≤':'>'} ${fmt(tieStepMax,0)} мм. Верхняя зона L<sub>3</sub>=${fmt(L3,0)} мм (треб. ≥max(b,h)): s<sub>3</sub>=${fmt(s3,0)} мм ${s3OK?'≤':'>'} ${fmt(tieStepMaxReduced,0)} мм.</p>`;
+  if (lapEnabled){
+    steps += `<p>Зона нахлёста продольной арматуры (${fmt(lapZ0,0)}…${fmt(lapZ0+lapLen,0)} мм), наибольший Ø=${Math.max(barDia,interDia)} мм ${needsLapReduced?'&gt; 14 мм — требуется шаг ≤0,6·s_max и не менее 3 хомутов на длине нахлёста (п.(4ii))':'≤ 14 мм — принудительное сокращение шага не требуется'}:</p>`;
+    steps += `$$s_{lap} = ${fmt(lapStep,0)}\\text{ мм} \\ ${lapStepOK?'\\le':'>'} \\ ${fmt(lapMaxStep,0)}\\text{ мм}, \\quad n_{tie} = ${lapTiesCount}${needsLapReduced?(lapCountOK?'\\ge 3':'< 3'):''}$$`;
+    steps += `<p>Площадь продольной арматуры (§9.5.2(3)): вне нахлёста — не более 0,04·A<sub>c</sub> = ${fmt(AsMax,0)} мм²; в самой зоне нахлёста, где стержни временно удваиваются, допускается больше при доказанной прочности бетона — не более 0,08·A<sub>c</sub> = ${fmt(AsMaxLap,0)} мм². Этот расчёт не моделирует удвоение площади в нахлёсте (n<sub>b</sub>/n<sub>h</sub> приняты постоянными по всей длине) — фактическую площадь в зоне нахлёста нужно проверить отдельно.</p>`;
+  }
+  steps += `<p>Шаг между осями продольных стержней — числового предела в СП РК EN 1992-1-1 для колонн нет, принят по справочникам проектировщика: 50…400 мм. Закрепление (§9.5.3(6)) — простой периметральный хомут закрепляет напрямую только угловые стержни, остальные при необходимости закрепляются шпилькой или вложенным хомутом (показаны на схеме сечения) — норме не важно, сколько их, важно, что шаг достаточен, чтобы их можно было расставить:</p>`;
+  steps += `<p>${restraintMsg('b',restrB)}. ${restraintMsg('h',restrH)}. При большом числе стержней на стороне практичнее не шпильки, а составной хомут из двух и более вложенных контуров, перекрывающих все промежуточные стержни. Форма закрепления на схеме сечения (прямая шпилька или замкнутый дополнительный хомут ромбом при ровно одном незакреплённом стержне на каждой грани) — тоже конструктивная практика проектирования по аналогии со справочниками, не прямое требование СП РК EN 1992-1-1.</p>`;
+  document.getElementById('steps').innerHTML = steps;
+  renderMath(document.getElementById('steps'));
+
+  document.getElementById('printBtn').disabled = !feasible;
+
+  window._kolCalc = r;
+}
+
+document.getElementById('inputsCard').addEventListener('input', calc);
+document.getElementById('inputsCard').addEventListener('change', calc);
+
+/* === Автоподбор хомутов по минимуму §9.5.3 (диаметр, шаг по зонам, длины крайних
+   зон) — зона нахлёста не трогается, её расположение решает пользователь === */
+function autofillTies(){
+  const b = parseFloat(document.getElementById('colB').value);
+  const h = parseFloat(document.getElementById('colH').value);
+  const barDia = parseFloat(document.getElementById('barDia').value);
+  const interDia = parseFloat(document.getElementById('interDia').value);
+  if (![b,h,barDia,interDia].every(v=>Number.isFinite(v)&&v>0)) return;
+
+  // §9.5.3(1): диаметр хомута — по наибольшему диаметру продольного стержня.
+  // §9.5.3(3): шаг хомутов — по наименьшему диаметру продольного стержня.
+  const tieDiaMin = Math.max(6, Math.max(barDia,interDia)/4);
+  const tieDia = TIE_DIAMETERS.find(d=>d>=tieDiaMin) || TIE_DIAMETERS[TIE_DIAMETERS.length-1];
+  const tieStepMax = Math.min(20*Math.min(barDia,interDia), Math.min(b,h), 400);
+  const tieStepMaxReduced = 0.6 * tieStepMax;
+  const minZoneLen = Math.max(b,h);
+
+  const s1 = Math.max(30, Math.floor(tieStepMaxReduced/10)*10);
+  const s2 = Math.max(30, Math.floor(tieStepMax/10)*10);
+  const L1 = Math.ceil(minZoneLen/10)*10;
+
+  document.getElementById('tieDia').value = tieDia;
+  document.getElementById('tieZoneS1').value = s1;
+  document.getElementById('tieZoneS2').value = s2;
+  document.getElementById('tieZoneS3').value = s1;
+  document.getElementById('tieZoneL1').value = L1;
+  document.getElementById('tieZoneL3').value = L1;
+
+  ['tieDia','tieZoneS1','tieZoneS2','tieZoneS3','tieZoneL1','tieZoneL3'].forEach(id=>{
+    document.getElementById(id).dispatchEvent(new Event('change', {bubbles:true}));
+  });
+}
+document.getElementById('autoTiesBtn').addEventListener('click', autofillTies);
+
+/* === Автоподбор основного (продольного) армирования по минимуму нормы ===
+   В отличие от хомутов, здесь нет прямой формулы — минимальное армирование
+   зависит от несущей способности при заданных N_Ed/M, поэтому перебираются
+   варианты (диаметр угловых стержней × кол-во стержней по сторонам) через ту
+   же evaluateColumn, что и обычный расчёт, и выбирается вариант с наименьшей
+   площадью A_s, проходящий по прочности и по детализации (кроме полей самих
+   хомутов — они подбираются отдельной кнопкой и не входят в этот перебор).
+   Диаметр промежуточных стержней в переборе не варьируется — он всегда
+   принимается минимальным (конструктивным): их добавляют только ради шага
+   между осями, не ради прочности, поэтому утяжелять их незачем. */
+function autofillMainBars(){
+  const interDiaConstructive = BAR_DIAMETERS[0];
+  const base = {
+    b: parseFloat(document.getElementById('colB').value),
+    h: parseFloat(document.getElementById('colH').value),
+    l: parseFloat(document.getElementById('colL').value),
+    mu: parseFloat(document.getElementById('colMu').value),
+    fck: parseFloat(document.getElementById('concreteClass').value),
+    fyk: parseFloat(document.getElementById('steelClass').value),
+    coverA: parseFloat(document.getElementById('coverA').value),
+    tieDia: parseFloat(document.getElementById('tieDia').value),
+    L1: parseFloat(document.getElementById('tieZoneL1').value),
+    s1: parseFloat(document.getElementById('tieZoneS1').value),
+    s2: parseFloat(document.getElementById('tieZoneS2').value),
+    L3: parseFloat(document.getElementById('tieZoneL3').value),
+    s3: parseFloat(document.getElementById('tieZoneS3').value),
+    lapEnabled: document.getElementById('lapEnabled').checked,
+    lapZ0: parseFloat(document.getElementById('lapZ0').value) || 0,
+    lapLen: parseFloat(document.getElementById('lapLen').value) || 0,
+    lapStep: parseFloat(document.getElementById('lapStep').value) || 0,
+    // Поля — в тоннах/тонна-метрах, evaluateColumn ждёт кН/кН·м.
+    NEd: parseFloat(document.getElementById('NEd').value) * TS,
+    M01h: parseFloat(document.getElementById('M01h').value) * TS,
+    M02h: parseFloat(document.getElementById('M02h').value) * TS,
+    M01b: parseFloat(document.getElementById('M01b').value) * TS,
+    M02b: parseFloat(document.getElementById('M02b').value) * TS
+  };
+  if (!['b','h','l','NEd'].every(k=>Number.isFinite(base[k])&&base[k]>0)){
+    document.getElementById('warnNote').innerHTML =
+      '<div class="warn-note">Заполните сечение, длину и нагрузки перед автоподбором армирования.</div>';
+    return;
+  }
+
+  let best = null;
+  for (const barDia of BAR_DIAMETERS){
+    for (let nb = 2; nb <= 10; nb++){
+      for (let nh = 2; nh <= 10; nh++){
+        const r = evaluateColumn({ ...base, barDia, interDia: interDiaConstructive, nb, nh });
+        const passes = r.feasible && r.strengthOK && r.asMinOK && r.asMaxOK &&
+          r.barDiaOK && r.restraintOK;
+        if (passes && (!best || r.As < best.As)){
+          best = { barDia, nb, nh, As: r.As };
+        }
+      }
+    }
+  }
+
+  if (!best){
+    document.getElementById('warnNote').innerHTML =
+      '<div class="warn-note">Не удалось подобрать продольное армирование в пределах Ø12…32 и 2…10 стержней на сторону при текущих N_Ed/M — увеличьте сечение или класс бетона.</div>';
+    return;
+  }
+
+  document.getElementById('barDia').value = best.barDia;
+  document.getElementById('interDia').value = interDiaConstructive;
+  document.getElementById('nBarB').value = best.nb;
+  document.getElementById('nBarH').value = best.nh;
+  ['barDia','interDia','nBarB','nBarH'].forEach(id=>{
+    document.getElementById(id).dispatchEvent(new Event('change', {bubbles:true}));
+  });
+}
+document.getElementById('autoMainBarsBtn').addEventListener('click', autofillMainBars);
+
+/* === Автопересчёт при изменении исходных данных ===
+   «Сечение и материалы» / «Расчётные усилия» → пересчитать армирование по
+   минимуму нормы (а оно, в свою очередь, своим change на barDia/interDia/
+   nBarB/nBarH — см. autofillMainBars выше — каскадом запускает пересчёт
+   хомутов ниже). Изменение самого армирования (класс стали, защитный слой,
+   диаметры/число стержней) → пересчитать только хомуты, без переподбора
+   армирования, чтобы не затирать то, что пользователь только что задал. */
+const AUTOFILL_SECTION_LOADS_IDS = new Set(['colB','colH','colL','colMu','concreteClass','NEd','M01h','M02h','M01b','M02b']);
+const AUTOFILL_REINFORCEMENT_IDS = new Set(['steelClass','coverA','barDia','interDia','nBarB','nBarH']);
+// При программном восстановлении состояния (localStorage/файл/QR) applyAppState
+// проставляет все поля подряд и рассылает change-события — без этого флага
+// восстановление NEd/M01h/.../M02b (идут в FORM_FIELD_IDS позже армирования)
+// заново запускало бы автоподбор и затирало уже восстановленные Ø/шаг хомутов.
+let suppressAutofillCascade = false;
+document.getElementById('inputsCard').addEventListener('change', event => {
+  if (suppressAutofillCascade) return;
+  const id = event.target.id;
+  if (AUTOFILL_SECTION_LOADS_IDS.has(id)) autofillMainBars();
+  else if (AUTOFILL_REINFORCEMENT_IDS.has(id)) autofillTies();
+});
+
+/* === Сохранение введённых данных между визитами (localStorage) === */
+const FORM_STORAGE_KEY = 'psdpro-raschet-kolonny-v1';
+const FORM_DATA_FORMAT = 'psdpro-raschet-kolonny';
+const FORM_FIELD_IDS = [
+  'colB','colH','colL','colMu','concreteClass','steelClass','coverA',
+  'barDia','interDia','nBarB','nBarH','tieDia',
+  'tieZoneL1','tieZoneS1','tieZoneS2','tieZoneL3','tieZoneS3','tieEndOffset',
+  'lapEnabled','lapZ0','lapLen','lapStep',
+  'NEd','M01h','M02h','M01b','M02b'
+];
+function buildAppState(){
+  const state = {};
+  FORM_FIELD_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    state[id] = (el.type === 'checkbox') ? el.checked : el.value;
+  });
+  return state;
+}
+function applyAppState(state){
+  suppressAutofillCascade = true;
+  try{
+    FORM_FIELD_IDS.forEach(id=>{
+      if(!(id in state)) return;
+      const el = document.getElementById(id);
+      if(!el) return;
+      if(el.type === 'checkbox') el.checked = state[id];
+      else el.value = state[id];
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+  } finally {
+    suppressAutofillCascade = false;
+  }
+}
+function saveFormState(){
+  try{ localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(buildAppState())); }catch(e){}
+}
+function loadFormState(){
+  try{
+    const raw = localStorage.getItem(FORM_STORAGE_KEY);
+    if(!raw) return;
+    applyAppState(JSON.parse(raw));
+  }catch(e){}
+}
+document.getElementById('inputsCard').addEventListener('input', saveFormState);
+document.getElementById('inputsCard').addEventListener('change', saveFormState);
+
+// === Сохранение/загрузка расчёта в файл .json ===
+function exportDataFile(){
+  const state = buildAppState();
+  state.format = FORM_DATA_FORMAT;
+  state.version = 1;
+  state.savedAt = new Date().toISOString();
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `raschet-kolonny-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importDataFile(inputEl){
+  const file = inputEl.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      if(data.format !== FORM_DATA_FORMAT){
+        alert('Этот файл не подходит для калькулятора «Расчёт монолитной колонны» (сохранён другим калькулятором).');
+        return;
+      }
+      applyAppState(data);
+      saveFormState();
+      calc();
+    }catch(e){
+      alert('Не удалось прочитать файл — проверьте, что это .json, сохранённый кнопкой «Сохранить» на этой странице.');
+    }
+  };
+  reader.readAsText(file);
+  inputEl.value = '';
+}
+
+/* === QR-проверка расчёта === */
+function buildShareUrl(){
+  const values = FORM_FIELD_IDS.map(id=>{
+    const el = document.getElementById(id);
+    if(!el) return '';
+    return (el.type === 'checkbox') ? (el.checked ? 1 : 0) : el.value;
+  });
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(values))));
+  const url = new URL(window.location.href);
+  url.search = ''; url.hash = '';
+  url.searchParams.set('d', encoded);
+  return url.toString();
+}
+function applyShareStateFromUrl(){
+  try{
+    const encoded = new URLSearchParams(window.location.search).get('d');
+    if (!encoded) return false;
+    const values = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+    FORM_FIELD_IDS.forEach((id,i)=>{
+      if (i>=values.length) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!Number(values[i]);
+      else el.value = values[i];
+    });
+    return true;
+  }catch(e){ return false; }
+}
+function generateQrDataUrl(text){
+  if (typeof QRCode === 'undefined') return '';
+  const tmp = document.createElement('div');
+  tmp.style.cssText = 'position:absolute;left:-9999px;top:-9999px;';
+  document.body.appendChild(tmp);
+  try{
+    new QRCode(tmp, { text, width:300, height:300, correctLevel: QRCode.CorrectLevel.L });
+    const c = tmp.querySelector('canvas');
+    return c ? c.toDataURL('image/png') : '';
+  }catch(e){ return ''; }
+  finally{ document.body.removeChild(tmp); }
+}
+
+/* === Расчётная записка (печать, А4) === */
+// Клонируем живую SVG-схему без id — иначе в документе окажется два элемента
+// с одинаковым id (оригинал на странице + копия в printArea).
+function cloneSvgNoId(id){
+  const el = document.getElementById(id);
+  if (!el) return '';
+  const clone = el.cloneNode(true);
+  clone.removeAttribute('id');
+  return clone.outerHTML;
+}
+function buildReport(){
+  const r = window._kolCalc;
+  if (!r) return '';
+  const dateStr = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const tbl = list => `<table class="pr-data-table">${list.map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>`;
+
+  const rowsGeom = [
+    ['Сечение b×h, мм', `${fmt(r.b,0)}×${fmt(r.h,0)}`],
+    ['Геометрическая длина l, мм', fmt(r.l,0)],
+    ['Коэффициент приведения μ', fmt(r.mu,2)],
+    ['Класс бетона', `f<sub>ck</sub> = ${r.fck} МПа`],
+    ['Класс арматуры', `f<sub>yk</sub> = ${r.fyk} МПа`],
+    ['Защитный слой до оси арматуры a, мм', fmt(r.coverA,0)]
+  ];
+  const rowsReinf = [
+    ['Диаметр угловых / промежуточных стержней, мм', `Ø${r.barDia} / Ø${r.interDia}`],
+    ['Стержней по стороне b / h', `${r.nb} / ${r.nh}`],
+    ['Всего стержней / A<sub>s</sub>, мм²', `${r.nBars} (4 угл. + ${r.nInterBars} пром.) / ${fmt(r.As,0)} (ρ=${fmt(r.rho*100,2)}%)`],
+    ['Хомуты Ø, мм', `Ø${r.tieDia}`],
+    ['Нижняя зона: длина / шаг, мм', `${fmt(r.L1,0)} / ${fmt(r.s1,0)}`],
+    ['Средняя зона: длина / шаг, мм', `${fmt(r.L2,0)} / ${fmt(r.s2,0)}`],
+    ['Верхняя зона: длина / шаг, мм', `${fmt(r.L3,0)} / ${fmt(r.s3,0)}`]
+  ];
+  if (r.lapEnabled) rowsReinf.push(['Зона нахлёста: от…до / шаг, мм', `${fmt(r.lapZ0,0)}…${fmt(r.lapZ0+r.lapLen,0)} / ${fmt(r.lapStep,0)}`]);
+  const rowsLoad = [
+    ['N<sub>Ed</sub>, кН', fmt(r.NEd,0)],
+    ['M<sub>01,h</sub> / M<sub>02,h</sub>, кН·м', `${fmt(r.M01h,1)} / ${fmt(r.M02h,1)}`],
+    ['M<sub>01,b</sub> / M<sub>02,b</sub>, кН·м', `${fmt(r.M01b,1)} / ${fmt(r.M02b,1)}`]
+  ];
+  const shareUrl = buildShareUrl();
+  const qrTarget = new URL('https://www.psdpro.kz/raschet-kolonny.html');
+  qrTarget.searchParams.set('d', new URL(shareUrl).searchParams.get('d') || '');
+  const qr = generateQrDataUrl(qrTarget.toString());
+  const qrBlock = qr
+    ? `<div class="pr-qrrow"><div class="pr-qr"><img src="${qr}" alt="QR-код проверки расчёта"></div>
+        <div class="pr-qrdesc"><strong>Повторное открытие расчёта</strong><br>Сканируйте QR-код: калькулятор PSD PRO откроется с сохранёнными исходными данными.</div></div>`
+    : '';
+
+  // ── Итоговая сводка (баннер + плитки использования + мини-таблица) — в конце записки, как результаты расчёта ──
+  const tile = (label, pass, num, sub) => `<div class="pr-tile ${pass?'ok':'bad'}"><div class="lbl">${label}</div><div class="num">${num}</div><div class="sub">${sub}</div></div>`;
+  const interactionTile = r.interaction!=null
+    ? tile('Совместное действие моментов (5.39)', r.biaxOK, `${fmt(r.interaction,2)} / 1,00`, r.biaxOK?'условие выполняется':'условие не выполняется')
+    : tile('Критерий совместности (5.38)', true, 'не требуется', 'раздельных проверок достаточно');
+  const summaryTiles = `<div class="pr-tiles">
+    ${tile('Использование по h', r.uH<=1, fmt(r.uH*100,1)+'%', `M_Ed,h/M_Rd,h`)}
+    ${tile('Использование по b', r.uB<=1, fmt(r.uB*100,1)+'%', `M_Ed,b/M_Rd,b`)}
+    ${interactionTile}
+  </div>`;
+  const miniTable = [
+    ['Проверка гибкости', (r.dirH.secondOrder||r.dirB.secondOrder) ? 'эффекты II рода учтены (5.8.8)' : 'не требуется (λ ≤ λ_lim)'],
+    ['Продольная арматура', `${fmt(r.As,0)} мм² (${r.As>=r.AsMin?'≥':'<'} A_s,min=${fmt(r.AsMin,0)} мм²)`],
+    ['Поперечная арматура', `Ø${r.tieDia} / ${fmt(r.s1,0)}–${fmt(r.s2,0)} мм`],
+    ['Детализация §9.5', r.detailingOK ? 'выполняется' : 'требует проверки']
+  ];
+  const summaryBlock = `
+    <div class="pr-summary ${r.ok?'pass':'fail'}">
+      <div class="elhead"><span>Колонна ${fmt(r.b,0)}×${fmt(r.h,0)} мм</span></div>
+      <div class="verdict">${document.getElementById('verdict').textContent}</div>
+      ${summaryTiles}
+      <table class="pr-mini-table">${miniTable.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
+      <div class="pr-concl">${r.ok
+        ? 'Заключение: несущая способность и детализация колонны по приведённым данным соответствуют требованиям СП РК EN 1992-1-1.'
+        : (r.strengthOK ? 'Заключение: по несущей способности сечение проходит проверку, однако имеются замечания по детализации армирования — их необходимо устранить.' : 'Заключение: несущая способность недостаточна; требуется уточнение расчётной модели или подбор сечения и армирования.')}</div>
+    </div>`;
+
+  return `
+    <div class="pr-head">
+      <div class="pr-kicker">PSD PRO · Расчётная записка</div>
+      <h1>Расчёт монолитной колонны</h1>
+      <div class="meta">
+        <div class="ref">СП РК EN 1992-1-1:2004/2011, §5.2, §5.8, §6.1, §9.5<br>γ<sub>C</sub>=1,5; γ<sub>S</sub>=1,15; α<sub>cc</sub>=0,85</div>
+        <div class="date">Дата формирования<br><strong>${dateStr}</strong></div>
+      </div>
+    </div>
+    <div class="pr-status ${r.ok?'pass':'fail'}">
+      <span class="pr-status-label">Результат</span>
+      <strong>${document.getElementById('verdict').textContent}</strong>
+      <span class="pr-status-detail">Подробная проверка<br>в разделе 6</span>
+    </div>
+    <div class="pr-sec"><h2>1. Геометрия и материалы</h2>${tbl(rowsGeom)}</div>
+    <div class="pr-sec"><h2>2. Армирование</h2>${tbl(rowsReinf)}</div>
+    <div class="pr-sec"><h2>3. Расчётные усилия</h2>${tbl(rowsLoad)}</div>
+    <div class="pr-sec pr-diagrams">
+      <h2>4. Расчётная схема</h2>
+      <div class="pr-diagram-row">
+        <div class="pr-diagram"><div class="cap">Объёмный вид</div>${cloneSvgNoId('columnIso')}</div>
+        <div class="pr-diagram"><div class="cap">Сечение</div>${cloneSvgNoId('columnSection')}</div>
+        <div class="pr-diagram pr-diagram-wide"><div class="cap">Расстановка хомутов по высоте</div>${cloneSvgNoId('columnElevation')}</div>
+      </div>
+    </div>
+    <div class="pr-sec"><h2>5. Ход расчёта</h2><div class="steps">${document.getElementById('steps').innerHTML}</div></div>
+    <div class="pr-sec">
+      <h2>6. Результаты расчёта</h2>
+      ${summaryBlock}
+      <div class="pr-checklist">${document.getElementById('checkRows').innerHTML}</div>
+    </div>
+    <div class="pr-sec pr-verify-inline"><h2>7. Проверка расчёта по QR-коду</h2>${qrBlock}</div>
+    <div class="pr-foot"><strong>Область применения:</strong> несейсмический расчёт прямоугольного/квадратного сечения.
+      Круглые сечения и сейсмическая детализация не рассматриваются. Документ сформирован автоматически
+      калькулятором PSD PRO; при расчёте принято φ<sub>ef</sub> = 0 (ползучесть не учтена), коэффициент μ одинаков для обоих направлений. Результат подлежит проверке инженером.</div>`;
+}
+function fillPrintArea(){
+  const el = document.getElementById('printArea');
+  if (document.getElementById('printBtn').disabled){ el.innerHTML = ''; return false; }
+  el.innerHTML = buildReport();
+  return true;
+}
+function printReport(){
+  if (!fillPrintArea()) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+}
+window.addEventListener('beforeprint', fillPrintArea);
+
+/* === Инициализация === */
+applyShareStateFromUrl();
+loadFormState();
+calc();
+</script>
+
+<script>
+/* Живая SVG-схема: независима от расчётных формул и внешних библиотек. */
+(() => {
+  const ids = new Set(['colB','colH','colL','concreteClass','coverA','barDia','interDia','nBarB','nBarH','tieDia',
+    'tieZoneL1','tieZoneS1','tieZoneS2','tieZoneL3','tieZoneS3','tieEndOffset',
+    'lapEnabled','lapZ0','lapLen','lapStep']);
+  const get = id => document.getElementById(id);
+  const iso = get('columnIso');
+  const section = get('columnSection');
+  const elevation = get('columnElevation');
+  const summary = get('columnDiagramSummary');
+  const collapsedSummary = get('sectionCollapsedSummary');
+  const message = get('columnDiagramMessage');
+  const tieLayout = get('columnTieLayout');
+  const number = id => {
+    const raw = get(id).value.trim();
+    return raw === '' ? NaN : Number(raw);
+  };
+  const checked = id => get(id).checked;
+  const f = value => Number(value.toFixed(2));
+  const label = value => value.toLocaleString('ru-RU', {maximumFractionDigits:2});
+  const point = p => `${f(p[0])},${f(p[1])}`;
+  const line = (x1,y1,x2,y2,attrs='') => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" ${attrs}/>`;
+  const text = (x,y,value,attrs='') => `<text x="${f(x)}" y="${f(y)}" ${attrs}>${value}</text>`;
+  const dimStyle = 'stroke="#91a4c6" stroke-width="1"';
+  const textStyle = 'fill="#d6e4ff" font-size="14" text-anchor="middle"';
+  const extension = (x1,y1,x2,y2) => line(x1,y1,x2,y2, 'stroke="#647797" stroke-width="0.8"');
+  const dimension = (x1,y1,x2,y2) => {
+    const a = Math.atan2(y2-y1,x2-x1), dx = 4*Math.cos(a+Math.PI/3), dy = 4*Math.sin(a+Math.PI/3);
+    return line(x1,y1,x2,y2,dimStyle) + line(x1-dx,y1-dy,x1+dx,y1+dy,dimStyle) + line(x2-dx,y2-dy,x2+dx,y2+dy,dimStyle);
+  };
+  const empty = content => `<text x="210" y="175" fill="#91a4c6" font-size="14" text-anchor="middle">${content}</text>`;
+
+  function drawIso(b,h,l) {
+    // Одинаковый масштаб по всем трём осям, ортографическая изометрия.
+    const c = Math.sqrt(3)/2;
+    const scale = Math.min(240/(c*(b+h)), 236/(l+(b+h)/2));
+    const left = (420-c*(b+h)*scale)/2;
+    const project = (x,y,z) => [left+c*(x-y+h)*scale, 30+(l-z+(x+y)/2)*scale];
+    const p = [project(0,0,0),project(b,0,0),project(b,h,0),project(0,h,0)];
+    const t = [project(0,0,l),project(b,0,l),project(b,h,l),project(0,h,l)];
+    const face = (points,fill) => `<polygon points="${points.map(point).join(' ')}" fill="${fill}" stroke="#7da6d8" stroke-width="1.2" stroke-linejoin="round"/>`;
+    let svg = `<title>Колонна ${label(b)} × ${label(h)} мм, длина ${label(l)} мм</title>
+      <defs><linearGradient id="columnFaceLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#385c88"/><stop offset="1" stop-color="#243c5b"/></linearGradient><linearGradient id="columnFaceDark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1a2d47"/><stop offset="1" stop-color="#29496e"/></linearGradient></defs>`;
+    svg += face([p[1],p[2],t[2],t[1]],'url(#columnFaceDark)');
+    svg += face([p[2],p[3],t[3],t[2]],'url(#columnFaceLight)');
+    svg += face(t,'#587ba4');
+    svg += line(...t[2],...p[2],'stroke="#a9d5ff" stroke-width="1.4"');
+    // Геометрическая длина от низа до верха, без коэффициента μ.
+    const lx = left-28;
+    svg += extension(t[3][0]-4,t[3][1],lx-6,t[3][1]);
+    svg += extension(p[3][0]-4,p[3][1],lx-6,p[3][1]);
+    svg += dimension(lx,t[3][1],lx,p[3][1]);
+    const ly = (t[3][1]+p[3][1])/2;
+    svg += text(lx-10,ly,`l = ${label(l)}`,`${textStyle} transform="rotate(-90 ${f(lx-10)} ${f(ly)})"`);
+    // Выносные подписи у основания остаются читаемыми и у тонкой колонны.
+    const bMid = [(p[3][0]+p[2][0])/2,(p[3][1]+p[2][1])/2];
+    const hMid = [(p[1][0]+p[2][0])/2,(p[1][1]+p[2][1])/2];
+    svg += `<polyline points="${point(bMid)} ${point([bMid[0]-12,288])} 112,288" fill="none" ${dimStyle}/>`;
+    svg += `<polyline points="${point(hMid)} ${point([hMid[0]+12,311])} 308,311" fill="none" ${dimStyle}/>`;
+    svg += text(112,307,`b = ${label(b)}`,textStyle);
+    svg += text(308,332,`h = ${label(h)}`,textStyle);
+    return svg;
+  }
+
+  // Справочная компоновка по тому же критерию, что restraintCheck:
+  // непосредственно удерживаем каждую пару промежуточных стержней,
+  // удалённых от углов более чем на 150 мм. Одна связь держит два стержня.
+  // Это консервативный вариант, без оптимизации числа шпилек.
+  function crossTiePositions(dim,n,a) {
+    const span=dim-2*a, step=span/(n-1), positions=[];
+    for(let i=1;i<n-1;i++) {
+      const offset=i*step;
+      if (Math.min(offset,(n-1-i)*step)>150) positions.push(a+offset);
+    }
+    return positions;
+  }
+
+  // Решение, как расставлять дополнительное закрепление промежуточных
+  // стержней (§9.5.3(6) требует закрепления, но не задаёт форму — обе
+  // раскладки ниже ему удовлетворяют одинаково: важно лишь, что каждый
+  // незакреплённый стержень связан с противоположной гранью):
+  // ромб (деталь «5» по справочнику вязаных каркасов) растягивается на всё
+  // сечение, поэтому осмысленно выглядит ТОЛЬКО когда он один — ровно по
+  // одной незакреплённой позиции на каждой из двух осей, других элементов
+  // нет и перекрывать нечего. При 2+ позициях на какой-либо оси несколько
+  // полноразмерных ромбов неизбежно накладываются друг на друга — в этом
+  // случае используем прямые шпильки по числу позиций, как и раньше (это
+  // не хуже нормативно: п.9.5.3(6) к форме не привязан, только к факту
+  // закрепления). Это не меняет расчёт (restraintCheck/detailingOK) —
+  // только то, как схема иллюстрирует уже посчитанное число позиций.
+  function buildTieLayout(b,h,nb,nh,a) {
+    const vert  = crossTiePositions(h,nh,a); // незакреплённые по высоте — грани лево/право
+    const horiz = crossTiePositions(b,nb,a); // незакреплённые по ширине — грани верх/низ
+    if (vert.length===1 && horiz.length===1) {
+      return { diamonds: [{ vertY:vert[0], horizX:horiz[0] }], vert: [], horiz: [] };
+    }
+    return { diamonds: [], vert, horiz };
+  }
+
+  function drawSection(b,h,reinforcement) {
+    const scale = Math.min(252/b,288/h);
+    const w = b*scale, d = h*scale, x = (420-w)/2, y = 42+(288-d)/2;
+    let svg = `<title>Сечение ${label(b)} × ${label(h)} мм</title>
+      <rect data-part="concrete" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(d)}" fill="#253950" stroke="#8eb5df" stroke-width="1.4"/>`;
+    svg += extension(x,y-5,x,16) + extension(x+w,y-5,x+w,16) + dimension(x,22,x+w,22);
+    svg += text(210,14,`b = ${label(b)}`,textStyle);
+    svg += extension(x+w+5,y,x+w+30,y) + extension(x+w+5,y+d,x+w+30,y+d) + dimension(x+w+24,y,x+w+24,y+d);
+    const hx=x+w+43, hy=y+d/2;
+    svg += text(hx,hy,`h = ${label(h)}`,`${textStyle} transform="rotate(-90 ${f(hx)} ${f(hy)})"`);
+    if (!reinforcement) return svg + text(210,408,'Армирование не отображено', 'fill="#f4b942" font-size="13" text-anchor="middle"');
+    const {a,barDia,interDia,nb,nh,tieDia} = reinforcement;
+    const maxBarDia = Math.max(barDia,interDia);
+    // a задано до центра стержня. Хомут снаружи продольных стержней (по наибольшему из диаметров).
+    const inset = (a-maxBarDia/2-tieDia/2)*scale;
+    svg += `<rect data-part="tie" x="${f(x+inset)}" y="${f(y+inset)}" width="${f(w-2*inset)}" height="${f(d-2*inset)}" rx="${f(Math.min(tieDia*scale*1.5,(w-2*inset)/4,(d-2*inset)/4))}" fill="none" stroke="#729cc6" stroke-width="${f(tieDia*scale)}"/>`;
+    // Два конца наружного хомута соединены с его контуром в верхнем
+    // правом углу. Один конец подходит по верхней грани, второй — по правой;
+    // после закруглённого загиба хвосты направлены внутрь сечения.
+    {
+      const tw = tieDia*scale;
+      const r = Math.max(tw*2.2, 5.5);
+      const rightX = x+w-inset, topY = y+inset;
+      const reach = r*2.8, tail = r*2.0;
+      const hookTop = `M${f(rightX-reach)},${f(topY)} L${f(rightX-r)},${f(topY)} Q${f(rightX)},${f(topY)} ${f(rightX)},${f(topY+r)} L${f(rightX-tail)},${f(topY+r+tail)}`;
+      const hookRight = `M${f(rightX)},${f(topY+reach)} L${f(rightX)},${f(topY+r)} Q${f(rightX)},${f(topY)} ${f(rightX-r)},${f(topY)} L${f(rightX-r-tail)},${f(topY+tail)}`;
+      svg += `<path data-part="tie-whisker" d="${hookTop}" fill="none" stroke="#729cc6" stroke-width="${f(tw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      svg += `<path data-part="tie-whisker" d="${hookRight}" fill="none" stroke="#729cc6" stroke-width="${f(tw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    // Шпильки крепят промежуточные (не угловые) стержни — их диаметр interDia.
+    // Загибы вокруг них условные: радиус и хвост служат только для читаемости.
+    const layout = buildTieLayout(b,h,nb,nh,a);
+    const radius = (interDia+tieDia)/2*scale;
+    // bx,by — мм-координаты начала шпильки (угол крюка), length — длина
+    // прямого участка в мм, rotation — угол поворота в градусах (0/90 для
+    // прямых шпилек вдоль осей, произвольный для диагональных).
+    const crossTie = (bx,by,length,rotation,direction,index) => {
+      const r=radius, q=r/Math.sqrt(2), len=length*scale;
+      const tail=Math.min(2*r,len/4), t=tail/Math.sqrt(2);
+      const path=`M${f(-q+t)},${f(q+t)} L${f(-q)},${f(q)} A${f(r)},${f(r)} 0 0 1 0,${f(-r)} L${f(len)},${f(-r)} A${f(r)},${f(r)} 0 0 1 ${f(len+q)},${f(q)} L${f(len+q-t)},${f(q+t)}`;
+      return `<path data-part="crosstie" data-direction="${direction}" data-index="${index}" transform="translate(${f(x+bx*scale)} ${f(y+by*scale)}) rotate(${rotation})" d="${path}" fill="none" stroke="#f4b942" stroke-width="${f(tieDia*scale)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    };
+    // Деталь «5» справочника вязаных каркасов — дополнительный хомут: когда
+    // незакреплённая позиция ровно одна на каждой оси, даём ЗАМКНУТЫЙ
+    // ромбовидный хомут через 4 точки (без крюков — просто охватывает
+    // стержни, как и наружный хомут), а не 2 отдельные прямые шпильки. Во
+    // всех остальных случаях (2+ позиций на какой-либо оси) — обычные
+    // прямые шпильки с крюками (см. buildTieLayout, почему).
+    const px = p => f(x+p[0]*scale), py = p => f(y+p[1]*scale);
+    layout.diamonds.forEach(({vertY,horizX},i)=>{
+      const pLeft=[a,vertY], pRight=[b-a,vertY], pTop=[horizX,a], pBottom=[horizX,h-a];
+      svg += `<path data-part="crosstie" data-direction="diamond" data-index="${i}" d="M${px(pTop)},${py(pTop)} L${px(pRight)},${py(pRight)} L${px(pBottom)},${py(pBottom)} L${px(pLeft)},${py(pLeft)} Z" fill="none" stroke="#f4b942" stroke-width="${f(tieDia*scale)}" stroke-linejoin="round"/>`;
+    });
+    layout.vert.forEach((by,i)=>{svg+=crossTie(a,by,b-2*a,0,'b',i);});
+    layout.horiz.forEach((bx,i)=>{svg+=crossTie(bx,a,h-2*a,90,'h',i);});
+    // Угловые стержни — по расчёту (barDia), промежуточные — конструктивно (interDia).
+    const bar = (bx,by,dia) => `<circle data-part="bar" cx="${f(x+bx*scale)}" cy="${f(y+by*scale)}" r="${f(dia*scale/2)}" fill="#7dd3a8"/>`;
+    for(let i=0;i<nb;i++) {
+      const bx = a+i*(b-2*a)/(nb-1);
+      const dia = (i===0||i===nb-1) ? barDia : interDia;
+      svg += bar(bx,a,dia)+bar(bx,h-a,dia);
+    }
+    for(let j=1;j<nh-1;j++) {
+      const by = a+j*(h-2*a)/(nh-1);
+      svg += bar(a,by,interDia)+bar(b-a,by,interDia);
+    }
+    // Размер a от грани бетона до оси верхнего левого (углового) стержня.
+    const ay = y+d+20;
+    svg += extension(x,y+d+3,x,ay+5)+extension(x+a*scale,y+d-a*scale+barDia*scale/2+3,x+a*scale,ay+5);
+    svg += dimension(x,ay,x+a*scale,ay);
+    svg += line(x+a*scale/2,ay,x+a*scale/2,ay+9,dimStyle);
+    svg += text(x,ay+26,`a = ${label(a)}`,'fill="#a7b9d4" font-size="13"');
+    const nInter = Math.max(0,2*nb+2*nh-4-4);
+    const barsLabel = nInter>0 ? `4Ø${label(barDia)} + ${nInter}Ø${label(interDia)}` : `4Ø${label(barDia)}`;
+    svg += text(210,408,`${barsLabel} · поперечная арматура Ø${label(tieDia)}`, 'fill="#7dd3a8" font-size="13" text-anchor="middle"');
+    return svg;
+  }
+
+  function drawElevation(l, widthDim, zones) {
+    // Единый масштаб по ширине и по высоте — соотношение сторон колонны (как на
+    // объёмном виде и сечении) сохраняется, а не растягивается в фиксированную рамку.
+    const top = 26, maxTrackH = 328, maxColW = 140;
+    const scale = Math.min(maxTrackH/l, maxColW/widthDim);
+    const trackH = l*scale, bottom = top + trackH;
+    const colW = widthDim*scale, colX = 210 - colW/2;
+    // z=0 — низ колонны (нижняя зона L1), z=l — верх (верхняя зона L3);
+    // на экране низ колонны рисуем внизу картинки, поэтому y убывает с ростом z.
+    const z2y = z => bottom - z*scale;
+    let svg = `<title>Расстановка хомутов по зонам высоты, l = ${label(l)} мм</title>`;
+    svg += `<rect x="${f(colX)}" y="${f(top)}" width="${f(colW)}" height="${f(trackH)}" fill="#253950" stroke="#8eb5df" stroke-width="1.4"/>`;
+    // подсветка нижней/верхней зон (у балки/плиты — сокращённый шаг)
+    svg += `<rect x="${f(colX)}" y="${f(z2y(zones.L1))}" width="${f(colW)}" height="${f(zones.L1*scale)}" fill="rgba(125,211,168,.14)"/>`;
+    svg += `<rect x="${f(colX)}" y="${f(z2y(l))}" width="${f(colW)}" height="${f(zones.L3*scale)}" fill="rgba(125,211,168,.14)"/>`;
+    svg += line(colX,z2y(zones.L1),colX+colW,z2y(zones.L1),'stroke="#4f8ef7" stroke-width="1" stroke-dasharray="3,2"');
+    svg += line(colX,z2y(l-zones.L3),colX+colW,z2y(l-zones.L3),'stroke="#4f8ef7" stroke-width="1" stroke-dasharray="3,2"');
+    // anchor='start' — первый хомут точно в z0, остаток шага уходит к z1 (используется
+    // для нижней зоны и средней — привязка к нижнему стыку/границе).
+    // anchor='end' — первый хомут точно в z1, остаток уходит к z0 (верхняя зона —
+    // привязка к верхнему стыку, иначе крайний хомут не совпадал бы с верхней гранью).
+    const ticks = (z0,z1,step,color,anchor='start') => {
+      let s = '';
+      const n = Math.floor((z1-z0)/step + 1e-6);
+      for (let i=0;i<=n;i++){
+        const y = anchor==='end' ? z2y(z1 - i*step) : z2y(z0 + i*step);
+        s += line(colX-5,y,colX+colW+5,y,`stroke="${color}" stroke-width="1.6"`);
+      }
+      return s;
+    };
+    // Первый хомут у стыка ставится не на самой грани (z=0/z=l), а с отступом
+    // (конструктивная практика, 50…100 мм, см. поле «Отступ…» — числового
+    // предела в СП РК EN 1992-1-1 для колонн нет).
+    const o = zones.offset || 0;
+    svg += ticks(o, zones.L1, zones.s1, '#7dd3a8', 'start');
+    svg += ticks(zones.L1, l-zones.L3, zones.s2, '#4f8ef7', 'start');
+    svg += ticks(l-zones.L3, l-o, zones.s3, '#7dd3a8', 'end');
+    if (zones.lap && zones.lap.enabled){
+      const lz0 = zones.lap.z0, lz1 = zones.lap.z0+zones.lap.len;
+      svg += `<rect x="${f(colX-8)}" y="${f(z2y(lz1))}" width="${f(colW+16)}" height="${f((lz1-lz0)*scale)}" fill="rgba(244,185,66,.16)" stroke="#f4b942" stroke-width="1" stroke-dasharray="2,2"/>`;
+      svg += ticks(lz0, lz1, zones.lap.step, '#f4b942');
+      svg += text(colX+colW+54, (z2y(lz0)+z2y(lz1))/2, `нахлёст s=${label(zones.lap.step)}`, 'fill="#f4b942" font-size="13" text-anchor="middle" transform="rotate(-90 '+f(colX+colW+54)+' '+f((z2y(lz0)+z2y(lz1))/2)+')"');
+    }
+    // подписи зон слева
+    const labelAt = (z0,z1,txt,color) => text(colX-14, (z2y(z0)+z2y(z1))/2, txt, `fill="${color}" font-size="13" text-anchor="end"`);
+    svg += labelAt(0,zones.L1,`L₁=${label(zones.L1)}, s₁=${label(zones.s1)}`,'#7dd3a8');
+    svg += labelAt(zones.L1,l-zones.L3,`L₂=${label(l-zones.L1-zones.L3)}, s₂=${label(zones.s2)}`,'#4f8ef7');
+    svg += labelAt(l-zones.L3,l,`L₃=${label(zones.L3)}, s₃=${label(zones.s3)}`,'#7dd3a8');
+    svg += text(colX-20,16,`l=${label(l)}`,'fill="#91a4c6" font-size="12" text-anchor="middle"');
+    svg += text(colX-20,bottom+16,'0','fill="#91a4c6" font-size="12" text-anchor="middle"');
+    return svg;
+  }
+
+  function update() {
+    const b=number('colB'),h=number('colH'),l=number('colL');
+    if (![b,h,l].every(v=>Number.isFinite(v)&&v>0)) {
+      summary.textContent='Задайте размеры колонны';
+      iso.innerHTML=empty('Введите b, h и l больше нуля');
+      section.innerHTML=empty('Ожидание размеров');
+      elevation.innerHTML=empty('Ожидание размеров');
+      iso.setAttribute('aria-label','Размеры колонны не заданы');
+      section.setAttribute('aria-label','Размеры сечения не заданы');
+      elevation.setAttribute('aria-label','Длина колонны не задана');
+      message.hidden=true;
+      tieLayout.textContent='Задайте размеры для схемы поперечной арматуры.';
+      if (collapsedSummary) collapsedSummary.textContent='';
+      return;
+    }
+    summary.innerHTML=`${label(b)} × ${label(h)} мм<small>Геометрическая длина l = ${label(l)} мм</small>`;
+    if (collapsedSummary) {
+      const concreteName = (CONCRETE.find(([,f])=>f===number('concreteClass'))||[])[0] || '';
+      collapsedSummary.textContent=`${label(h)}×${label(b)}, L=${label(l)}${concreteName?`, ${concreteName}`:''}`;
+    }
+    iso.innerHTML=drawIso(b,h,l);
+    iso.setAttribute('aria-label',`Колонна ${label(b)} на ${label(h)} мм, длина ${label(l)} мм`);
+    const a=number('coverA'),barDia=number('barDia'),interDia=number('interDia'),nb=number('nBarB'),nh=number('nBarH'),tieDia=number('tieDia');
+    const maxBarDia=Math.max(barDia,interDia);
+    const L1=number('tieZoneL1'),s1=number('tieZoneS1'),s2=number('tieZoneS2'),L3=number('tieZoneL3'),s3=number('tieZoneS3');
+    const endOffset=number('tieEndOffset');
+    const lapOn=checked('lapEnabled'), lapZ0=number('lapZ0'), lapLen=number('lapLen'), lapStep=number('lapStep');
+    let warning='';
+    if (![a,barDia,interDia,tieDia].every(v=>Number.isFinite(v)&&v>0) || !Number.isInteger(nb) || !Number.isInteger(nh) || nb<2 || nh<2) {
+      warning='Для отображения арматуры задайте положительные диаметры и расстояние a; число стержней на каждой стороне — целое, не менее 2.';
+    } else if (nb>200 || nh>200) {
+      warning='Слишком много стержней для схемы. Укажите не более 200 на каждой стороне.';
+    } else if (2*a>=Math.min(b,h) || a<=maxBarDia/2+tieDia) {
+      warning='Арматура не помещается в сечении: проверьте расстояние a, размеры сечения и диаметры.';
+    } else if ((b-2*a)/(nb-1)<maxBarDia || (h-2*a)/(nh-1)<maxBarDia) {
+      warning='Стержни на схеме пересекаются. Проверьте их количество, диаметр и расстояние a.';
+    }
+    section.innerHTML=drawSection(b,h,warning?null:{a,barDia,interDia,nb,nh,tieDia});
+    const layout=warning?{diamonds:[],vert:[],horiz:[]}:buildTieLayout(b,h,nb,nh,a);
+    const straightCount=layout.vert.length+layout.horiz.length;
+    const crossTieCount=layout.diamonds.length+straightCount;
+    // Шаг между осями соседних продольных стержней — 50…400 мм (см. restraintCheck
+    // в evaluateColumn): при n=2 на широкой стороне шпильку ставить не на что,
+    // нужны дополнительные стержни, а не только шпильки.
+    const MIN_BAR_SPACING = 50, MAX_BAR_SPACING = 400;
+    const stepB = nb>=2 ? (b-2*a)/(nb-1) : (b-2*a);
+    const stepH = nh>=2 ? (h-2*a)/(nh-1) : (h-2*a);
+    const spacingIssues = [];
+    if (!warning && stepB>MAX_BAR_SPACING) spacingIssues.push(`по стороне b шаг стержней ${label(Math.round(stepB))} мм &gt; 400 мм — нужно больше стержней`);
+    if (!warning && stepH>MAX_BAR_SPACING) spacingIssues.push(`по стороне h шаг стержней ${label(Math.round(stepH))} мм &gt; 400 мм — нужно больше стержней`);
+    if (!warning && stepB<MIN_BAR_SPACING) spacingIssues.push(`по стороне b шаг стержней ${label(Math.round(stepB))} мм &lt; 50 мм — уберите стержни`);
+    if (!warning && stepH<MIN_BAR_SPACING) spacingIssues.push(`по стороне h шаг стержней ${label(Math.round(stepH))} мм &lt; 50 мм — уберите стержни`);
+    const tieNounParts = [];
+    if (layout.diamonds.length) tieNounParts.push(`${layout.diamonds.length} доп. хомут${layout.diamonds.length===1?'':'а'} ромбом`);
+    if (straightCount) tieNounParts.push(`${straightCount} шпил${straightCount===1?'ька':'ьки'}`);
+    const tieNoun = tieNounParts.join(' + ');
+    section.setAttribute('aria-label',`Сечение ${label(b)} на ${label(h)} мм${warning?'':`, 4 угловых стержня Ø${label(barDia)} и ${Math.max(0,2*nb+2*nh-8)} промежуточных Ø${label(interDia)} мм, наружный хомут${tieNoun?` и ${tieNoun} диаметром ${label(tieDia)} мм`:''} на уровень`}`);
+    const strongSuffix = tieNoun ? ` + ${tieNoun} Ø${label(tieDia)}` : '';
+    const detailParts = [];
+    if (layout.diamonds.length) detailParts.push(`Доп. хомут ромбом (деталь «5», по одной незакреплённой позиции на каждой оси) — 1 шт.`);
+    if (layout.vert.length) detailParts.push(`Прямых шпилек вдоль b — ${layout.vert.length} шт.`);
+    if (layout.horiz.length) detailParts.push(`Прямых шпилек вдоль h — ${layout.horiz.length} шт.`);
+    const tieDetail = detailParts.join(' ');
+    tieLayout.innerHTML=warning
+      ? 'Схема поперечной арматуры не показана — проверьте исходные данные.'
+      : `<strong>На один уровень: 1 наружный хомут Ø${label(tieDia)}${strongSuffix}</strong>
+         ${spacingIssues.length?`<span style="color:#f4b942">${spacingIssues.join('; ')}.</span>`:(crossTieCount?tieDetail:'По принятому критерию дополнительные шпильки не требуются.')}
+         <small>Предварительная схема по расположению продольных стержней. Загибы и анкеровка показаны условно. Шаг по высоте — на соседней схеме. Шпильки на рисунке не меняют расчёт; проверка закрепления ниже относится к одному наружному хомуту.</small>`;
+
+    let zoneWarning='';
+    if (![L1,s1,s2,L3,s3,endOffset].every(v=>Number.isFinite(v)&&v>=0) || s1<=0 || s2<=0 || s3<=0){
+      zoneWarning='Для схемы по высоте задайте неотрицательные длины зон и положительные шаги хомутов.';
+    } else if (L1+L3>l){
+      zoneWarning='Сумма длин нижней и верхней зон превышает длину колонны l.';
+    } else if (endOffset>L1 || endOffset>L3){
+      zoneWarning='Отступ первого/последнего хомута от стыка не должен превышать длину нижней/верхней зоны.';
+    } else if (lapOn && (![lapZ0,lapLen,lapStep].every(v=>Number.isFinite(v)) || lapLen<=0 || lapStep<=0 || lapZ0<0 || lapZ0+lapLen>l)){
+      zoneWarning='Проверьте зону нахлёста: начало, длина и шаг должны быть заданы и укладываться в длину колонны.';
+    }
+    if (!zoneWarning){
+      elevation.innerHTML=drawElevation(l,Math.max(b,h),{L1,s1,s2,L3,s3,offset:endOffset,lap:{enabled:lapOn,z0:lapZ0,len:lapLen,step:lapStep}});
+      elevation.setAttribute('aria-label',`Хомуты по зонам высоты: нижняя ${label(L1)} мм с шагом ${label(s1)}, средняя с шагом ${label(s2)}, верхняя ${label(L3)} мм с шагом ${label(s3)}`);
+    } else {
+      elevation.innerHTML=empty('Проверьте зоны хомутов');
+      elevation.setAttribute('aria-label','Зоны хомутов заданы некорректно');
+    }
+    const combinedWarning=[warning,zoneWarning].filter(Boolean).join(' ');
+    message.textContent=combinedWarning;
+    message.hidden=!combinedWarning;
+  }
+  const inputs=get('inputsCard');
+  const onEdit=event=>{if(ids.has(event.target.id)) update();};
+  inputs.addEventListener('input',onEdit);
+  inputs.addEventListener('change',onEdit);
+  update();
+})();
+
+</script>
+
+
+<script>
+/* Схема исходных усилий; расчётные формулы не изменяет. */
+(() => {
+  const get = id => document.getElementById(id);
+  const ids = new Set(['NEd','M01h','M02h','M01b','M02b']);
+  const number = id => {
+    const input = get(id);
+    return input.value.trim() === '' ? NaN : Number(input.value);
+  };
+  const label = (value, signed=false) => {
+    if (!Number.isFinite(value)) return '—';
+    const formatted = value.toLocaleString('ru-RU', {maximumSignificantDigits:10});
+    return (signed && value > 0 ? '+' : '') + formatted;
+  };
+  const fit = (value, width) => value.length > width / 7 ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
+
+  function draw(direction, color, n, m01, m02) {
+    const prefix = `columnLoad${direction}`;
+    const axial = Number.isFinite(n) && n >= 0 ? n : NaN;
+    const nLabel = `Nₑ𝒹 = ${label(axial)} тс`;
+    const arrow = `<marker id="${prefix}Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${color}"/></marker>`;
+    let svg = `<title>Усилия по ${direction}: N_Ed = ${label(axial)} тс, M01 = ${label(m01)} тс·м, M02 = ${label(m02)} тс·м</title>
+      <desc>Сила N_Ed сжимает колонну. Концы 01 и 02 условные. Для положительных концевых моментов внешние пары на противоположных концах направлены противоположно.</desc>
+      <defs>${arrow}<marker id="${prefix}Compression" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#7dd3a8"/></marker></defs>
+      <rect x="97" y="106" width="26" height="152" rx="2" fill="#253950" stroke="#8eb5df" stroke-width="1.4"/>
+      <line x1="110" y1="92" x2="110" y2="273" stroke="#647797" stroke-width="1" stroke-dasharray="5 4"/>
+      <text x="120" y="27" fill="#7dd3a8" font-size="14" text-anchor="middle"${fit(nLabel,210)}>${nLabel}</text>
+      <text x="110" y="338" fill="#7dd3a8" font-size="13" text-anchor="middle">Nₑ𝒹</text>`;
+    // При нуле или незаполненном N сжимающие стрелки не рисуются.
+    if (axial > 0) {
+      svg += `<g data-load="NEd" stroke="#7dd3a8" stroke-width="2.5" marker-end="url(#${prefix}Compression)"><line x1="110" y1="41" x2="110" y2="105"/><line x1="110" y1="316" x2="110" y2="259"/></g>`;
+    }
+    const moment = (value, end, y) => {
+      const valid = Number.isFinite(value);
+      const valueLabel = label(value,true);
+      let result = `<text x="32" y="${y+4}" fill="#a0aac6" font-size="12" text-anchor="middle">${end}</text>
+        <line x1="50" y1="${y}" x2="91" y2="${y}" stroke="#647797" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="149" y="${y-5}" fill="${color}" font-size="14">M₀${end === '02' ? '₂' : '₁'},${direction}</text>
+        <text data-load="M${end}${direction}" x="149" y="${y+16}" fill="${valid ? color : '#a0aac6'}" font-size="15" font-weight="600"${fit(valueLabel,77)}>${valueLabel}</text>`;
+      if (!valid || value === 0) return result;
+      // Знаки относятся к внутренним моментам: для одинаковых знаков
+      // внешние пары на противоположных срезах имеют разное вращение.
+      const clockwise = (value > 0) === (end === '02');
+      const fromY = y + (clockwise ? -18 : 18);
+      const toY = y + (clockwise ? 18 : -18);
+      result += `<path data-moment="M${end}${direction}" data-rotation="${clockwise ? 'clockwise' : 'counterclockwise'}" d="M92,${fromY} A25,25 0 1 ${clockwise ? 1 : 0} 92,${toY}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#${prefix}Arrow)"/>`;
+      return result;
+    };
+    return svg + moment(m02,'02',131) + moment(m01,'01',233);
+  }
+
+  function update() {
+    const n = number('NEd');
+    [['h','#69a6ff','columnLoadsH'],['b','#f4b942','columnLoadsB']].forEach(([direction,color,id]) => {
+      const m01 = number(`M01${direction}`), m02 = number(`M02${direction}`);
+      const svg = get(id);
+      svg.innerHTML = draw(direction,color,n,m01,m02);
+      svg.setAttribute('aria-label',`Изгиб по ${direction}: N_Ed = ${label(n >= 0 ? n : NaN)} тс; M01 = ${label(m01)} тс·м; M02 = ${label(m02)} тс·м`);
+    });
+    const collapsedSummary = get('loadsCollapsedSummary');
+    if (collapsedSummary) {
+      collapsedSummary.textContent = `N=${label(n)} тс, Mh=${label(number('M01h'))}/${label(number('M02h'))}, Mb=${label(number('M01b'))}/${label(number('M02b'))} тс·м`;
+    }
+  }
+  const onEdit = event => { if (ids.has(event.target.id)) update(); };
+  get('inputsCard').addEventListener('input',onEdit);
+  get('inputsCard').addEventListener('change',onEdit);
+  update();
+})();
+</script>
+
+</body>
+</html>
