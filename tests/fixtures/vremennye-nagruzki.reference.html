@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расчёт временных нагрузок — PSD PRO</title>
+<meta name="description" content="Временные (полезные) нагрузки на перекрытия, лестницы, балконы, склады, гаражи и кровли по СП РК EN 1991-1-1: категории использования, qk и Qk, коэффициенты снижения αA и αn, перегородки, нагрузка на ограждения.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSD PRO">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Расчёт временных нагрузок онлайн — СП РК EN 1991-1-1 | PSD PRO">
+<meta property="og:description" content="Временные нагрузки по категориям использования: перекрытия, лестницы, балконы, склады, гаражи, кровли. Коэффициенты снижения αA и αn, перегородки, ограждения.">
+<meta property="og:url" content="https://www.psdpro.kz/vremennye-nagruzki.html">
+<meta property="og:image" content="https://www.psdpro.kz/icons/Shapka.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="site-footer.css">
+<style>
+:root {
+  --bg:       #020617;
+  --surface:  #0f172a;
+  --surface2: #1e293b;
+  --border:   #334155;
+  --accent:   #3b82f6;
+  --green:    #7dd3a8;
+  --warn:     #f4b942;
+  --red:      #ef4444;
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --mono:     'JetBrains Mono','Courier New',monospace;
+  --sans:     'Inter','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;padding:24px 16px 48px;}
+.page-wrap{max-width:1100px;margin:0 auto;}
+.page-title{font-size:22px;font-weight:700;color:#fff;text-align:center;margin-bottom:4px;}
+.page-subtitle{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;}
+.card-header{background:var(--surface2);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.card-header .title{font-size:13px;font-weight:700;color:#fff;}
+.card-header .ref{font-family:var(--mono);font-size:10.5px;color:var(--accent);opacity:.85;}
+.card-body{padding:16px;}
+
+table.input-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.input-table td{padding:6px 16px;border-bottom:1px solid var(--border);vertical-align:middle;}
+table.input-table tr:last-child td{border-bottom:none;}
+table.input-table td.it-label{width:300px;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;}
+table.input-table input[type=text],table.input-table input[type=number],table.input-table select{
+  width:100%;background:transparent;border:1px solid transparent;color:var(--green);
+  font-family:var(--sans);font-size:14px;font-weight:600;padding:8px 10px;border-radius:7px;outline:none;
+  transition:background .15s,border-color .15s;
+}
+table.input-table select option,table.input-table select optgroup{background:var(--surface2);color:var(--text);}
+table.input-table input:hover,table.input-table select:hover{background:var(--surface2);border-color:var(--border);}
+table.input-table input:focus,table.input-table select:focus{background:var(--surface2);border-color:var(--accent);}
+table.input-table input:disabled{color:var(--text);opacity:.65;}
+table.input-table input::placeholder{color:var(--green);opacity:.65;font-weight:500;}
+table.input-table .hint,.hint{font-size:11px;color:var(--muted);margin-top:5px;}
+@media(max-width:640px){
+  table.input-table,table.input-table tbody,table.input-table tr,table.input-table td{display:block;width:auto;}
+  table.input-table td.it-label{padding-bottom:4px;width:auto;}
+  table.input-table td.it-value{padding-top:0;}
+}
+input.input-invalid{border-color:var(--red)!important;background:rgba(239,68,68,.08)!important;}
+.error-box{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--red);}
+.error-box ul{margin:4px 0 0;padding-left:18px;}
+.warn-box{background:rgba(244,185,66,.08);border:1px solid rgba(244,185,66,.35);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--warn);margin-top:10px;}
+
+table.zones{width:100%;border-collapse:collapse;font-size:13px;}
+table.zones th{background:var(--surface2);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:1px solid var(--border);text-align:center;}
+table.zones th:first-child{text-align:left;}
+table.zones td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:center;}
+table.zones td:first-child{text-align:left;color:var(--text);}
+table.zones td.sub{color:var(--muted);font-size:11.5px;}
+table.zones tr:last-child td{border-bottom:none;}
+table.zones tr.key td{background:rgba(59,130,246,.08);}
+table.zones tr.key td:first-child{font-weight:700;color:#fff;}
+td.we-val{font-family:var(--mono);font-weight:700;color:var(--warn);}
+@media(max-width:640px){ table.zones{font-size:12px;} table.zones th,table.zones td{padding:7px 5px;} }
+
+
+summary.card-header{cursor:pointer;list-style:none;user-select:none;}
+summary.card-header::-webkit-details-marker{display:none;}
+summary.card-header:hover{background:var(--surface);}
+.details-arrow{display:inline-block;margin-right:8px;font-size:10px;color:var(--accent);transition:transform .15s ease;}
+details[open] > summary.card-header .details-arrow{transform:rotate(90deg);}
+
+.hdr-btn{width:auto;padding:6px 12px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:var(--sans);font-weight:600;font-size:12px;cursor:pointer;transition:all .15s;}
+.hdr-btn:hover{background:var(--surface);border-color:var(--accent);}
+
+.lira-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 16px;}
+.lira-grid .check-row{display:flex;align-items:flex-start;gap:9px;padding:5px 0;cursor:pointer;font-size:13px;min-width:0;}
+.lira-grid .check-row input{margin-top:3px;flex:none;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.lira-grid .grp-title{grid-column:1/-1;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:8px;}
+.lira-paper{overflow-x:auto;margin:0 -16px;background:#fff;border-radius:0;padding:0 0 8px;
+  --text:#1e293b;--muted:#64748b;--accent:#2563eb;--green:#047857;--warn:#b45309;--red:#dc2626;--border:#cbd5e1;--surface:#ffffff;--surface2:#eef2f7;}
+.lira-paper table.zones td{color:#1e293b;}
+.lira-paper table.zones td.we-val{color:#b45309;}
+.lira-paper table.zones th{color:#64748b;}
+.lira-paper table.zones tr:nth-child(even){background:transparent;}
+.lira-add{width:100%;background:transparent;color:var(--green);border:1px dashed var(--border);border-radius:7px;font:600 13px var(--sans);padding:9px 10px;cursor:pointer;outline:none;}
+.lira-add:hover,.lira-add:focus{background:var(--surface2);border-color:var(--accent);}
+.lira-add option,.lira-add optgroup{background:var(--surface2);color:var(--text);}
+table.zones tr.lira-addrow td{text-align:left;padding:8px 10px;}
+.lira-paper table.zones th:first-child,.lira-paper table.zones td:first-child{padding-left:16px;}
+.lira-paper table.zones th:last-child,.lira-paper table.zones td:last-child{padding-right:12px;}
+.lira-del{background:transparent;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:4px 8px;border-radius:5px;}
+.lira-del:hover{color:var(--red);background:rgba(239,68,68,.12);}
+.seo-note-body{padding:0 18px 18px;font-size:13px;line-height:1.65;color:var(--muted);}
+.seo-note-body h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--text);margin:18px 0 8px;font-weight:600;}
+.seo-note-body h3:first-child{margin-top:0;}
+.seo-note-body p{margin:0 0 10px;}
+.seo-note-body b{color:var(--text);font-weight:600;}
+.seo-note-body a{color:var(--accent);}
+
+/* Всплывающая подсказка по наведению на подпись/поле строки с data-tip */
+#inputsCard tr .hint{display:none;}   /* подсказки показываются во всплывающем окне */
+#inputsCard tr.has-tip .it-label, #inputsCard tr.has-tip input, #inputsCard tr.has-tip select{cursor:help;}
+.vn-tip{position:fixed;z-index:1100;max-width:min(360px,calc(100vw - 24px));padding:8px 11px;border-radius:7px;background:#05060a;
+  border:1px solid var(--border);color:var(--text);font:12.5px/1.45 var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.5);
+  pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s;}
+.vn-tip.show{opacity:1;visibility:visible;transition:opacity .15s ease;}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Расчёт временных нагрузок онлайн — СП РК EN 1991-1-1 | PSD PRO",
+      "url": "https://www.psdpro.kz/vremennye-nagruzki.html",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Любой браузер",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KZT" },
+      "publisher": { "@type": "Organization", "name": "PSD PRO", "url": "https://www.psdpro.kz/" },
+      "description": "Временные нагрузки на перекрытия, лестницы, балконы, склады, гаражи и кровли по СП РК EN 1991-1-1 с Национальным приложением."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.psdpro.kz/" },
+        { "@type": "ListItem", "position": 2, "name": "Расчёты", "item": "https://www.psdpro.kz/raschety.html" },
+        { "@type": "ListItem", "position": 3, "name": "Расчёт временных нагрузок — СП РК EN 1991-1-1 | PSD PRO" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+<div class="page-wrap">
+
+<h1 class="page-title">Расчёт временных нагрузок</h1>
+<div class="page-subtitle">СП РК EN 1991-1-1:2002/2011 с Национальным приложением (в ред. приказа №216-НҚ от 30.12.2021) — полезные нагрузки по категориям использования</div>
+
+<!-- ═══════════════ ИСХОДНЫЕ ДАННЫЕ ═══════════════ -->
+<div class="card" id="inputsCard">
+  <div class="card-header">
+    <span class="title">Исходные данные</span>
+    <span style="display:flex;align-items:center;gap:10px;"><span class="ref">Табл. 6.1*–6.12</span><button type="button" class="hdr-btn" onclick="openHelpModal()">📖 Справка</button></span>
+  </div>
+  <div class="card-body" style="padding:0;">
+    <table class="input-table">
+      <tr>
+        <td class="it-label">Категория использования</td>
+        <td class="it-value"><select id="catSel"></select>
+          <div class="hint" id="catHint"></div></td>
+      </tr>
+      <tr id="rowSub" style="display:none;">
+        <td class="it-label">Использование кровли (кат. I)</td>
+        <td class="it-value"><select id="subSel"></select>
+          <div class="hint">Эксплуатируемая кровля категории I загружается как перекрытие соответствующей категории A–D (п. 6.3.4.1(2)).</div></td>
+      </tr>
+      <tr id="rowManualQ" style="display:none;">
+        <td class="it-label" id="lblManualQ">qk — равномерная нагрузка, тс/м²</td>
+        <td class="it-value"><input type="number" id="manQ" step="0.01" min="0" placeholder="по таблице нормы">
+          <div class="hint" id="hintManualQ"></div></td>
+      </tr>
+      <tr id="rowManualP" style="display:none;">
+        <td class="it-label">Qk — сосредоточенная нагрузка, тс</td>
+        <td class="it-value"><input type="number" id="manP" step="0.01" min="0" placeholder="по таблице нормы"></td>
+      </tr>
+      <tr id="rowArea" data-tip="Для коэффициента снижения α<sub>A</sub> плиты/балки (A₀ = 10 м²). При A ≤ 10 м² снижения нет.">
+        <td class="it-label">A — площадь, с которой собирается нагрузка, м²</td>
+        <td class="it-value"><input type="number" id="areaA" value="20" min="0.1" step="1"></td>
+      </tr>
+      <tr id="rowN">
+        <td class="it-label">n — число этажей над рассчитываемой колонной/стеной</td>
+        <td class="it-value"><input type="number" id="nFloors" value="1" min="1" max="100" step="1">
+          <div class="hint">Для αn (колонны и стены, нагрузка от нескольких этажей одной категории). При n ≤ 2 снижения нет.</div></td>
+      </tr>
+      <tr id="rowPart">
+        <td class="it-label">Временные (переставляемые) перегородки</td>
+        <td class="it-value"><select id="partSel" title="В зависимости от собственного веса временных перегородок эту равномерно распределённую поверхностную нагрузку допускается устанавливать следующим образом (п. 6.3.1.2(8)):&#10;— ≤ 1,0 кН/м — qk = 0,5 кН/м²;&#10;— ≤ 2,0 кН/м — qk = 0,8 кН/м²;&#10;— ≤ 3,0 кН/м — qk = 1,2 кН/м².&#10;При более тяжёлых перегородках — п. 6.3.1.2(9).">
+          <option value="0" selected>нет / стационарные (учтены в постоянной нагрузке)</option>
+          <option value="0.5">вес перегородки ≤ 1,0 кН/м (≤ 0,10 тс/м) → +0,5 кН/м²</option>
+          <option value="0.8">вес перегородки ≤ 2,0 кН/м (≤ 0,20 тс/м) → +0,8 кН/м²</option>
+          <option value="1.2">вес перегородки ≤ 3,0 кН/м (≤ 0,31 тс/м) → +1,2 кН/м²</option>
+        </select>
+        <div class="hint">П. 6.3.1.2(8). При более тяжёлых перегородках — учитывать их положение и направление отдельно (п. 6.3.1.2(9)).</div></td>
+      </tr>
+    </table>
+    <div id="validationErrors" style="display:none;padding:0 16px 16px;"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ РЕЗУЛЬТАТЫ ═══════════════ -->
+<div class="card" id="resultsCard" style="display:none;">
+  <details>
+  <summary class="card-header">
+    <span class="title"><span class="details-arrow">▶</span><span id="resultsTitle">Временная нагрузка</span></span>
+    <span class="ref" id="resultsRef"></span>
+  </summary>
+  <div class="card-body">
+    <table class="zones" id="resTable"></table>
+    <div id="resWarns"></div>
+    <div class="hint" id="resHint" style="margin-top:10px;"></div>
+  </div>
+  </details>
+</div>
+
+<!-- ═══════════════ СВОДНАЯ ТАБЛИЦА ДЛЯ ЛИРА-САПР ═══════════════ -->
+<div class="card" id="liraCard">
+  <div class="card-header">
+    <span class="title">Нагрузка на 1 м² для нескольких видов помещений — для ЛИРА-САПР</span>
+    <span class="ref">СП РК EN 1991-1-1</span>
+  </div>
+  <div class="card-body" style="padding-top:0;">
+        <div class="lira-paper"><table class="zones" id="liraTable"></table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button type="button" class="hdr-btn" id="liraCopyBtn" onclick="copyLira()">📋 Копировать таблицу</button>
+      <button type="button" class="hdr-btn" onclick="downloadLira()">⬇ Скачать CSV</button>
+    </div>
+    <div class="hint" style="margin-top:10px;">Значения приведены без снижения αA/αn (грузовая площадь элемента заранее неизвестна) — это в запас. Нагрузка на кровлю H — отдельное загружение, не совмещаемое со снегом и ветром (п. 3.3.2(1)). Сосредоточенные Qk и нагрузки на ограждения в таблицу не входят. Одновременность видов на одном перекрытии определяется расстановкой загружений: один вид помещения на одном участке — это взаимоисключающие загружения.</div>
+    <details style="margin-top:14px;">
+      <summary style="cursor:pointer;font-weight:600;color:var(--text);"><span class="details-arrow">▶</span>Коэффициенты и формулы для РСН (EN 1990, Прил. A1)</summary>
+      <div class="seo-note-body" style="padding:10px 0 0;">
+        <p><b>Частные коэффициенты:</b> γQ = 1,5 для неблагоприятной временной нагрузки (0 — для благоприятной); γG,sup = 1,35, γG,inf = 1,0, ξ = 0,85 (EN 1990, Табл. A1.2(B), рекомендованные значения). Национальное приложение к EN 1990 предписывает пару формул (6.10а)/(6.10b).</p>
+        <p><b>ПС несущей способности (STR):</b><br>
+        (6.10а) Σ γG,j·Gk,j + γQ,1·ψ₀,1·Qk,1 + Σ γQ,i·ψ₀,i·Qk,i<br>
+        (6.10b) Σ ξ·γG,j·Gk,j + γQ,1·Qk,1 + Σ γQ,i·ψ₀,i·Qk,i<br>
+        где Q₁ — ведущая временная нагрузка; расчёт ведётся поочерёдно, с каждой в роли ведущей.</p>
+        <p><b>ПС эксплуатационной пригодности:</b><br>
+        характеристическое: ΣGk + Qk,1 + Σ ψ₀,i·Qk,i<br>
+        частое: ΣGk + ψ₁,1·Qk,1 + Σ ψ₂,i·Qk,i<br>
+        практически постоянное (длительная часть): ΣGk + Σ ψ₂,i·Qk,i</p>
+        <p><b>Как внести в ЛИРА-САПР:</b> вводите в загружения нормативные qk (тс/м²); γQ, ψ₀, ψ₁, ψ₂ и признаки (кратковременное/длительное, взаимоисключающие) задавайте в таблице РСН/РСУ по столбцам выше. Для вида H коэффициенты ψ₁ = ψ₂ = 0 — в длительных сочетаниях не участвует. Коэффициенты ψ взяты из НП к СП РК EN 1990, Табл. A.1.1; для снега и ветра они иные — см. соответствующие калькуляторы.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+</div>
+
+<!-- Справка: методика и границы применения -->
+<div id="helpModal" onclick="if(event.target===this) closeHelpModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:820px;width:100%;max-height:85vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 0;">
+      <h2 style="margin:0;font-size:14px;font-weight:700;color:#fff;">О методике и границах применения</h2>
+      <button type="button" class="hdr-btn" onclick="closeHelpModal()">✕ Закрыть</button>
+    </div>
+    <div class="seo-note-body" style="padding-top:14px;">
+      <h3>Что рассчитывается</h3>
+      <p>Характеристические значения временных нагрузок <b>qₖ</b> (равномерно распределённая, для общего расчёта
+      сечений) и <b>Qₖ</b> (сосредоточенная, только для местных проверок — не сочетается с qₖ, п. 6.2.1(3)) по
+      категориям использования: A–D (Табл. 6.1*–6.2*), E (склады и производство, Табл. 6.3–6.4), F–G (гаражи,
+      Табл. 6.7–6.8), H–K (кровли, Табл. 6.9–6.11). Значения qₖ для категорий A–D приняты по Национальному
+      приложению РК (Табл. 6.2* в ред. 2021 г.).</p>
+      <h3>Коэффициенты снижения</h3>
+      <p><b>αA</b> (п. 6.3.1.2(10)) — для плит и балок в зависимости от грузовой площади, <b>αn</b> (п. 6.3.1.2(11)) —
+      для колонн и стен от нескольких этажей. Применяются к категориям A–D (и к кровле категории I). Для категорий
+      C и D αA ≥ 0,6. Значения ψ₀ — по EN 1990, Табл. A.1.1 (Национальное приложение к СП РК EN 1990).
+      Коэффициенты αA и αn одновременно к одной и той же проверке не применяются. Для категории E снижение
+      на этой странице не применяется (в запас).</p>
+      <h3>Что не охвачено</h3>
+      <p>Нагрузки от вилочных погрузчиков (Табл. 6.5–6.6), транспортных средств и оборудования, горизонтальные
+      нагрузки на ограждения гаражей (Приложение B), динамические воздействия (п. 2.2(3), (4)), нагрузка на стены от
+      сыпучих материалов (EN 1991-4). Для категории E2 (производство) нагрузка задаётся по технологическому заданию.
+      Qₖ для категорий A–D Национальное приложение не фиксирует — показан диапазон из Табл. 6.2 нормы, значение
+      принимается проектировщиком.</p>
+      <h3>Справочные страницы</h3>
+      <p>См. также: <a href="sneg-krovlya.html">снеговая нагрузка на кровлю</a> и
+      <a href="veter-nagruzka.html">ветровая нагрузка на здание</a>. Для кровли категории H временную нагрузку и
+      снег/ветер рассматривают как отдельные загружения (п. 3.3.2(1)).</p>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script>
+// Подсказки по наведению: в строках «Исходных данных» текст из data-tip и скрытых .hint
+// (часть .hint заполняется скриптом по выбору — берём актуальный текст в момент наведения)
+(() => {
+  const tip = document.createElement('div'); tip.className = 'vn-tip'; document.body.appendChild(tip);
+  let t = null;
+  const hide = () => { clearTimeout(t); tip.classList.remove('show'); };
+  const textOf = tr => tr.dataset.tip || [...tr.querySelectorAll('.hint')].map(h => h.innerHTML.trim()).filter(Boolean).join('<br>');
+  document.querySelectorAll('#inputsCard tr').forEach(tr => {
+    if (!tr.dataset.tip && !tr.querySelector('.hint')) return;
+    tr.classList.add('has-tip');
+    tr.querySelectorAll('.it-label, input, select').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const html = textOf(tr);
+          if (!html) return;
+          tip.innerHTML = html;
+          tip.classList.add('show');
+          const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+          let top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+          tip.style.left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8) + 'px';
+          tip.style.top = Math.max(8, top) + 'px';
+        }, 450);
+      });
+      el.addEventListener('mouseleave', hide);
+      el.addEventListener('keydown', hide);
+    });
+  });
+  window.addEventListener('scroll', hide, {passive:true});
+})();
+</script>
+<script src="site-structure.js"></script>
+<script src="site-header.js"></script>
+<script src="site-footer.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   Временные нагрузки на перекрытия и кровлю
+   СП РК EN 1991-1-1:2002/2011 + Национальное приложение
+   (Табл. 6.2* — приказ №216-НҚ от 30.12.2021).
+   qk для A–D — по НП; E1, H — Табл. 6.4 и НП 2.3.7;
+   F, G, K — рекомендуемые значения нормы.
+   ══════════════════════════════════════════════════════ */
+const TS = 9.80665;               // 1 тс = 9,80665 кН
+const GAMMA_Q = 1.5;              // EN 1990, Табл. A.1.2(B)
+const KGF_M2 = 1000 / TS;         // кН/м² → кгс/м²  (≈101,97)
+
+/* ψ0, ψ1, ψ2 — EN 1990 (НП РК), Табл. A.1.1 */
+const PSI = { A:[0.7,0.5,0.3], B:[0.7,0.5,0.3], C:[0.7,0.7,0.6], D:[0.7,0.7,0.6],
+              E:[1.0,0.9,0.8], F:[0.7,0.7,0.6], G:[0.7,0.5,0.3], H:[0.7,0,0], K:[0.7,0.5,0.3] };
+
+/* red — применяются αA и αn; lo — нижняя граница αA; qh — горизонтальная нагрузка на ограждения, кН/м (Табл. 6.12) */
+const CATS = [
+ { g:'Жилые, общественные и торговые площади (Табл. 6.2*)', items:[
+  {id:'A1', grp:'A', lbl:'A — жилые помещения: перекрытия',        qk:1.5, Qr:'2,0–3,0', red:true,  qh:0.5, ex:'квартиры, общежития, палаты, гостиничные номера, кухни, туалеты'},
+  {id:'A2', grp:'A', lbl:'A — жилые помещения: лестницы',          qk:2.0, Qr:'2,0–4,0', red:false, qh:0.5, ex:'лестницы жилых зданий'},
+  {id:'A3', grp:'A', lbl:'A — жилые помещения: балконы',           qk:2.5, Qr:'2,0–3,0', red:false, qh:0.5, ex:'балконы жилых зданий'},
+  {id:'B1', grp:'B', lbl:'B1 — служебные помещения, учебные классы', qk:2.0, Qr:'1,5–4,5', red:true, qh:0.5, ex:'помещения административного, ИТР и научного персонала, учебные классы, бытовые помещения'},
+  {id:'B2', grp:'B', lbl:'B2 — кабинеты, лаборатории, технические и подвальные этажи', qk:2.0, Qr:'1,5–4,5', red:true, qh:0.5, ex:'кабинеты и лаборатории, помещения ЭВМ, кухни общественных зданий, технические и подвальные этажи'},
+  {id:'C1', grp:'C', lbl:'C1 — помещения со столами',              qk:2.0, Qr:'3,0–4,0', red:true,  lo:0.6, qh:0.5, ex:'библиотеки, комнаты отдыха, школы, кафе, рестораны, столовые'},
+  {id:'C2', grp:'C', lbl:'C2 — помещения со стационарными сиденьями', qk:3.0, Qr:'2,5–7,0', red:true, lo:0.6, qh:1.0, ex:'театры, кинозалы, конференц-залы, аудитории, залы ожидания'},
+  {id:'C3', grp:'C', lbl:'C3 — помещения со свободным перемещением людей', qk:4.0, Qr:'4,0–7,0', red:true, lo:0.6, qh:1.0, ex:'музеи, выставочные залы, вестибюли, залы ожидания вокзалов'},
+  {id:'C4', grp:'C', lbl:'C4 — помещения для активной деятельности', qk:4.5, Qr:'3,5–7,0', red:true, lo:0.6, qh:1.0, ex:'танцевальные и спортивные залы, сцены'},
+  {id:'C5', grp:'C', lbl:'C5 — помещения с возможным скоплением людей', qk:5.0, Qr:'3,5–4,5', red:true, lo:0.6, qh:3.0, ex:'концертные и спортивные залы, трибуны, террасы, перроны'},
+  {id:'D1', grp:'D', lbl:'D1 — магазины розничной торговли',        qk:4.0, Qr:'3,5–7,0', red:true,  lo:0.6, qh:1.0, ex:'магазины розничной торговли'},
+  {id:'D2', grp:'D', lbl:'D2 — торговые дома и универсамы',         qk:4.0, Qr:'3,5–7,0', red:true,  lo:0.6, qh:1.0, ex:'торговые дома, универсамы'}
+ ]},
+ { g:'Складские и производственные площади (Табл. 6.3–6.4)', items:[
+  {id:'E1', grp:'E', lbl:'E1 — склады, архивы, книгохранилища',     qk:7.5, Qk:7.0, red:false, qh:1.0, ex:'площади с возможным штабелированием грузов; значения Табл. 6.4 допускается уточнять по назначению объекта (НП 2.3.5)', manual:'opt'},
+  {id:'E2', grp:'E', lbl:'E2 — производственные площади',           qk:null, red:false, qh:1.0, ex:'нагрузка определяется по технологическому заданию (п. 6.3.2.2(6))', manual:'req'}
+ ]},
+ { g:'Гаражи и зоны транспортного движения (Табл. 6.7–6.8)', items:[
+  {id:'F', grp:'F', lbl:'F — транспорт ≤ 30 кН (легковые)',         qk:2.5, Qk:20, QkR:'10–20', qkR:'1,5–2,5', red:false, ex:'гаражи-стоянки, парковочные платформы; ось на площадке 100×100 мм'},
+  {id:'G', grp:'G', lbl:'G — транспорт 30–160 кН (двухосный, до ≈16 т)', qk:5.0, Qk:90, QkR:'40–90', red:false, ex:'подъезды, зоны доставки, проезды пожарных машин только с общим весом ≤ 160 кН; ось на площадке 200×200 мм'}
+ ]},
+ { g:'Кровли (Табл. 6.9–6.11)', items:[
+  {id:'H', grp:'H', lbl:'H — неэксплуатируемая кровля',             qk:0.4, Qk:1.0, red:false, ex:'НП 2.3.7: qk = 0,4 кН/м², Qk = 1,0 кН, без учёта уклона; кровельные покрытия (кроме листовой стали) — Qk = 1,5 кН на 50×50 мм'},
+  {id:'I', grp:'I', lbl:'I — эксплуатируемая кровля (A–D)',         sub:true, ex:'нагрузка по категории использования A–D'},
+  {id:'K1', grp:'K', lbl:'K — вертолётная площадка HC1 (Q ≤ 20 кН)',  Qk:20, size:'0,2×0,2', red:false, ex:'Табл. 6.11; φ = 1,4'},
+  {id:'K2', grp:'K', lbl:'K — вертолётная площадка HC2 (20 < Q ≤ 60 кН)', Qk:60, size:'0,3×0,3', red:false, ex:'Табл. 6.11; φ = 1,4'}
+ ]}
+];
+const CAT = {};
+CATS.forEach(g => g.items.forEach(c => CAT[c.id] = c));
+
+const $ = id => document.getElementById(id);
+const nf = (n,d=2) => isFinite(n) ? n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}) : '—';
+const kgf = q => nf(q * KGF_M2, 0);   // кгс/м²
+const tcs = p => nf(p / TS, 3);       // тс
+
+/* ── заполнение списков ── */
+function fillSelects(){
+  let h = '', hs = '';
+  CATS.forEach(g => {
+    h += `<optgroup label="${g.g}">` + g.items.map(c => `<option value="${c.id}">${c.lbl}</option>`).join('') + '</optgroup>';
+    if (g.items[0].id === 'A1') hs = g.items.map(c => `<option value="${c.id}">${c.lbl}</option>`).join('');
+  });
+  $('catSel').innerHTML = h;
+  $('subSel').innerHTML = hs;
+}
+
+/* ── сохранение ввода ── */
+const FORM_STORAGE_KEY = 'psdpro-vremennye-nagruzki-v1';
+const FORM_FIELD_IDS = ['catSel','subSel','manQ','manP','areaA','nFloors','partSel'];
+function saveFormState(){
+  try{
+    const st = {}; FORM_FIELD_IDS.forEach(id => { st[id] = $(id).value; });
+    localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(st));
+  }catch(e){}
+}
+function loadFormState(){
+  try{
+    const raw = localStorage.getItem(FORM_STORAGE_KEY); if(!raw) return;
+    const st = JSON.parse(raw);
+    FORM_FIELD_IDS.forEach(id => { if (id in st) $(id).value = st[id]; });
+    if (!$('catSel').value) $('catSel').value = 'A1';
+    if (!$('subSel').value) $('subSel').value = 'A1';
+  }catch(e){}
+}
+
+/* ── видимость полей ── */
+function syncVisibility(){
+  const c = CAT[$('catSel').value];
+  const eff = c.sub ? CAT[$('subSel').value] : c;
+  $('rowSub').style.display = c.sub ? '' : 'none';
+  const man = eff.manual;
+  $('rowManualQ').style.display = man ? '' : 'none';
+  $('rowManualP').style.display = man ? '' : 'none';
+  if (man === 'req'){ $('manQ').placeholder = 'обязательно'; $('lblManualQ').textContent = 'qk — равномерная нагрузка, тс/м²'; $('hintManualQ').textContent = 'Принимается по технологическому заданию (п. 6.3.2.2(6)).'; }
+  if (man === 'opt'){ $('manQ').placeholder = 'по Табл. 6.4: ' + nf(7.5/TS,3) + ' тс/м²'; $('hintManualQ').textContent = 'Необязательно. Оставьте пустым, чтобы принять значение Табл. 6.4 (7,5 кН/м²); изменение допускается для конкретного объекта (НП 2.3.5).'; }
+  $('manP').placeholder = man === 'opt' ? 'по Табл. 6.4: ' + nf(7.0/TS,3) + ' тс' : 'по заданию';
+  const red = !!eff.red;
+  $('rowArea').style.display = red ? '' : 'none';
+  $('rowN').style.display = red ? '' : 'none';
+  $('rowPart').style.display = (eff.grp==='A'||eff.grp==='B'||eff.grp==='C'||eff.grp==='D') && eff.red ? '' : 'none';
+  $('catHint').textContent = (c.sub ? '' : (c.ex || ''));
+}
+
+/* ── проверка ввода (реальные диапазоны) ── */
+function readNum(id){ const s = String($(id).value).replace(',','.').trim(); return s === '' ? NaN : Number(s); }
+function validate(eff){
+  const errs = [], bad = [];
+  const chk = (id, label, lo, hi, opts={}) => {
+    const val = readNum(id);
+    if (isNaN(val)){ if (opts.optional) return; errs.push(`${label}: введите число`); bad.push(id); return; }
+    if (val < lo || val > hi || (opts.int && !Number.isInteger(val))){
+      errs.push(`${label}: допустимо ${opts.int?'целое ':''}от ${nf(lo, opts.int?0:2)} до ${nf(hi, opts.int?0:0)}`); bad.push(id);
+    }
+  };
+  ['areaA','nFloors','manQ','manP'].forEach(id => $(id).classList.remove('input-invalid'));
+  if (eff.red){
+    chk('areaA','A — площадь', 0.1, 100000);
+    chk('nFloors','n — число этажей', 1, 100, {int:true});
+  }
+  if (eff.manual === 'req') chk('manQ','qk', 0.01, 20);
+  if (eff.manual === 'opt') chk('manQ','qk', 0.01, 20, {optional:true});
+  if (eff.manual) chk('manP','Qk', 0.01, 100, {optional:true});
+  bad.forEach(id => $(id).classList.add('input-invalid'));
+  return errs;
+}
+
+/* ── Серверное ядро расчёта (пилот переноса расчётов на сервер) ──
+   Режим 'server': результат берётся с сервера; если сервер недоступен — запасной расчёт на странице.
+   Режим 'shadow': расчёт на странице, в фоне сверка с сервером (расхождение — только в консоль).
+   Режим 'local': только страница. Следующий этап — удаление локальных таблиц и запасного расчёта. */
+const CALC_MODE = 'server';
+const CALC_API = 'https://rebar-backend-henna.vercel.app/api/calc-vremennye';
+async function serverCall(body, ms){
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 6000);
+  try{
+    const resp = await fetch(CALC_API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), signal: ctl.signal });
+    return resp.ok ? await resp.json() : null;
+  }catch(e){ return null; } finally { clearTimeout(tm); }
+}
+const stripRows = o => JSON.stringify(Object.fromEntries(Object.entries(o).filter(([k]) => k !== 'rows')));
+let shadowTimer = null;
+function shadowVerify(payload, local){
+  clearTimeout(shadowTimer);
+  shadowTimer = setTimeout(async () => {
+    const out = await serverCall(payload);
+    if (!out || !out.r) return;                       // сервер недоступен — молча пропускаем
+    if (stripRows(local) !== stripRows(out.r)) console.warn('[calc-vremennye] расхождение страницы и сервера', payload);
+  }, 500);
+}
+
+/* ── расчёт ── */
+let LAST = null;
+let calcSeq = 0;
+function calc(){
+  calcSeq++;                                   // устаревшие ответы сервера игнорируются
+  const top = CAT[$('catSel').value];
+  const eff = top.sub ? CAT[$('subSel').value] : top;
+  syncVisibility();
+  const errs = validate(eff);
+  const eb = $('validationErrors');
+  if (errs.length){
+    eb.style.display = 'block';
+    eb.innerHTML = '<div class="error-box">Проверьте ввод:<ul>' + errs.map(e => `<li>${e}</li>`).join('') + '</ul></div>';
+    ['resultsCard'].forEach(i => $(i).style.display = 'none');
+    LAST = null; return;
+  }
+  eb.style.display = 'none';
+
+  const psi = PSI[eff.grp];
+  const r = { top, eff, psi, warns:[], rows:[], manual:false };
+
+  /* qk и Qk */
+  let qk = eff.qk, Qk = eff.Qk;
+  if (eff.manual){
+    const mq = readNum('manQ'), mp = readNum('manP');
+    if (!isNaN(mq)){ qk = mq * TS; r.manual = true; }
+    if (!isNaN(mp)){ Qk = mp * TS; r.manual = true; }
+  }
+  r.qk = qk; r.Qk = Qk;
+
+  /* αA, αn */
+  r.alphaA = 1; r.alphaN = 1; r.part = 0;
+  if (eff.red){
+    const A = readNum('areaA'), n = readNum('nFloors'), p0 = psi[0];
+    r.A = A; r.n = n;
+    r.alphaA_raw = 5/7*p0 + 10/A;
+    r.alphaA = Math.min(1, r.alphaA_raw);
+    if (eff.lo) r.alphaA = Math.max(eff.lo, r.alphaA);
+    if (n > 2) r.alphaN = (2 + (n-2)*p0) / n;
+    r.part = parseFloat($('partSel').value) || 0;
+    if ($('rowPart').style.display === 'none') r.part = 0;
+  }
+  r.qA = qk != null ? qk * r.alphaA + r.part : null;       /* плиты, балки */
+  r.qN = qk != null ? qk * r.alphaN + r.part : null;       /* колонны, стены (на этаж) */
+  r.qd = r.qA != null ? GAMMA_Q * r.qA : null;
+  r.qh = eff.qh;
+
+  /* предупреждения */
+  if (eff.grp === 'H' || top.id === 'H') r.warns.push('Нагрузка на кровлю категории H рассматривается как отдельное загружение, не совмещаемое со снеговой и ветровой нагрузками (п. 3.3.2(1)). Qk приложена на площадке 50×50 мм; qk отнесена к площади 10 м².');
+  if (eff.id === 'E1' || eff.id === 'E2') r.warns.push('Для категории E значение qk — максимально возможное, с учётом динамических воздействий и загрузки/разгрузки (п. 6.3.2.2(2), (4)). Нагрузки от погрузчиков и транспорта (Табл. 6.5–6.6) не рассчитываются на этой странице.');
+  if (eff.grp === 'F' || eff.grp === 'G') r.warns.push('Приняты рекомендуемые значения Табл. 6.8 (верхняя граница диапазона: ' + (eff.grp==='F' ? 'qk 1,5–2,5 кН/м², Qk 10–20 кН' : 'Qk 40–90 кН') + '). Qk — одна осевая нагрузка на квадратную площадку, в наиболее неблагоприятном положении, без совмещения с qk при местной проверке. Ограждения — Приложение B.');
+  if (eff.grp === 'K') r.warns.push('Нагрузка подъёма вертолёта Qk увеличена динамическим коэффициентом φ = 1,4 (п. 6.3.4.2(6)); расчётная Qk,d = φ·Qk приложена на площадке ' + eff.size + ' м.');
+  if (eff.grp === 'G') r.warns.push('Категория G — транспорт общим весом не более 160 кН (≈16 т). Если по проезду пойдут более тяжёлые машины (автоцистерны, автолестницы пожарных подразделений, самосвалы и т. п.), категория G неприменима: нагрузку назначают по осевым нагрузкам и габаритам фактического или нормируемого транспортного средства (требования заказчика, пожарных норм, EN 1991-2).');
+  if (r.alphaA < 1 && eff.red) r.warns.push('Коэффициент αA применяется к плитам и балкам, αn — к колоннам и стенам; к одной и той же проверке оба не применяются.');
+  if (r.qh == null && !(eff.grp==='F'||eff.grp==='G'||eff.grp==='H'||eff.grp==='K')) r.qh = null;
+
+  const payload = { action:'load', cat:$('catSel').value, sub:$('subSel').value, manQ:$('manQ').value, manP:$('manP').value,
+    areaA:$('areaA').value, nFloors:$('nFloors').value, part:$('partSel').value };
+  if (CALC_MODE === 'server'){ applyServer(payload, r, calcSeq); return; }
+  LAST = r;
+  render(r);
+  if (CALC_MODE === 'shadow') shadowVerify(payload, r);
+}
+async function applyServer(payload, localR, seq){
+  const out = await serverCall(payload, 3500);
+  if (seq !== calcSeq) return;                       // ввод уже изменился — ответ устарел
+  const r = (out && out.r) ? out.r : localR;         // сервер недоступен — запасной расчёт на странице
+  LAST = r;
+  render(r);
+}
+
+/* ── вывод ── */
+function row(name, val, kg, ref, key){
+  return `<tr${key?' class="key"':''}><td>${name}</td><td class="we-val">${val}</td><td>${kg}</td><td class="sub">${ref}</td></tr>`;
+}
+function render(r){
+  const e = r.eff, top = r.top, rows = [];
+  const hdr = '<tr><th>Показатель</th><th>Значение</th><th>кгс/м² · тс</th><th>Основание</th></tr>';
+  const qRef = e.manual ? (r.manual ? 'задано пользователем' : 'Табл. 6.4') : (e.grp==='H' ? 'НП 2.3.7' : (e.grp==='F'||e.grp==='G' ? 'Табл. 6.8' : 'Табл. 6.2* НП'));
+  const tabRef = (e.grp==='K') ? 'Табл. 6.11' : qRef;
+
+  if (r.qk != null){
+    rows.push(row('Характеристическое значение qk', nf(r.qk,2)+' кН/м²', kgf(r.qk), tabRef, !e.red));
+  }
+  if (e.red){
+    rows.push(row('Коэффициент αA (A = ' + nf(r.A,1) + ' м²)', nf(r.alphaA,3), '—', 'п. 6.3.1.2(10), ф. (6.1)'));
+    if (r.part) rows.push(row('Добавка за временные перегородки', '+' + nf(r.part,2)+' кН/м²', kgf(r.part), 'п. 6.3.1.2(8)'));
+    rows.push(row('qk для плит и балок = αA·qk' + (r.part?' + Δq':''), nf(r.qA,2)+' кН/м²', kgf(r.qA), 'п. 6.2.1(4)', true));
+    rows.push(row('Расчётное значение qd = γQ·qk (γQ = 1,5)', nf(r.qd,2)+' кН/м²', kgf(r.qd), 'EN 1990, Табл. A.1.2(B)'));
+    rows.push(row('Коэффициент αn (n = ' + r.n + ' эт.)', r.n > 2 ? nf(r.alphaN,3) : '1,000 (n ≤ 2)', '—', 'п. 6.3.1.2(11), ф. (6.2)'));
+    rows.push(row('qk на этаж для колонн и стен = αn·qk' + (r.part?' + Δq':''), nf(r.qN,2)+' кН/м²', kgf(r.qN), 'п. 6.2.2(2)', true));
+  } else if (r.qk != null){
+    rows.push(row('Расчётное значение qd = γQ·qk (γQ = 1,5)', nf(r.qd,2)+' кН/м²', kgf(r.qd), 'EN 1990, Табл. A.1.2(B)'));
+  }
+  /* Qk */
+  if (e.grp === 'K'){
+    rows.push(row('Нагрузка подъёма Qk', nf(e.Qk,1)+' кН', tcs(e.Qk)+' тс', 'Табл. 6.11', true));
+    rows.push(row('Qk с динамическим коэффициентом φ = 1,4', nf(e.Qk*1.4,1)+' кН', tcs(e.Qk*1.4)+' тс', 'п. 6.3.4.2(6)'));
+    rows.push(row('Площадка приложения', e.size+' м', '—', 'Табл. 6.11'));
+  } else if (r.Qk != null){
+    rows.push(row('Сосредоточенная нагрузка Qk (местная проверка)', nf(r.Qk,1)+' кН', tcs(r.Qk)+' тс', e.manual ? (r.manual?'задано пользователем':'Табл. 6.4') : (e.grp==='H'?'НП 2.3.7':'Табл. 6.8'), true));
+  } else if (e.Qr){
+    rows.push(row('Сосредоточенная нагрузка Qk (местная проверка)', e.Qr.replace('-','–')+' кН', tcs(parseFloat(e.Qr.split('–')[0].replace(',','.'))*1)+'–'+tcs(parseFloat(e.Qr.split('–')[1].replace(',','.'))) +' тс', 'диапазон Табл. 6.2; НП значение не фиксирует'));
+  }
+  if (e.grp === 'F' || e.grp === 'G'){
+    rows.push(row('Диапазон по Табл. 6.8', (e.qkR ? 'qk '+e.qkR+' кН/м²; ' : '') + 'Qk ' + e.QkR + ' кН', '—', 'прим. 1–3 к Табл. 6.8'));
+  }
+  if (r.qh != null){
+    rows.push(row('Горизонтальная нагрузка на ограждения (до 1,2 м)', nf(r.qh,1)+' кН/м', nf(r.qh/TS,3)+' тс/м', 'Табл. 6.12'));
+  }
+  rows.push(row('Коэффициенты сочетаний ψ₀ / ψ₁ / ψ₂', r.psi.map(x => nf(x,1)).join(' / '), '—', 'EN 1990, Табл. A.1.1'));
+
+  $('resTable').innerHTML = hdr + rows.join('');
+  $('resultsTitle').textContent = 'Временная нагрузка — ' + top.lbl + (top.sub ? ' → ' + e.lbl : '');
+  $('resultsRef').textContent = 'СП РК EN 1991-1-1';
+  $('resWarns').innerHTML = r.warns.map(w => `<div class="warn-box">${w}</div>`).join('');
+  $('resHint').textContent = e.ex ? ('Назначение: ' + e.ex + '.') : '';
+  $('resultsCard').style.display = '';
+}
+
+/* ══ Сводная таблица для ЛИРА-САПР: несколько видов сразу, нагрузка на 1 м² ══ */
+const LIRA_KEY = 'psdpro-vremennye-nagruzki-lira-v1';
+const LIRA_ITEMS = [];
+CATS.forEach(g => g.items.forEach(c => { if (c.qk != null) LIRA_ITEMS.push({c, g:g.g}); }));
+let LIRA_ROWS = [];
+
+const PART_TIP = 'СП РК EN 1991-1-1, п. 6.3.1.2(8):\nВ зависимости от собственного веса временных перегородок эту равномерно распределённую поверхностную нагрузку допускается устанавливать следующим образом:\n— при собственном весе перегородки ≤ 1,0 кН/м — qk = 0,5 кН/м²;\n— то же ≤ 2,0 кН/м — qk = 0,8 кН/м²;\n— то же ≤ 3,0 кН/м — qk = 1,2 кН/м².\nПри более тяжёлых перегородках — п. 6.3.1.2(9).';
+const LIRA_PART_OPTS = [['0','без перегородок'],['0.5','+0,5 (≤ 1,0 кН/м)'],['0.8','+0,8 (≤ 2,0 кН/м)'],['1.2','+1,2 (≤ 3,0 кН/м)']];
+const liraHasPart = c => c.red && /^[ABCD]/.test(c.grp);
+let LIRA_LIST = [];   /* [{id, part}] — загружения в порядке добавления */
+function liraSave(){ try{ localStorage.setItem(LIRA_KEY, JSON.stringify({list:LIRA_LIST})); }catch(e){} }
+function liraAddSelect(){
+  let h = '<select id="liraAdd" class="lira-add"><option value="">+ Добавить загружение…</option>', lastG = null;
+  LIRA_ITEMS.forEach(({c,g}) => {
+    if (g !== lastG){ if (lastG !== null) h += '</optgroup>'; h += `<optgroup label="${g.replace(/ \(.*\)$/,'')}">`; lastG = g; }
+    h += `<option value="${c.id}">${c.lbl}</option>`;
+  });
+  return h + '</optgroup></select>';
+}
+function liraInit(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LIRA_KEY));
+    if (s && Array.isArray(s.list)) LIRA_LIST = s.list.filter(x => x && CAT[x.id] && CAT[x.id].qk != null);
+    else if (s && Array.isArray(s.ids)) LIRA_LIST = s.ids.filter(id => CAT[id] && CAT[id].qk != null).map(id => ({id, part:(s.parts && s.parts[id]) || '0'}));
+  }catch(e){}
+  const t = $('liraTable');
+  t.addEventListener('change', e => {
+    const el = e.target;
+    if (el.id === 'liraAdd'){ if (el.value) { LIRA_LIST.push({id:el.value, part:'0'}); liraCalc(); } return; }
+    if (el.dataset && el.dataset.pidx !== undefined){ LIRA_LIST[+el.dataset.pidx].part = el.value; liraCalc(); }
+  });
+  t.addEventListener('click', e => {
+    const b = e.target.closest('button[data-del]'); if (!b) return;
+    LIRA_LIST.splice(+b.dataset.del, 1); liraCalc();
+  });
+  liraCalc();
+}
+let liraShadowTimer = null;
+function liraShadow(list, rows){
+  clearTimeout(liraShadowTimer);
+  liraShadowTimer = setTimeout(async () => {
+    const out = await serverCall({ action:'lira', list });
+    if (!out || !out.rows) return;
+    const same = out.rows.length === rows.length && out.rows.every((s, i) => { const r = rows[i];
+      return r.id === s.id && r.q === s.q && r.dq === s.dq && r.qt === s.qt && r.qd === s.qd && JSON.stringify(r.psi) === JSON.stringify(s.psi); });
+    if (!same) console.warn('[calc-vremennye] расхождение таблицы ЛИРА', list);
+  }, 500);
+}
+let liraSeq = 0;
+function liraLocalRows(){
+  return LIRA_LIST.map((it, i) => {
+    const c = CAT[it.id], dq = liraHasPart(c) ? (parseFloat(it.part) || 0) : 0;
+    const q = c.qk + dq, psi = PSI[c.grp];
+    return { idx:i, id:it.id, part:it.part, hasPart: liraHasPart(c), name: 'Врем. ' + c.lbl.replace(' — ', ' ').replace(/^(\S+) /, '$1 '), q, dq, qt: q / TS, qd: GAMMA_Q * q / TS, psi, qkn: q };
+  });
+}
+async function liraCalc(){
+  liraSave();
+  const seq = ++liraSeq, list = LIRA_LIST.map(x => ({ id:x.id, part:x.part }));
+  let rows = null;
+  if (CALC_MODE === 'server' && list.length){
+    const out = await serverCall({ action:'lira', list }, 3500);
+    if (seq !== liraSeq) return;                     // список уже изменился
+    if (out && out.rows) rows = out.rows.map(s => ({ idx:s.idx, id:s.id, part:s.part, hasPart:s.hasPart,
+      name:'Врем. ' + s.lbl.replace(' — ', ' ').replace(/^(\S+) /, '$1 '), q:s.q, dq:s.dq, qt:s.qt, qd:s.qd, psi:s.psi, qkn:s.q }));
+  }
+  LIRA_ROWS = rows || liraLocalRows();               // сервер недоступен — запасной расчёт на странице
+  if (CALC_MODE === 'shadow' && LIRA_LIST.length) liraShadow(list, LIRA_ROWS);
+  liraRender();
+}
+function liraRender(){
+  const sel = r => r.hasPart
+    ? `<br><select data-pidx="${r.idx}" title="${PART_TIP}" style="margin-top:4px;background:var(--surface2);color:var(--green);border:1px solid var(--border);border-radius:5px;font:600 11px var(--sans);padding:2px 4px;max-width:100%;">` +
+      LIRA_PART_OPTS.map(o => `<option value="${o[0]}"${(r.part || '0') === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('') + '</select>'
+    : '';
+  $('liraTable').innerHTML = '<tr><th>Загружение · перегородки</th><th>qk, кН/м²</th><th>qk, тс/м²<br>(ввод в ЛИРА)</th><th>γQ</th><th>ψ₀</th><th>ψ₁</th><th>ψ₂</th><th>qd = γQ·qk, тс/м²</th><th style="width:34px;"></th></tr>' +
+    LIRA_ROWS.map(r => `<tr><td>${r.name}${sel(r)}</td><td>${nf(r.qkn,2)}</td><td class="we-val">${nf(r.qt,3)}</td><td>1,5</td><td>${nf(r.psi[0],1)}</td><td>${nf(r.psi[1],1)}</td><td>${nf(r.psi[2],1)}</td><td>${nf(r.qd,3)}</td><td><button type="button" class="lira-del" data-del="${r.idx}" title="Удалить строку" aria-label="Удалить строку">✕</button></td></tr>`).join('') +
+    `<tr class="lira-addrow"><td colspan="9">${liraAddSelect()}</td></tr>`;
+}
+function liraText(sep){
+  const head = ['Загружение','qk, кН/м2','qk, тс/м2','gammaQ','psi0','psi1','psi2','qd, тс/м2'];
+  const rows = LIRA_ROWS.map(r => [r.name.replace(/<[^>]+>/g,'') + (r.dq ? ' (+перегородки ' + nf(r.dq,1) + ' кН/м2)' : ''), nf(r.qkn,2), nf(r.qt,3), '1,5', nf(r.psi[0],1), nf(r.psi[1],1), nf(r.psi[2],1), nf(r.qd,3)]);
+  return [head].concat(rows).map(a => a.join(sep)).join('\r\n');
+}
+async function copyLira(){
+  const btn = $('liraCopyBtn');
+  const done = ok => { btn.textContent = ok ? '✓ Скопировано' : 'Не удалось'; setTimeout(() => btn.textContent = '📋 Копировать таблицу', 1800); };
+  if (!LIRA_ROWS.length) return done(false);
+  try{ await navigator.clipboard.writeText(liraText('\t')); done(true); }catch(e){
+    try{ const ta = document.createElement('textarea'); ta.value = liraText('\t'); document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); done(ok); }catch(e2){ done(false); }
+  }
+}
+function downloadLira(){
+  if (!LIRA_ROWS.length) return;
+  const blob = new Blob(['﻿' + liraText(';')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vremennye-nagruzki-lira.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function openHelpModal(){ $('helpModal').style.display = 'flex'; }
+function closeHelpModal(){ $('helpModal').style.display = 'none'; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+
+/* ── запуск ── */
+fillSelects();
+loadFormState();
+liraInit();
+['catSel','subSel','manQ','manP','areaA','nFloors','partSel'].forEach(id => {
+  $(id).addEventListener('input', () => { calc(); saveFormState(); });
+  $(id).addEventListener('change', () => { calc(); saveFormState(); });
+});
+calc();
+</script>
+</body>
+</html>

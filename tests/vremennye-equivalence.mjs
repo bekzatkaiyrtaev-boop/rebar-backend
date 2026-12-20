@@ -1,12 +1,13 @@
 // Сверка серверного ядра (api/_vremennye-core.js) с оригинальным кодом страницы
 // vremennye-nagruzki.html: выполняем скрипт страницы в песочнице с заглушками DOM
 // и сравниваем результаты по множеству сочетаний входных данных.
-// Запуск: node tests/vremennye-equivalence.mjs [путь/к/vremennye-nagruzki.html]
+// Эталон — копия страницы с локальным расчётом (tests/fixtures/vremennye-nagruzki.reference.html, коммит PSDPRO 74e473d).
+// Запуск: node tests/vremennye-equivalence.mjs
 import fs from 'fs';
 import vm from 'vm';
 import { computeLoad, computeLira } from '../api/_vremennye-core.js';
 
-const pagePath = process.argv[2] || '../PSDPRO/vremennye-nagruzki.html';
+const pagePath = process.argv[2] || new URL('./fixtures/vremennye-nagruzki.reference.html', import.meta.url);
 const html = fs.readFileSync(pagePath, 'utf8');
 // основной скрипт расчёта — тот, что начинается с комментария про «Временные нагрузки»
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);

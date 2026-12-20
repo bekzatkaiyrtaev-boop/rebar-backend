@@ -114,3 +114,37 @@ export function computeLira(list) {
   }
   return { rows };
 }
+
+/* ── Маскирование для гостей: чисел результата и табличных значений в ответе НЕТ ──
+   Остаются структура (какие строки есть), названия, нормативные ссылки и собственный ввод
+   пользователя (A, n, перегородки). Все числа заменяются нулями, диапазоны — «×××». */
+const MASK = '×××';
+function maskCat(c) {
+  if (!c) return c;
+  const o = { ...c };
+  for (const k of ['qk', 'Qk', 'qh', 'lo']) if (o[k] != null) o[k] = 0;
+  if (o.Qr != null) o.Qr = MASK + '–' + MASK;       // страница разбирает «a–b»
+  for (const k of ['QkR', 'qkR', 'size']) if (o[k] != null) o[k] = MASK;
+  if (typeof o.ex === 'string') o.ex = maskText(o.ex);   // в назначении категорий бывают значения таблиц (qk = 0,4; площадка 100×100 …)
+  return o;
+}
+function maskText(t) {
+  return t
+    .replace(/([qQ]k = )[\d,]+/g, '$1' + MASK)
+    .replace(/φ = [\d,]+/g, 'φ = ' + MASK)
+    .replace(/[\d,]+×[\d,]+/g, MASK)
+    .replace(/≤ \d+ кН(?: \(≈\d+ т\))?/g, '≤ ' + MASK + ' кН');
+}
+export function maskLoad(r) {
+  const m = { ...r };
+  m.top = maskCat(r.top); m.eff = maskCat(r.eff);
+  m.psi = r.psi.map(() => 0);
+  for (const k of ['qk', 'Qk', 'alphaA', 'alphaA_raw', 'alphaN', 'qA', 'qN', 'qd', 'qh']) if (m[k] != null) m[k] = 0;
+  m.warns = r.warns.map(w => maskText(w.replace(/диапазона: [^)]*\)/, 'диапазона: ' + MASK + ')'))
+    .replace(/(общим весом не более )\d+ кН \(≈\d+ т\)/, '$1' + MASK + ' кН'));
+  m.masked = true;
+  return m;
+}
+export function maskLira(rows) {
+  return rows.map(r => ({ ...r, q: 0, dq: 0, qt: 0, qd: 0, psi: r.psi.map(() => 0) }));
+}
