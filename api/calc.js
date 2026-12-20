@@ -1,0 +1,23 @@
+// api/calc.js
+// ЕДИНАЯ серверная функция для всех расчётов (на бесплатном тарифе Vercel — не более 12 функций,
+// поэтому каждый новый калькулятор — это модуль api/_calc-<имя>.js, а не отдельный файл-функция).
+// Выбор расчёта: ?calc=<имя>. Прежние адреса /api/calc-<имя> работают через rewrites в vercel.json.
+// Добавить калькулятор: создать api/_calc-<имя>.js (default export handler), дописать в CALCS и в vercel.json.
+import vremennye from './_calc-vremennye.js';
+import lentochny from './_calc-lentochny.js';
+import fundamentKolonna from './_calc-fundament-kolonna.js';
+import { applyCors } from './_cors.js';
+
+const CALCS = {
+  'vremennye': vremennye,
+  'lentochny': lentochny,
+  'fundament-kolonna': fundamentKolonna,
+};
+
+export default async function handler(req, res) {
+  let name = req.query && req.query.calc;
+  if (!name) { try { name = new URL(req.url, 'http://x').searchParams.get('calc'); } catch (e) {} }
+  const h = CALCS[String(name || '')];
+  if (!h) { applyCors(req, res); return res.status(404).json({ error: 'Unknown calculator' }); }
+  return h(req, res);
+}

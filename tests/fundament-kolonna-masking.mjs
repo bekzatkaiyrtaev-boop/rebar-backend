@@ -4,7 +4,7 @@
 // Запуск: node tests/fundament-kolonna-masking.mjs [число_пар]
 import fs from 'fs';
 import { runFundamentKolonna } from '../api/_fundament-kolonna-core.js';
-import { guestBlocks } from '../api/calc-fundament-kolonna.js';
+import { guestBlocks } from '../api/_calc-fundament-kolonna.js';
 
 const html = fs.readFileSync(new URL('./fixtures/fundament-pod-kolonnu.reference.html', import.meta.url), 'utf8');
 const defaults = {}, selects = {};
