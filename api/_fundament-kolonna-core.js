@@ -196,14 +196,14 @@ function drawGeomScheme(c1mm, c2mm, Bmm, Lmm, hfmm, Dmm, covermm, N, Hx, Gsur, e
     const head = `M${xe},${yTop-0.5} L${xe-4},${ye-4} L${xe+4},${ye-4} Z`;
     return `<path d="M${xs},${ye} A${a},${rv} 0 0 ${dir>0?1:0} ${xe},${ye}" fill="none" stroke="#c0362c" stroke-width="2"/>
       <path d="${head}" fill="#c0362c"/>
-      <text x="${cx0-a-6}" y="${ye-rv+8}" fill="#c0362c" font-size="11" font-style="italic" text-anchor="end">Mx=${fmt(M,1)} тс·м</text>`;
+      <text x="${cx0-a-6}" y="${ye-rv+8}" fill="#c0362c" font-size="11" font-style="italic" text-anchor="end">Mx=${fmtU(M,1)} тс·м</text>`;
   }
 
   let waterLine = '';
   if(isFinite(gwlM)){
     const yBase = yFooting+footH, dm = Dmm/1000;
     const yW = gwlM<=dm ? groundY + (gwlM/dm)*(yBase-groundY) : yBase + 52;
-    const lab = gwlM<=dm ? `УГВ = ${fmt(gwlM,2)} м от поверхности` : `УГВ = ${fmt(gwlM,2)} м (ниже подошвы)`;
+    const lab = gwlM<=dm ? `УГВ = ${fmtU(gwlM,2)} м от поверхности` : `УГВ = ${fmtU(gwlM,2)} м (ниже подошвы)`;
     waterLine = `<line x1="${x0-6}" y1="${yW}" x2="${x0+footW+6}" y2="${yW}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,3"/>
       <path d="M${x0+footW+10},${yW-8} L${x0+footW+22},${yW-8} L${x0+footW+16},${yW+1} Z" fill="none" stroke="#2563eb" stroke-width="1.3"/>
       <text x="${x0+2}" y="${yW+11}" fill="#2563eb" font-size="10">${lab}</text>`;
@@ -222,39 +222,39 @@ function drawGeomScheme(c1mm, c2mm, Bmm, Lmm, hfmm, Dmm, covermm, N, Hx, Gsur, e
     <!-- N -->
     <line x1="${colCx}" y1="${yColTop-38}" x2="${colCx}" y2="${yColTop-4}" stroke="#c0362c" stroke-width="2"/>
     <path d="M${colCx-5},${yColTop-12} L${colCx},${yColTop-3} L${colCx+5},${yColTop-12}" fill="none" stroke="#c0362c" stroke-width="2"/>
-    <text x="${colCx+(Math.abs(Mx)>0.05?30:8)}" y="${yColTop-22}" fill="#c0362c" font-size="12" font-style="italic">N=${fmt(N,1)} тс</text>
+    <text x="${colCx+(Math.abs(Mx)>0.05?30:8)}" y="${yColTop-22}" fill="#c0362c" font-size="12" font-style="italic">N=${fmtU(N,1)} тс</text>
     ${Math.abs(Hx)>0.05 ? `
     <line x1="${colCx+58}" y1="${yColTop-34}" x2="${colCx+84}" y2="${yColTop-34}" stroke="#c0362c" stroke-width="1.6"/>
     <path d="M${colCx+76},${yColTop-39} L${colCx+85},${yColTop-34} L${colCx+76},${yColTop-29}" fill="none" stroke="#c0362c" stroke-width="1.6"/>
-    <text x="${colCx+58}" y="${yColTop-40}" fill="#c0362c" font-size="10" font-style="italic">Hx=${fmt(Hx,1)} тс</text>` : ''}
+    <text x="${colCx+58}" y="${yColTop-40}" fill="#c0362c" font-size="10" font-style="italic">Hx=${fmtU(Hx,1)} тс</text>` : ''}
     ${momentArc(colCx, yColTop, Math.min(22, colW/2-3), Mx)}
     <!-- колонна -->
     <rect x="${xColL}" y="${yColTop}" width="${colW}" height="${colH}" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-    <text x="${colCx}" y="${yColTop-46}" fill="#64748b" font-size="10" text-anchor="middle">c1=${fmt(c1mm,0)}</text>
+    <text x="${colCx}" y="${yColTop-46}" fill="#64748b" font-size="10" text-anchor="middle">c1=${fmtU(c1mm,0)}</text>
     <!-- грунт + пригруз на уступах -->
     ${soilHatch(x0, xColL, groundY)}
     ${soilHatch(xColR, x0+footW, groundY)}
     <line x1="${x0}" y1="${groundY}" x2="${xColL}" y2="${groundY}" stroke="#64748b" stroke-width="1.4"/>
     <line x1="${xColR}" y1="${groundY}" x2="${x0+footW}" y2="${groundY}" stroke="#64748b" stroke-width="1.4"/>
     ${hasGsur ? surchargeArrows(x0, xColL, groundY) + surchargeArrows(xColR, x0+footW, groundY) : ''}
-    ${hasGsur ? `<text x="${w/2}" y="${groundY-18}" fill="#f4b942" font-size="10" text-anchor="middle">q=${fmt(qSur,2)} тс/м²</text>` : ''}
+    ${hasGsur ? `<text x="${w/2}" y="${groundY-18}" fill="#f4b942" font-size="10" text-anchor="middle">q=${fmtU(qSur,2)} тс/м²</text>` : ''}
     ${waterLine}
     <!-- подошва -->
     <rect x="${x0}" y="${yFooting}" width="${footW}" height="${footH}" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
     <!-- арматура понизу + защитный слой a -->
     <line x1="${x0+8}" y1="${yFooting+footH-6}" x2="${x0+footW-8}" y2="${yFooting+footH-6}" stroke="#c0362c" stroke-width="1.6"/>
     <line x1="${x0+footW+4}" y1="${yFooting+footH-6}" x2="${x0+footW+4}" y2="${yFooting+footH}" stroke="#64748b" stroke-width="1"/>
-    <text x="${x0+footW+8}" y="${yFooting+footH-1}" fill="#64748b" font-size="10">a=${fmt(covermm,0)}</text>
+    <text x="${x0+footW+8}" y="${yFooting+footH-1}" fill="#64748b" font-size="10">a=${fmtU(covermm,0)}</text>
     <!-- D (глубина заложения) -->
     <line x1="${x0-22}" y1="${groundY}" x2="${x0-14}" y2="${groundY}" stroke="#64748b" stroke-width="1"/>
     <line x1="${x0-22}" y1="${yFooting+footH}" x2="${x0-14}" y2="${yFooting+footH}" stroke="#64748b" stroke-width="1"/>
     <line x1="${x0-18}" y1="${groundY}" x2="${x0-18}" y2="${yFooting+footH}" stroke="#64748b" stroke-width="1"/>
-    <text x="${x0-24}" y="${(groundY+yFooting+footH)/2}" fill="#64748b" font-size="10" text-anchor="middle" transform="rotate(-90 ${x0-24} ${(groundY+yFooting+footH)/2})">D=${fmt(Dmm,0)}</text>
+    <text x="${x0-24}" y="${(groundY+yFooting+footH)/2}" fill="#64748b" font-size="10" text-anchor="middle" transform="rotate(-90 ${x0-24} ${(groundY+yFooting+footH)/2})">D=${fmtU(Dmm,0)}</text>
     <!-- hf -->
     <line x1="${x0+footW+22}" y1="${yFooting}" x2="${x0+footW+30}" y2="${yFooting}" stroke="#64748b" stroke-width="1"/>
     <line x1="${x0+footW+22}" y1="${yFooting+footH}" x2="${x0+footW+30}" y2="${yFooting+footH}" stroke="#64748b" stroke-width="1"/>
     <line x1="${x0+footW+26}" y1="${yFooting}" x2="${x0+footW+26}" y2="${yFooting+footH}" stroke="#64748b" stroke-width="1"/>
-    <text x="${x0+footW+33}" y="${yFooting+footH/2+3}" fill="#64748b" font-size="10">hf=${fmt(hfmm,0)}</text>
+    <text x="${x0+footW+33}" y="${yFooting+footH/2+3}" fill="#64748b" font-size="10">hf=${fmtU(hfmm,0)}</text>
     <!-- B -->
     <line x1="${x0}" y1="${yFooting+footH+16}" x2="${x0+footW}" y2="${yFooting+footH+16}" stroke="#64748b" stroke-width="1"/>
     <text x="${w/2}" y="${yFooting+footH+30}" fill="#64748b" font-size="11" text-anchor="middle">B = ${Bm.toFixed(2)} м</text>

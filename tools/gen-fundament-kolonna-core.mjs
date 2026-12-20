@@ -36,6 +36,16 @@ schemes = patch(schemes, '${fmtN(v,1)}</text>', "${MASK ? '×××' : fmtN(v,1)}<
 schemes = patch(schemes, "  if(reached){" + NL + "    const yH = yOf(hc);", "  if(reached && !MASK){" + NL + "    const yH = yOf(hc);");
 schemes = patch(schemes, "  } else {" + NL + "    out += `<text x=\"${(xp0+xp1)/2}\" y=\"${yOf(zMax)-8}\"", "  } else if(!MASK){" + NL + "    out += `<text x=\"${(xp0+xp1)/2}\" y=\"${yOf(zMax)-8}\"");
 
+// схема «разрез фундамента» зависит только от исходных данных (нагрузки, размеры, глубины) — числа на ней остаются видимыми гостю
+{
+  const i = schemes.indexOf('function drawGeomScheme('), j = schemes.indexOf('// ==================== ГРАФИК СЖИМАЕМОЙ ТОЛЩИ');
+  if (i < 0 || j < 0) throw new Error('нет drawGeomScheme');
+  const body = schemes.slice(i, j);
+  const cnt = body.split('fmt(').length - 1;
+  if (cnt < 5) throw new Error('drawGeomScheme: ожидалось много вызовов fmt(, найдено ' + cnt);
+  schemes = schemes.slice(0, i) + body.split('fmt(').join('fmtU(') + schemes.slice(j);
+  n++;
+}
 // ── продавливание (вспомогательные функции) ──
 const punching = between('// ==================== ПРОДАВЛИВАНИЕ (ПОРТ', '// ==================== ВАЛИДАЦИЯ');
 
