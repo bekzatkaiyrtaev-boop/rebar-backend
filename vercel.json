@@ -15,10 +15,6 @@
     {
       "source": "/api/calc-raschet-kolonny",
       "destination": "/api/calc?calc=raschet-kolonny"
-    },
-    {
-      "source": "/api/calc-prodavlivanie-perekrytie",
-      "destination": "/api/calc?calc=prodavlivanie-perekrytie"
     }
   ]
 }

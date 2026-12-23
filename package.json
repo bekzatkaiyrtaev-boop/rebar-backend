@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "googleapis": "^140.0.0",
-    "linkedom": "^0.18.15"
+    "googleapis": "^140.0.0"
   }
 }
