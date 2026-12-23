@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "googleapis": "^140.0.0",
+    "linkedom": "^0.18.15",
     "resend": "^6.17.2"
   }
 }
