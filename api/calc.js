@@ -29,6 +29,10 @@ const CALCS = {
   'veter-steny': makePage('veter-steny'),
   'veter-shchit': makePage('veter-shchit'),
   'veter-krovlya': makePage('veter-krovlya'),
+  'stena-kladka-sp': makePage('stena-kladka-sp'),
+  'stolb-kladka-sp': makePage('stolb-kladka-sp'),
+  'stolb-kladka-vnecentr': makePage('stolb-kladka-vnecentr'),
+  'prostenok-kladka': makePage('prostenok-kladka'),
 };
 
 export default async function handler(req, res) {
