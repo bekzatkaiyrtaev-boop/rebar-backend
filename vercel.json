@@ -19,6 +19,10 @@
     {
       "source": "/api/calc-prodavlivanie-perekrytie",
       "destination": "/api/calc?calc=prodavlivanie-perekrytie"
+    },
+    {
+      "source": "/api/calc-prodavlivanie-fundament",
+      "destination": "/api/calc?calc=prodavlivanie-fundament"
     }
   ]
 }

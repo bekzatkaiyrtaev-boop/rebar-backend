@@ -12,10 +12,10 @@ const PAGE_SCRIPT = "\n/* ======================================================
 const PAGE_URL = 'https://www.psdpro.kz/prodavlivanie-perekrytie.html';
 
 const TEXT_IDS = ['resBeta', 'resFormula', 'resU0', 'resVEd0', 'resVRdMax', 'resU', 'perimeterBadge', 'resVEdMax', 'resVRdc', 'resUtil',
-  'resK', 'resRhol', 'resRhoMin', 'resVmin', 'resU0Int', 'resVEd0Int', 'resVRdMaxInt', 'resUInt', 'resVEdMaxInt', 'resVRdcInt', 'resUtilInt', 'rhoBadge'];
+  'resK', 'resRhol', 'resRhoMin', 'resVmin', 'resU0Int', 'resVEd0Int', 'resVRdMaxInt', 'resUInt', 'resVEdMaxInt', 'resVRdcInt', 'resUtilInt', 'rhoBadge', 'resDeltaV', 'resP', 'deltaVWarning'];
 const HTML_IDS = ['reinfVerdict', 'summaryTable', 'recommendations', 'pedestalInnerVerdict'];
 const CLASS_IDS = ['reinfVerdict', 'pedestalInnerVerdict'];
-const HIDDEN_IDS = ['results', 'pedestalInnerSection'];
+const HIDDEN_IDS = ['results', 'pedestalInnerSection', 'deltaVWarning'];
 const COLOR_IDS = ['resRhoMin'];
 
 export const INVITE_HTML = '<div class="hint" style="padding:6px 0;">Числа результата, вердикты, формулы и расчётная записка скрыты. <a href="#" onclick="window.PSDPRO && PSDPRO.requireAuth({title:\'Результат расчёта\', note:\'Войдите, чтобы увидеть числа результата, формулы и расчётную записку.\'}); return false;">Войдите</a> — результат появится сразу.</div>';
@@ -53,8 +53,9 @@ export function runPunching(IN, opts = {}) {
 
 // Для гостя: числа → ×××, вердикты/сводка/рекомендации/подробный блок скрыты; видны только флаги видимости, зависящие от его ввода.
 function maskOut(o) {
-  const m = { text: {}, html: {}, cls: {}, hidden: o.hidden, color: {}, report: '', masked: true };
+  const m = { text: {}, html: {}, cls: {}, hidden: { ...o.hidden }, color: {}, report: '', masked: true };
   for (const id of Object.keys(o.text)) m.text[id] = '×××';
+  if ('deltaVWarning' in m.hidden) m.hidden.deltaVWarning = true;   // факт «разгрузка > N» зависит от скрытого N
   if (o.text.rhoBadge !== undefined) m.text.rhoBadge = String(o.text.rhoBadge).replace(/vRd,c = [^,]+/, 'vRd,c = ×××');
   for (const id of Object.keys(o.html)) m.html[id] = (id === 'recommendations') ? '' : INVITE_HTML;
   for (const id of Object.keys(o.cls)) m.cls[id] = 'reinf-verdict';
