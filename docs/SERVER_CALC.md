@@ -24,8 +24,9 @@
 | prodavlivanie-fundament.html | `/api/calc-prodavlivanie-fundament` | `_calc-prodavlivanie-fundament.js`, `_prodavlivanie-fundament-core.js` | вариант C (тот же генератор `gen-prodavlivanie-core.mjs fundament`) |
 | svai-proverka-materiala.html | `/api/calc-svai` | `_calc-svai.js`, `_svai-run.js`, `_svai-core.js` | вариант C+: страница и таблицы грунта (`svai-soil-core.js`) целиком в linkedom; клиент получает «области» результата (innerHTML) и правки полей; гость — только приглашение войти (расчёт не выполняется) |
 | peremychka-ugolok.html, peremychka-2ugolka.html | `/api/calc-peremychka-ugolok`, `/api/calc-peremychka-2ugolka` | `_calc-peremychki.js`, `_peremychki-run.js`, `_peremychka-<имя>-core.js` | вариант C: скрипт страницы в linkedom (`tools/gen-peremychki-core.mjs <имя>`); состояние = поля формы (`FORM_FIELD_IDS`); регионы `output`, `ownAngleSelect` (✓/✗), `lintelSummary`, `battenInfo`; гость — только приглашение |
+| peremychka-arochnaya.html | `/api/calc-peremychka-arochnaya` | те же модули, `_peremychka-arochnaya-core.js` | вариант C (`gen-peremychki-core.mjs arochnaya`); регионы `resultBox`, `checks`, `thrustNote`, `steps`, `errNote`, `supOut`, `supHint`, `schemeHint`, `spanHint`; на странице — только списки выбора и проверка ввода |
 Не сделаны (по ценности): стальные балка/стойка, кладка ×4,
-перегородка, местная прочность, перемычка арочная, снег, ветер ×2, смета/каталоги. Готовы: свая, продавливание ×2 (вариант C).
+перегородка, местная прочность, снег, ветер ×2, смета/каталоги. Готовы: свая, продавливание ×2 (вариант C).
 
 ## ЛИМИТ: 12 серверных функций Vercel (грабли 2026-12-20)
 Новый эндпоинт **нельзя** делать отдельным файлом `api/calc-<имя>.js`: 13-я функция проваливает деплой (старые адреса остаются,

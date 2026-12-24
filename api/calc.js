@@ -23,6 +23,7 @@ const CALCS = {
   'svai': svai,
   'peremychka-ugolok': makePeremychka('ugolok'),
   'peremychka-2ugolka': makePeremychka('2ugolka'),
+  'peremychka-arochnaya': makePeremychka('arochnaya'),
 };
 
 export default async function handler(req, res) {

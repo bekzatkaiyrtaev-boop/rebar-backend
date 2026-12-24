@@ -35,6 +35,10 @@
     {
       "source": "/api/calc-peremychka-2ugolka",
       "destination": "/api/calc?calc=peremychka-2ugolka"
+    },
+    {
+      "source": "/api/calc-peremychka-arochnaya",
+      "destination": "/api/calc?calc=peremychka-arochnaya"
     }
   ]
 }
