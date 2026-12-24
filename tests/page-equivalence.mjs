@@ -18,8 +18,8 @@ process.on('unhandledRejection', () => {});
 
 const CITIES = JSON.parse(readLF(new URL('./fixtures/climat_kz.json', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')));
 // что страница рисует сама при выборе города (не результат расчёта) — из сравнения исключаем
-const FORM_ONLY = ['stena-kladka-sp', 'stolb-kladka-sp', 'stolb-kladka-vnecentr', 'prostenok-kladka'].includes(PAGE);   // без города
-const IGNORE = { 'sneg-krovlya': ['citySnowHint', 'citySnowRoofHint', 'calcInvite', 'ceBox', 'cityDropdown', 'caseDropdown'] }[PAGE] || (FORM_ONLY ? ['calcInvite'] : ['cityWindHint', 'calcInvite', 'cityDropdown', 'windTheta']);
+const FORM_ONLY = ['stena-kladka-sp', 'stolb-kladka-sp', 'stolb-kladka-vnecentr', 'prostenok-kladka', 'mestnoe-smyatie-sp', 'mestnaya-prochnost-kladki'].includes(PAGE);   // без города
+const IGNORE = { 'sneg-krovlya': ['citySnowHint', 'citySnowRoofHint', 'calcInvite', 'ceBox', 'cityDropdown', 'caseDropdown'], 'mestnoe-smyatie-sp': ['calcInvite', 'smPlan', 'smPickName'] }[PAGE] || (FORM_ONLY ? ['calcInvite'] : ['cityWindHint', 'calcInvite', 'cityDropdown', 'windTheta']);
 
 // вход: «TEST» = вошедший (проверка токена подменена, как в tools/local-calc-server.mjs)
 const realFetch = globalThis.fetch;
@@ -51,8 +51,11 @@ function bootClient(token) {
   const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
   const main = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map((m) => m[1]).sort((a, b) => b.length - a.length)[0];
   const tailApi = 'isGuest: () => IS_GUEST, getReport: () => (typeof lastReportHTML === "string" ? lastReportHTML : ""), ids: FORM_FIELD_IDS';
+  const mainJs = PAGE === 'mestnaya-prochnost-kladki' ? [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n') : main;   // у Еврокода записка во втором скрипте
   const js = PAGE === 'prostenok-kladka'
     ? main + '\nreturn { calc, collectFormState: collectState, applyFormState: applyState, isGuest: () => IS_GUEST, getReport: () => lastReportHTML, ids: FIELDS.concat(CHECKS) };\n'
+    : PAGE === 'mestnaya-prochnost-kladki'
+    ? mainJs + '\nreturn { calc, collectFormState: collectState, applyFormState: applyState, isGuest: () => IS_GUEST, getReport: () => lastReportHTML, ids: FIELDS };\n'
     : main + '\nreturn { calc, collectFormState, ' + (FORM_ONLY ? 'applyFormState, ' : 'selectCity, ') + tailApi + ' };\n';
   const { window: lwin, document } = parseHTML(body);
   fixSelectValue(lwin, document);

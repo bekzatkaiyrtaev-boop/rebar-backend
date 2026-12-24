@@ -19,7 +19,7 @@ for (let k = 0; k < (+process.argv[3] || 150); k++) {
     if (rnd() < 0.5) s[id] = String(+(d * (0.3 + rnd() * 2)).toFixed(2));
     if (rnd() < 0.05) s[id] = pick(['', '-3', 'abc']);
   }
-  const city = (page.startsWith('stena')||page.startsWith('stolb')||page.startsWith('prostenok')) ? null : sanitizeCity(pick(cities));
+  const city = (page.startsWith('stena')||page.startsWith('stolb')||page.startsWith('prostenok')||page.startsWith('mestn')) ? null : sanitizeCity(pick(cities));
   let o; try { o = runPage(page, sanitizeState(page, s), city, {}); } catch (e) { console.log('ошибка', e.message); continue; }
   for (const p of o.patches) { if (!p.id) { plain.set(p.r + ':' + p.p.join('.'), { r: p.r, p: p.p }); continue; } const m = ids.get(p.id) || new Set(); Object.keys(p).filter(x => x !== 'id').forEach(x => m.add(x)); ids.set(p.id, m); }
 }

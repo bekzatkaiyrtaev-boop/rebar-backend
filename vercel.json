@@ -71,6 +71,14 @@
     {
       "source": "/api/calc-prostenok-kladka",
       "destination": "/api/calc?calc=prostenok-kladka"
+    },
+    {
+      "source": "/api/calc-mestnoe-smyatie-sp",
+      "destination": "/api/calc?calc=mestnoe-smyatie-sp"
+    },
+    {
+      "source": "/api/calc-mestnaya-prochnost-kladki",
+      "destination": "/api/calc?calc=mestnaya-prochnost-kladki"
     }
   ]
 }
