@@ -9,6 +9,7 @@ import fundamentKolonna from './_calc-fundament-kolonna.js';
 import raschetKolonny from './_calc-raschet-kolonny.js';
 import prodavPerekrytie from './_calc-prodavlivanie-perekrytie.js';
 import prodavFundament from './_calc-prodavlivanie-fundament.js';
+import svai from './_calc-svai.js';
 import { applyCors } from './_cors.js';
 
 const CALCS = {
@@ -18,6 +19,7 @@ const CALCS = {
   'raschet-kolonny': raschetKolonny,
   'prodavlivanie-perekrytie': prodavPerekrytie,
   'prodavlivanie-fundament': prodavFundament,
+  'svai': svai,
 };
 
 export default async function handler(req, res) {
