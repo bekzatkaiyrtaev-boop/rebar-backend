@@ -25,6 +25,17 @@ function snapshot(document, skip) {
   return m;
 }
 
+// linkedom сериализует часть SVG-элементов без закрытия (<rect ...> без </rect>) — браузер вкладывает следующие в первый.
+// Делаем их самозакрывающимися (в SVG-контексте HTML-парсер это понимает).
+const SVG_VOID = /<(rect|line|circle|ellipse|polyline|polygon|stop|use|path)(?=[ \t\n/>])([^>]*?)(\/?)>/g;
+export function fixSvgVoid(html) {
+  return html.replace(SVG_VOID, (m, tag, attrs, slash, off) => {
+    if (slash) return m;
+    if (html.startsWith('</' + tag + '>', off + m.length)) return m;
+    return '<' + tag + attrs + '/>';
+  });
+}
+
 /** state — как у collectState() страницы (уже проверенный sanitizeState). */
 export function runSvai(state, opts = {}) {
   const { api, document } = bootSvai();
@@ -39,7 +50,7 @@ export function runSvai(state, opts = {}) {
   const regions = {};
   for (const id of REGIONS) {
     const e = document.getElementById(id);
-    if (e) regions[id] = { h: e.innerHTML, d: (e.style && e.style.display) || '', c: e.getAttribute('class') || '' };
+    if (e) regions[id] = { h: fixSvgVoid(e.innerHTML), d: (e.style && e.style.display) || '', c: e.getAttribute('class') || '' };
   }
   const patches = {};
   for (const id of Object.keys(post)) {
@@ -54,7 +65,7 @@ export function runSvai(state, opts = {}) {
     out.tips = api.tips();
     out.sketch = api.sketch();
     out.sketchName = api.sketchName();
-    if (opts.report) out.report = api.report();
+    if (opts.report) out.report = fixSvgVoid(api.report());
   }
   return out;
 }

@@ -58,8 +58,10 @@ const norm = (document) => document.body.innerHTML
   .replace(/ style=""/g, '').replace(/ class=""/g, '').replace(/ title=""/g, '').replace(/ readonly=""/g, '').replace(/ disabled=""/g, '').replace(/ selected=""/g, '')
   .replace(/<div id="(kvGrid|soilKv|latKv)" class="kv-grid" style="display:none"><\/div>/g, '').replace(/<div id="latU"><\/div>/g, '')
   .replace('<option value="">— загрузка… —</option>', '<option value="">—</option>')
+  .replace(/<\/(rect|line|circle|ellipse|polyline|polygon|stop|use)>/g, '')
+  .replace(/\s*\/>/g, '>')   // SVG: эталон в linkedom без закрытия, новая страница — самозакрывающиеся
   .replace(/\s+/g, ' ');
-const normRep = (h) => String(h).replace(/\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}/g, '%%DATE%%').replace(/\s+/g, ' ');
+const normRep = (h) => String(h).replace(/\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}/g, '%%DATE%%').replace(/<\/(rect|line|circle|ellipse|polyline|polygon|stop|use)>/g, '').replace(/\s*\/>/g, '>').replace(/\s+/g, ' ');
 
 // ── случайные наборы ──
 const ref0 = bootSvai(); const def = ref0.api.collect();
