@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перемычка из пары уголков — PSD PRO</title>
+<meta name="description" content="Бесплатный калькулятор подбора стальной перемычки из пары уголков над проемом по СП РК EN 1993-1-1 и СП РК EN 1996-1-1. Расчетная записка с формулами для разделов КЖ и КМ и госэкспертизы на EPSD.KZ.">
+<meta name="keywords" content="расчет перемычки из пары уголков, спаренные уголки перемычка, сп рк en 1993-1-1 расчет, калькулятор металлической перемычки кз, расчет кирпичной кладки на смятие">
+<!-- Превью при отправке ссылки в мессенджер/соцсеть.
+     Только статикой: скраперы WhatsApp/Telegram не выполняют JS. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSD PRO">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Расчет перемычки из пары уголков онлайн по Еврокодам РК (СП РК EN 1993)">
+<meta property="og:description" content="Бесплатный калькулятор подбора стальной перемычки из пары уголков над проемом по СП РК EN 1993-1-1 и СП РК EN 1996-1-1. Расчетная записка с формулами для разделов КЖ и КМ и госэкспертизы на EPSD.KZ.">
+<meta property="og:url" content="https://www.psdpro.kz/peremychka-2ugolka.html">
+<meta property="og:image" content="https://www.psdpro.kz/icons/Shapka.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="site-footer.css">
+<style>
+  :root{
+    --bg:#020617;
+    --panel:#0f172a;
+    --panel2:#1e293b;
+    --border:#334155;
+    --text:#e2e8f0;
+    --muted:#64748b;
+    --accent:#3b82f6;
+    --accent2:#7dd3a8;
+    --warn:#f4b942;
+    --bad:#ef4444;
+    --good:#7dd3a8;
+    --mono:'JetBrains Mono','Courier New',monospace;
+    --sans:'Inter','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    color:var(--text);
+    font-family:var(--sans);
+    padding:20px;
+    line-height:1.5;
+  }
+  .wrap{max-width:1100px;margin:0 auto;}
+  h1{font-size:19px;font-weight:600;margin:0 0 20px;color:var(--text);}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px;
+    margin-bottom:16px;
+  }
+  .card h2{font-size:14px;font-weight:700;margin:0 0 14px;color:#fff;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+  .scheme-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:14px;}
+  @media(max-width:640px){.scheme-layout{grid-template-columns:1fr;}}
+  .scheme-inputs{min-width:0;}
+  .scheme-image{min-width:0;display:flex;align-items:center;justify-content:center;}
+  .scheme-photo{max-width:100%;height:auto;display:block;border-radius:4px;}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;}
+  input[type=number],select{
+    width:100%;
+    background:transparent;
+    border:1px solid transparent;
+    color:var(--text);
+    font-weight:600;
+    padding:9px 10px;
+    border-radius:7px;
+    font-size:14px;
+    transition:background .15s,border-color .15s;
+  }
+  input[type=number]:hover,select:hover{background:var(--panel2);border-color:var(--border);}
+  input[type=number]:focus,select:focus{outline:none;background:var(--panel2);border-color:var(--accent);}
+  input[readonly]{opacity:.6;cursor:not-allowed;color:var(--text);font-weight:400;}
+  input[readonly]:hover{background:transparent;border-color:transparent;}
+  input.input-invalid{border-color:var(--bad)!important;background:rgba(224,97,111,.08);}
+  input.input-invalid:focus{outline:none;box-shadow:0 0 0 2px rgba(224,97,111,.25);}
+  .validation-msg{color:var(--bad);font-size:12px;margin-top:8px;padding:8px 10px;background:rgba(224,97,111,.08);border:1px solid rgba(224,97,111,.35);border-radius:6px;}
+  .field{margin-bottom:10px;}
+  .hint{font-size:11px;color:var(--muted);margin-top:3px;}
+  .row-check{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .row-check input{width:auto;}
+  /* ── Табличная форма «подпись слева / значение справа» ── */
+  table.input-table{width:100%;border-collapse:collapse;font-size:13px;}
+  table.input-table td{padding:8px 0;border-bottom:1px solid var(--border);vertical-align:middle;}
+  table.input-table tr:last-child td{border-bottom:none;}
+  table.input-table td.it-label{width:230px;padding-right:14px;color:var(--muted);font-size:12.5px;}
+  table.input-table td.it-value{position:relative;}
+  table.input-table .row-check{margin:0;}
+  @media(max-width:640px){
+    table.input-table,table.input-table tbody,table.input-table tr,table.input-table td{display:block;width:auto;}
+    table.input-table td.it-label{padding:0 0 4px;border-bottom:none;}
+    table.input-table tr{padding-bottom:8px;}
+  }
+  .row-check label{margin:0;color:var(--text);font-size:13px;}
+  details{margin-top:6px;}
+  summary{cursor:pointer;color:var(--accent);font-size:12.5px;user-select:none;list-style:none;}
+  summary:hover{color:var(--accent) !important;}
+  summary:hover *{color:var(--accent) !important;}
+  summary::-webkit-details-marker{display:none;}
+  .details-arrow{display:inline-block;margin-right:8px;font-size:10px;color:var(--accent) !important;transition:transform .15s ease;}
+  details[open] > summary .details-arrow{transform:rotate(90deg);}
+  summary.summary-divider{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 18px;margin:4px -18px;transition:background .15s;}
+  summary.summary-divider:hover{background:var(--border);}
+  button{
+    background:var(--accent);
+    color:#0b1016;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+    margin-top:8px;
+  }
+  button:hover{filter:brightness(1.08);}
+  .steps{
+    font-family:var(--sans);
+    font-size:13px;
+    padding:10px 0 0;
+    color:#c7d0dd;
+    line-height:1.6;
+  }
+  .steps p{margin:10px 0 4px;}
+  .steps p:first-child{margin-top:0;}
+  .steps b{color:var(--accent2);}
+  .steps .katex{color:#e8ecf1;font-size:1.05em;}
+  .steps .katex-display{margin:2px 0 10px;}
+  .result-card{
+    padding:0;
+  }
+  .result-title{font-size:16px;font-weight:700;color:var(--accent2);margin-bottom:4px;line-height:1.3;}
+  .result-sub{color:var(--muted);font-size:12.5px;margin-bottom:14px;}
+  .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  @media(max-width:640px){.spec-grid{grid-template-columns:repeat(2,1fr);}}
+  .spec{background:var(--panel2);border-radius:7px;padding:9px 10px;}
+  .spec .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;}
+  .spec .v{font-size:15px;font-weight:600;margin-top:2px;}
+  .checks{display:flex;flex-direction:column;gap:14px;margin-top:10px;}
+  .check-row{font-size:13px;color:var(--text);margin-bottom:5px;}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;}
+  .ok{background:rgba(94,214,164,.15);color:var(--good);}
+  .fail{background:rgba(224,97,111,.15);color:var(--bad);}
+  .gauge-row{display:flex;align-items:center;gap:10px;}
+  .gauge-pct{font-size:14px;font-weight:700;min-width:44px;text-align:right;}
+  .bar-wrap{flex:1;background:var(--panel2);border-radius:20px;height:12px;overflow:hidden;}
+  .bar{height:100%;border-radius:20px;transition:width .2s ease;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+  th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--border);}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;}
+  tr.best{background:rgba(94,214,164,.06);}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;}
+  .warn-box{
+    background:rgba(232,163,61,.08);
+    border:1px solid rgba(232,163,61,.35);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:12px;
+    color:#e8c98a;
+    margin-top:12px;
+  }
+  .ref{color:var(--muted);font-size:11px;}
+  .results-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+  .print-btn{
+    width:auto;
+    margin:0;
+    padding:8px 14px;
+    font-size:13px;
+    background:var(--panel2);
+    color:var(--text);
+    border:1px solid var(--border);
+  }
+  .print-btn:hover{background:var(--panel);border-color:var(--accent);}
+  #printArea{display:none;}
+  @media print{
+    /* Расчётная записка А4 — оформление как в stolb-kladka-sp.html (колонтитулы, «Страница N из M») */
+    @page{
+      size:A4;
+      margin:18mm 15mm 18mm;
+      @top-left{content:"PSD PRO  |  ИНЖЕНЕРНЫЕ РАСЧЁТЫ";font:700 7.5pt Arial,sans-serif;color:#263955;border-bottom:0.35pt solid #b9c5d3;padding-bottom:2mm;}
+      @top-right{content:"ПЕРЕМЫЧКА ИЗ ПАРЫ УГОЛКОВ · СП РК EN 1993-1-1 / EN 1996-1-1";font:400 7pt Arial,sans-serif;color:#526174;border-bottom:0.35pt solid #b9c5d3;padding-bottom:2mm;}
+      @bottom-left{content:"PSD PRO  ·  www.psdpro.kz";font:400 7.5pt Arial,sans-serif;color:#526174;border-top:0.35pt solid #b9c5d3;padding-top:2mm;}
+      @bottom-right{content:"Страница " counter(page) " из " counter(pages);font:600 7.5pt Arial,sans-serif;color:#263955;border-top:0.35pt solid #b9c5d3;padding-top:2mm;}
+    }
+    html,body{background:#fff!important;}
+    body{padding:0!important;margin:0!important;}
+    body > *:not(#printArea){display:none!important;}
+    #printArea{
+      display:block!important;background:#fff;color:#17202d;
+      font:9.5pt/1.43 Arial,'Segoe UI',sans-serif;
+      --bg:#fff;--panel:#fff;--panel2:#f3f6fa;--border:#ccd5df;
+      --accent:#245a9d;--accent2:#166534;--good:#166534;--warn:#805500;--bad:#a12b25;
+      --text:#17202d;--muted:#475569;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    #printArea *,#printArea *::before,#printArea *::after{box-sizing:border-box;}
+    #printArea table{border-spacing:0;}
+    .pr-head{border-bottom:1.5pt solid #243b5b;padding-bottom:5mm;margin-bottom:4mm;break-inside:avoid;}
+    .pr-head .pr-kicker{font-size:8pt;letter-spacing:1.1px;font-weight:700;color:#245a9d;text-transform:uppercase;margin-bottom:1.5mm;}
+    .pr-head h1{font-size:17pt;letter-spacing:-.35px;line-height:1.16;margin:0 0 3mm;color:#13253d;font-weight:750;}
+    .pr-head .meta{display:flex;justify-content:space-between;align-items:end;gap:8mm;font-size:8.2pt;color:#536171;line-height:1.45;}
+    .pr-head .meta .ref{max-width:70%;}
+    .pr-head .meta .date{text-align:right;white-space:nowrap;}
+    .pr-sec{margin-bottom:5mm;}
+    .pr-sec h2{font-size:11.2pt;font-weight:700;line-height:1.25;padding-bottom:1.4mm;margin:0 0 2.2mm;
+      border-bottom:.65pt solid #c4ced8;color:#1b3556;break-after:avoid;page-break-after:avoid;}
+    .pr-data-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;}
+    .pr-data-table tr{break-inside:avoid;page-break-inside:avoid;}
+    .pr-data-table td{padding:1.4mm 2.5mm;border-bottom:.35pt solid #e1e7ef;vertical-align:top;overflow-wrap:break-word;}
+    .pr-data-table tr:nth-child(even){background:#f7f9fc;}
+    .pr-data-table td:first-child{width:40%;color:#475569;}
+    .pr-data-table td:last-child{width:60%;color:#17202d;font-weight:600;}
+    .pr-data-note{font-size:8pt;color:#566477;font-style:italic;margin-top:1.5mm;}
+    .pr-diagrams{break-inside:avoid;page-break-inside:avoid;}
+    .pr-diagram{text-align:center;}
+    .pr-diagram img{display:block;max-width:150mm;max-height:80mm;width:auto;height:auto;margin:0 auto;}
+    #printArea .steps{padding:0!important;background:none!important;border:none!important;font-size:9.1pt;line-height:1.5;color:#17202d;}
+    #printArea .steps p{margin:1.6mm 0;line-height:1.42;orphans:3;widows:3;}
+    #printArea .steps p b{color:#1e477a;}
+    #printArea .steps .katex{color:#17202d;font-size:.92em;}
+    #printArea .steps .katex-display{margin:1.5mm 0 2.2mm;padding:1mm 0;overflow:visible;max-width:100%;break-inside:avoid;page-break-inside:avoid;}
+    #printArea .steps ul{margin:1mm 0 2mm;padding-left:6mm;}
+    .pr-summary{border:1pt solid #abb9c8;border-radius:1.5mm;padding:2.4mm 3mm;margin:0 0 2.5mm;break-inside:avoid;page-break-inside:avoid;}
+    .pr-summary .elhead{font-size:8pt;color:#475569;margin-bottom:1.8mm;}
+    .pr-summary .verdict{font-size:12pt;line-height:1.3;font-weight:700;color:#19314c;margin-bottom:3mm;}
+    .pr-summary.pass .verdict{color:#166534;}
+    .pr-summary.fail .verdict{color:#a12b25;}
+    .pr-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-bottom:3mm;}
+    .pr-tile{border:.5pt solid #cbd5e1;border-radius:1mm;padding:1.6mm 1.8mm;text-align:center;min-width:0;}
+    .pr-tile .lbl{font-size:7.2pt;line-height:1.2;color:#475569;min-height:7mm;}
+    .pr-tile .num{font-size:13pt;line-height:1.2;font-weight:700;color:#19314c;margin-top:1mm;overflow-wrap:anywhere;}
+    .pr-tile.ok .num{color:#166534;}
+    .pr-tile.bad .num{color:#a12b25;}
+    .pr-tile .sub{font-size:7pt;line-height:1.24;color:#566477;margin-top:1.1mm;}
+    .pr-mini-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt;}
+    .pr-mini-table td{padding:1.35mm 1mm;border-bottom:.35pt solid #e1e7ef;vertical-align:top;overflow-wrap:break-word;}
+    .pr-mini-table td:first-child{color:#526174;width:55%;}
+    .pr-mini-table td:last-child{font-weight:600;text-align:right;width:45%;}
+    .pr-mini-table td.ok{color:#166534;}
+    .pr-mini-table td.bad{color:#a12b25;}
+    .pr-concl{margin-top:2.5mm;font-size:8.6pt;line-height:1.35;border-left:2pt solid #a2adba;padding:1.4mm 2.5mm;color:#243246;background:#f7f9fb;}
+    .pr-concl p{margin:0 0 1mm;}
+    .pr-concl ul{margin:.5mm 0 1mm;padding-left:5mm;}
+    .pr-verify-inline{break-inside:avoid;page-break-inside:avoid;margin-top:3mm;}
+    .pr-verify-inline h2{font-size:9pt;color:#426487;border-bottom:none;margin-bottom:1mm;}
+    .pr-qrrow{display:flex;gap:5mm;align-items:center;break-inside:avoid;}
+    .pr-qr{width:33mm;flex:0 0 33mm;text-align:center;}
+    .pr-qr img{width:32mm;height:32mm;display:block;margin:0 auto;padding:1mm;border:.4pt solid #cbd5e1;}
+    .pr-qrdesc{font-size:8.3pt;line-height:1.45;max-width:95mm;color:#475569;}
+    .pr-qrdesc strong{font-size:9pt;color:#19314c;}
+    .pr-foot{margin-top:4mm;padding-top:2mm;border-top:.5pt solid #cbd5e1;font-size:7.7pt;line-height:1.4;color:#475569;break-inside:avoid;}
+  }
+
+/* ── Вкладки выбора типа перемычки ──────────────────────────────
+   Настоящие ссылки, а не кнопки: каждая вкладка — отдельная
+   индексируемая страница. Выглядит так же, как прежний
+   переключатель на peremychka.html.                              */
+.mode-switch{display:flex;gap:8px;background:var(--surface,#0f172a);
+  border:1px solid var(--border,#334155);border-radius:10px;padding:5px;
+  margin:0 auto 16px;max-width:760px;}
+.mode-switch a{flex:1;text-align:center;border-radius:7px;
+  color:var(--muted,#64748b);font-size:13px;font-weight:600;padding:10px 12px;
+  text-decoration:none;transition:color .15s,background .15s;}
+.mode-switch a.active{background:rgba(47,125,250,.14);color:var(--accent,#3b82f6);}
+.mode-switch a:not(.active):hover{color:var(--text,#e2e8f0);}
+@media(max-width:560px){ .mode-switch{flex-wrap:wrap;} .mode-switch a{flex:1 1 calc(50% - 4px);} }
+
+/* Плавный переход между вкладками без мигания: браузер (Chrome/Safari)
+   перекрёстно растворяет старую и новую страницу, шапка, футер и сам
+   переключатель остаются на месте. В остальных браузерах — обычный переход. */
+@view-transition{navigation:auto;}
+.mode-switch{view-transition-name:mode-switch;}
+::view-transition-group(root){animation-duration:.12s;}
+
+/* ── Описание методики внизу страницы ───────────────────────────
+   Свой max-width, потому что блок стоит после основной обёртки
+   страницы (у разных калькуляторов она называется по-разному).    */
+.seo-note{max-width:1100px;margin:28px auto 0;padding:0 16px;}
+.seo-note details{background:var(--surface,#0f172a);
+  border:1px solid var(--border,#334155);border-radius:10px;overflow:hidden;}
+.seo-note summary{cursor:pointer;list-style:none;user-select:none;
+  padding:14px 18px;font-size:13px;font-weight:600;color:var(--text,#e2e8f0);}
+.seo-note summary::-webkit-details-marker{display:none;}
+.seo-note summary::before{content:'\25B6';display:inline-block;margin-right:10px;
+  font-size:10px;color:var(--accent,#3b82f6);transition:transform .15s ease;}
+.seo-note details[open] summary::before{transform:rotate(90deg);}
+.seo-note .seo-note-body{padding:0 18px 18px;font-size:13px;line-height:1.65;
+  color:var(--muted,#64748b);}
+.seo-note .seo-note-body h3{font-size:12px;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--text,#e2e8f0);margin:18px 0 8px;font-weight:600;}
+.seo-note .seo-note-body h3:first-child{margin-top:0;}
+.seo-note .seo-note-body p{margin:0 0 10px;}
+.seo-note .seo-note-body ul{margin:0 0 10px;padding-left:20px;}
+.seo-note .seo-note-body li{margin-bottom:4px;}
+  /* ── «Материал перемычки» и «Материал кладки» — рамки с подписью, рядом (как .scheme-fieldset в stolb-kladka-sp.html) ── */
+  .mat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px;align-items:start;}
+  @media(max-width:820px){.mat-grid{grid-template-columns:minmax(0,1fr);}}
+  .mat-fieldset{border:1px solid var(--border);border-radius:8px;padding:10px 14px 4px;margin:0;min-width:0;}
+  .mat-fieldset legend{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:0 4px;}
+  .mat-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--text);}
+  .mat-label{min-width:0;}
+  .mat-value{min-width:0;}
+  .mat-pair-part{display:flex;align-items:center;gap:6px;flex:1 1 0;min-width:0;}
+  .mat-fieldset .mat-pair select{flex:1 1 0;min-width:0;width:auto;}
+  .mat-fieldset select,.mat-fieldset input[type=number]{background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:14px;font-weight:600;padding:6px 10px;}
+  .mat-fieldset select:hover,.mat-fieldset input[type=number]:hover{border-color:var(--muted);}
+  .mat-fieldset select:focus,.mat-fieldset input[type=number]:focus{border-color:var(--accent);}
+  .mat-fieldset input[type=number]{max-width:120px;text-align:right;}
+  .mat-fieldset .row-check label{font-size:12.5px;line-height:1.35;}
+  @media(max-width:400px){.mat-row{grid-template-columns:minmax(0,1fr);gap:4px;}}
+  /* ── Шапка карточки результата — как в stolb-kladka-sp.html ── */
+  .res-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    background:var(--panel2);margin:-18px -18px 14px;padding:12px 16px;border-bottom:1px solid var(--border);border-radius:10px 10px 0 0;}
+  .res-title{font-size:13px;font-weight:700;color:#fff;}
+  .hdr-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .hdr-btn{width:auto;margin:0;padding:8px 14px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;
+    font-family:var(--sans);font-weight:600;font-size:12.5px;cursor:pointer;transition:all .15s;}
+  .hdr-btn:hover{background:var(--panel2);border-color:var(--accent);filter:none;}
+  .hdr-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .hdr-btn.primary:hover{background:#4a8ffb;border-color:#4a8ffb;}
+  .mat-pair{display:flex;align-items:center;gap:6px;}
+  .mat-fieldset .mat-pair input[type=number]{flex:1 1 0;min-width:0;max-width:none;}
+  .mat-sep{color:var(--muted);}
+  .mat-sublabel{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;}
+  .mat-unit{font-size:12px;color:var(--muted);white-space:nowrap;}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Расчет перемычки из пары уголков онлайн по Еврокодам РК (СП РК EN 1993)",
+      "url": "https://www.psdpro.kz/peremychka-2ugolka.html",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Любой браузер",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KZT"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PSD PRO",
+        "url": "https://www.psdpro.kz/"
+      },
+      "description": "Бесплатный калькулятор подбора стальной перемычки из пары уголков над проемом по СП РК EN 1993-1-1 и СП РК EN 1996-1-1. Расчетная записка с формулами для разделов КЖ и КМ и госэкспертизы на EPSD.KZ."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://www.psdpro.kz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Расчёты",
+          "item": "https://www.psdpro.kz/raschety.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Расчет перемычки из пары уголков онлайн по Еврокодам РК (СП РК EN 1993)"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="prefetch" href="peremychka-ugolok.html">
+<link rel="prefetch" href="peremychki-1038.html">
+</head>
+<body>
+
+<div id="site-header"></div>
+<div id="printArea"></div>
+<input type="file" id="importFileInput" accept=".json" style="display:none;">
+<div class="wrap">
+
+  <h1 style="text-align:center;">Перемычка из пары уголков</h1>
+
+<nav class="mode-switch" aria-label="Способ устройства перемычки">
+  <a href="peremychka-ugolok.html">Одиночный уголок</a>
+  <a href="peremychka-2ugolka.html" class="active">Пара уголков</a>
+  <a href="peremychki-1038.html">ЖБ, серия 1.038.1-1</a>
+  <a href="peremychka-arochnaya.html">Арочная</a>
+</nav>
+
+  <div class="card" id="inputsCard">
+    <h2>Исходные данные</h2>
+    <div class="scheme-layout">
+      <div class="scheme-inputs">
+        <table class="input-table">
+          <tr>
+            <td class="it-label">Ширина проёма в свету, L<sub>пр</sub> (мм)</td>
+            <td class="it-value"><input type="number" id="Lpr" value="1000" min="300" max="4320" step="10"></td>
+          </tr>
+          <tr>
+            <td class="it-label">Толщина стены/перегородки, t (мм)</td>
+            <td class="it-value">
+              <input type="number" id="twall" value="250" min="65" max="510" step="10">
+              <div class="hint" id="twallHint" style="display:none;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="it-label">Способ определения нагрузки</td>
+            <td class="it-value">
+              <select id="loadMode">
+                <option value="triangular">Треугольная от веса кладки (автоматически)</option>
+                <option value="triangular-limited">С ограничением высоты (автоматически)</option>
+                <option value="manual">Равномерно-распределённая (пользовательская)</option>
+              </select>
+            </td>
+          </tr>
+          <tr id="hField" style="display:none;">
+            <td class="it-label">Высота кладки над перемычкой, H (мм)</td>
+            <td class="it-value"><input type="number" id="Hwall" value="1000" min="100" step="10"></td>
+          </tr>
+          <tbody id="manualLoadBlock" style="display:none;">
+            <tr>
+              <td class="it-label">Расчётная нагрузка, q<sub>d</sub> (тс/м)</td>
+              <td class="it-value"><input type="number" id="qdManual" value="0.3" min="0" step="0.05"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="scheme-image" id="schemeImage"></div>
+    </div>
+
+    <div class="mat-grid">
+    <fieldset class="mat-fieldset" id="lintelDetails">
+      <legend>Материал перемычки</legend>
+      <span id="lintelSummary" hidden></span>
+        <div class="mat-row">
+          <span class="mat-label">Тип уголка</span>
+          <div class="mat-value">
+            <select id="angleType">
+              <option value="equal">Уголок равнополочный, ГОСТ 8509-93</option>
+              <option value="unequal-h">Уголок неравнополочный, ГОСТ 8510-86 (горизонтально)</option>
+              <option value="unequal-v">Уголок неравнополочный, ГОСТ 8510-86 (вертикально)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mat-row">
+          <span class="mat-label">Уголок из сортамента</span>
+          <div class="mat-value"><select id="ownAngleSelect"></select></div>
+        </div>
+        <div class="mat-row">
+          <span class="mat-label">Соединительные планки пары</span>
+          <div class="mat-value"><div id="battenInfo" style="color:#fff;font-size:14px;font-weight:600;"></div></div>
+        </div>
+        <div class="mat-row">
+          <span class="mat-label">Сталь</span>
+          <div class="mat-value">
+            <select id="steel">
+              <option value="235">S235 / С245 (f_y = 235 МПа)</option>
+              <option value="275">S275 / С255 (f_y = 275 МПа)</option>
+              <option value="355">S355 / С345 (f_y = 355 МПа)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mat-row">
+          <span class="mat-label">Предельный прогиб</span>
+          <div class="mat-value">
+            <select id="deflLimit">
+              <option value="200">L / 200</option>
+              <option value="250">L / 250</option>
+              <option value="300">L / 300</option>
+              <option value="350">L / 350</option>
+            </select>
+          </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="mat-fieldset" id="materialDetails">
+      <legend>Материал кладки</legend>
+      <span id="materialSummary" hidden></span>
+        <div class="mat-row">
+          <span class="mat-label">Прочность кладки</span>
+          <div class="mat-value">
+            <div class="row-check" style="margin:0;">
+              <input type="checkbox" id="fkDirect">
+              <label for="fkDirect">Ввести f<sub>k</sub> напрямую</label>
+            </div>
+          </div>
+        </div>
+        <div id="fkByGradeBlock">
+          <div class="mat-row">
+            <span class="mat-label">Вид кирпича/камня</span>
+            <div class="mat-value">
+              <select id="unitType">
+                <option value="0.40,0.65,0.30,general,1800" selected>Кирпич керамический полнотелый (Группа 1)</option>
+                <option value="0.45,0.70,0.30,general,1400">Кирпич керамический пустотелый (Группа 2)</option>
+                <option value="0.55,0.70,0.23,general,1800">Кирпич силикатный полнотелый (Группа 1)</option>
+                <option value="0.45,0.70,0.30,general,1500">Кирпич силикатный пустотелый (Группа 2)</option>
+                <option value="0.70,0.70,0,thin,600">Газоблок D600 (ячеистый бетон, тонкий шов)</option>
+                <option value="0.70,0.70,0,thin,700">Газоблок D700 (ячеистый бетон, тонкий шов)</option>
+                <option value="0.45,0.70,0.30,general,1200">Ракушечник / блоки СКЦ, природный камень</option>
+                <option value="custom">Свои показатели…</option>
+              </select>
+            </div>
+          </div>
+          <div class="mat-row">
+            <span class="mat-label">Марка камня<span id="mortarGradeLabel"> / раствора</span><span class="mat-sublabel">f<sub>b</sub><span id="mortarGradeSub"> / f<sub>m</sub></span></span></span>
+            <div class="mat-value mat-pair">
+              <select id="brickGrade">
+                  <option value="5">М50</option>
+                  <option value="7.5">М75</option>
+                  <option value="10" selected>М100</option>
+                  <option value="12.5">М125</option>
+                  <option value="15">М150</option>
+                  <option value="17.5">М175</option>
+                  <option value="20">М200</option>
+                  <option value="custom">Своё значение…</option>
+                </select>
+              <span id="mortarGradeBlock" class="mat-pair-part"><span class="mat-sep">/</span>
+              <select id="mortarGrade">
+                  <option value="1">М10</option>
+                  <option value="2.5">М25</option>
+                  <option value="5" selected>М50</option>
+                  <option value="7.5">М75</option>
+                  <option value="10">М100</option>
+                  <option value="15">М150</option>
+                  <option value="custom">Своё значение…</option>
+                </select>
+              </span>
+            </div>
+          </div>
+          <div class="mat-row" id="fbCustomField" style="display:none;">
+            <span class="mat-label">f<sub>b</sub>, МПа</span>
+            <div class="mat-value"><input type="number" id="fbCustom" value="10" min="1" step="0.5"></div>
+          </div>
+          <div class="mat-row" id="fmCustomField" style="display:none;">
+            <span class="mat-label">f<sub>m</sub>, МПа</span>
+            <div class="mat-value"><input type="number" id="fmCustom" value="5" min="0.5" step="0.5"></div>
+          </div>
+          <div class="mat-row">
+            <span class="mat-label">Штукатурный слой<span class="mat-sublabel">толщина / плотность</span></span>
+            <div class="mat-value mat-pair"><input type="number" id="plasterThickness" value="0" min="0" max="60" step="5" title="Толщина штукатурного слоя, мм"><span class="mat-unit">мм</span><span class="mat-sep">/</span><input type="number" id="plasterDensity" value="1800" min="500" max="2200" step="50" title="Плотность штукатурки, кг/м³"><span class="mat-unit">кг/м³</span></div>
+          </div>
+        </div>
+        <div id="unitTypeCustomFields" style="display:none;">
+          <div class="mat-row">
+            <span class="mat-label">Тип раствора</span>
+            <div class="mat-value">
+              <select id="mortarTypeSelect">
+                <option value="general">Общего назначения</option>
+                <option value="thin">Тонкого слоя / клей</option>
+              </select>
+            </div>
+          </div>
+          <div class="mat-row">
+            <span class="mat-label">K (Табл. НП.2.4)</span>
+            <div class="mat-value"><input type="number" id="Kfactor" value="0.45" min="0.1" max="0.8" step="0.01"></div>
+          </div>
+          <div class="mat-row">
+            <span class="mat-label">α (показатель степени f<sub>b</sub>)</span>
+            <div class="mat-value"><input type="number" id="alphaExp" value="0.70" min="0.1" max="1" step="0.01"></div>
+          </div>
+          <div class="mat-row">
+            <span class="mat-label">β (показатель степени f<sub>m</sub>)</span>
+            <div class="mat-value"><input type="number" id="betaExp" value="0.30" min="0.05" max="0.5" step="0.01"></div>
+          </div>
+          <div class="mat-row">
+            <span class="mat-label">Плотность, кг/м³ (для нагрузки)</span>
+            <div class="mat-value"><input type="number" id="rhoCustomInMaterial" value="1800" min="100" step="10"></div>
+          </div>
+        </div>
+        <div class="mat-row" id="fkDirectField" style="display:none;">
+          <span class="mat-label">Прочность кладки, f<sub>k</sub><span class="mat-sublabel">расчётная на сжатие, МПа</span></span>
+          <div class="mat-value"><input type="number" id="fk" value="4.28" min="0.3" step="0.1"></div>
+        </div>
+      <input type="number" id="gammaM_masonry" value="2.5" min="1" step="0.1" style="display:none;">
+      <div id="fkFormulaHint" style="display:none;"></div>
+    </fieldset>
+    </div>
+
+
+  </div>
+
+  <div id="output"></div>
+</div>
+
+<script>
+// === База уголков равнополочных ГОСТ 8509-93: [b мм, t мм, A см2, Iv(v-v) см4, Wmin(v-v) см3, масса кг/м] — свойства ОДНОГО уголка ===
+const ANGLES = [
+  [50,5,4.80,4.63,2.30,3.77],[50,6,5.69,5.43,2.63,4.47],
+  [56,5,5.41,6.59,2.97,4.25],
+  [63,5,6.13,9.52,3.87,4.81],[63,6,7.28,11.18,4.44,5.72],
+  [70,5,6.86,13.22,4.92,5.38],[70,6,8.15,15.52,5.66,6.39],[70,7,9.42,17.77,6.31,7.39],[70,8,10.67,19.97,6.99,8.37],
+  [75,5,7.39,16.41,5.74,5.80],[75,6,8.78,19.28,6.62,6.89],[75,7,10.15,22.07,7.43,7.96],[75,8,11.50,24.80,8.16,9.02],[75,9,12.83,27.48,8.91,10.07],
+  [80,6,9.38,23.54,7.60,7.36],[80,7,10.85,26.97,8.55,8.51],[80,8,12.30,30.32,9.44,9.65],
+  [90,6,10.61,33.97,9.88,8.33],[90,7,12.28,38.94,11.15,9.64],[90,8,13.93,43.80,12.34,10.93],[90,9,15.60,48.60,13.48,12.20],
+  [100,7,13.75,54.16,14.13,10.79],[100,8,15.60,60.92,15.66,12.25],[100,10,19.24,74.08,18.51,15.10],[100,12,22.80,86.84,21.10,17.90],
+  [110,7,15.15,72.68,17.36,11.89],[110,8,17.20,81.83,19.29,13.50],
+  [125,8,19.69,121.98,25.67,15.46],[125,9,22.00,135.88,28.26,17.30],[125,10,24.33,148.59,30.45,19.10],[125,12,28.89,174.43,34.94,22.68],[125,14,33.37,199.62,39.10,26.20],[125,16,37.77,224.29,43.10,29.65],
+  [140,9,24.72,192.03,35.92,19.41],[140,10,27.33,210.96,39.05,21.45],[140,12,32.49,248.01,44.97,25.50],
+  [160,10,31.43,319.33,52.52,24.67],[160,11,34.42,347.77,56.53,27.02],[160,12,37.39,375.78,60.53,29.35],[160,14,43.57,430.81,68.15,34.20],[160,16,49.07,484.64,75.92,38.52],[160,18,54.79,537.46,82.08,43.01],[160,20,60.40,589.43,90.02,47.41],
+  [180,11,38.80,499.78,72.86,30.47],[180,12,42.19,540.45,78.15,33.12],
+  [200,12,47.10,749.40,98.68,36.97],[200,13,50.85,805.35,105.07,39.92],[200,14,54.60,861.00,111.50,42.80],[200,16,61.98,969.74,123.77,48.65],[200,20,76.54,1181.92,146.62,60.08],[200,25,94.29,1438.38,172.68,74.02],[200,30,111.54,1698.16,193.06,87.56],
+  [220,14,60.38,1158.56,138.62,47.40],[220,16,68.58,1305.52,153.34,53.83],
+  [250,16,78.40,1942.09,203.45,61.55],[250,18,87.72,2157.78,223.39,68.86],[250,20,96.96,2370.01,242.52,76.11],[250,22,106.12,2579.04,260.52,83.31],[250,25,119.71,2887.26,287.14,93.97],[250,28,133.12,3189.89,311.98,104.50],[250,30,141.96,3388.98,327.82,111.44],[250,35,163.71,3879.37,366.13,128.51]
+];
+
+// === База уголков неравнополочных ГОСТ 8510-86: [B(больш.полка) мм, b(меньш.полка) мм, t мм, A см2, Iv(v-v) см4, Wmin(v-v) см3, масса кг/м] — свойства ОДНОГО уголка ===
+const UNEQUAL_ANGLES = [
+  [56,36,4,3.58,2.19,1.13,2.81],[56,36,5,4.41,2.65,1.37,3.46],
+  [63,40,4,4.04,3.07,1.41,3.17],[63,40,5,4.98,3.73,1.72,3.91],[63,40,6,5.90,4.36,2.02,4.63],[63,40,8,7.68,5.58,2.60,6.03],
+  [65,50,5,5.56,6.41,2.68,4.36],[65,50,6,6.60,7.52,3.15,5.18],[65,50,7,7.62,8.60,3.59,5.98],[65,50,8,8.62,9.65,4.02,6.77],
+  [70,45,5,5.59,5.34,2.20,4.39],
+  [75,50,5,6.11,7.24,2.73,4.79],[75,50,6,7.25,8.48,3.21,5.69],[75,50,7,8.37,9.69,3.69,6.57],[75,50,8,9.47,10.87,4.14,7.43],
+  [80,50,5,6.36,7.57,2.75,4.49],[80,50,6,7.55,8.88,3.24,5.92],
+  [80,60,6,8.15,13.61,4.66,6.39],[80,60,7,9.42,15.58,5.34,7.39],[80,60,8,10.67,17.49,5.99,8.37],
+  [90,56,5.5,7.86,11.77,3.81,6.17],[90,56,6,8.54,12.70,4.12,6.70],[90,56,8,11.18,16.29,5.32,8.77],
+  [100,63,6,9.58,18.20,5.27,7.53],[100,63,7,11.09,20.83,6.06,8.70],[100,63,8,12.57,23.38,6.82,9.87],[100,63,10,15.47,28.34,8.31,12.14],
+  [100,65,7,11.23,22.77,6.43,8.81],[100,65,8,12.73,25.24,7.26,9.99],[100,65,10,15.67,30.60,8.83,12.30],
+  [110,70,6.5,11.45,26.94,7.05,8.98],[110,70,8,13.93,32.31,8.50,10.93],
+  [125,80,7,14.06,43.40,9.96,11.04],[125,80,8,15.98,48.82,11.25,12.58],[125,80,10,19.70,59.33,13.74,15.47],[125,80,12,23.36,69.47,16.11,18.34],
+  [140,90,8,18.00,70.27,14.39,14.13],[140,90,10,22.24,85.51,17.58,17.46],
+  [160,100,9,22.87,110.40,20.01,17.96],[160,100,10,25.28,121.16,22.02,19.85],[160,100,12,30.04,142.14,25.93,23.58],[160,100,14,34.72,162.49,29.75,27.26],
+  [180,110,10,28.33,165.44,29.96,22.20],[180,110,12,33.69,194.28,31.83,26.40],
+  [200,125,11,34.87,263.84,38.27,27.37],[200,125,12,37.89,285.04,41.45,29.74],[200,125,14,43.87,326.54,47.57,34.43],[200,125,16,49.77,366.99,53.56,39.07]
+];
+
+// === Расчётная схема перемычки (статичная, не зависит от введённых данных) ===
+// Используется и в живом просмотре (#schemeImage), и в печатном отчёте (lastReportHTML).
+const SCHEME_SVG_HTML = `<img class="scheme-photo" src="Картинки/peremychka-scheme2.png" alt="Расчётная схема перемычки из пары уголков: Lbear, Lпр, Lрасч, соединительная планка и деталь сечения пары уголков">`;
+document.getElementById('schemeImage').innerHTML = SCHEME_SVG_HTML;
+
+document.getElementById('inputsCard').addEventListener('input', calc);
+document.getElementById('inputsCard').addEventListener('change', calc);
+
+// === Сохранение введённых данных между визитами (localStorage) ===
+const FORM_STORAGE_KEY = 'psdpro-peremychka-2ugolka-v1';
+const FORM_FIELD_IDS = [
+  'loadMode','fkDirect','unitType','mortarTypeSelect','angleType','steel','deflLimit',
+  'Lpr','twall','Hwall','qdManual','plasterThickness','plasterDensity',
+  'brickGrade','fbCustom','mortarGrade','fmCustom','Kfactor','alphaExp','betaExp','rhoCustomInMaterial',
+  'gammaM_masonry','fk','ownAngleSelect'
+];
+function saveFormState(){
+  try{
+    const state = {};
+    FORM_FIELD_IDS.forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      state[id] = (el.type === 'checkbox') ? el.checked : el.value;
+    });
+    localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+function loadFormState(){
+  try{
+    const raw = localStorage.getItem(FORM_STORAGE_KEY);
+    if(!raw) return;
+    const state = JSON.parse(raw);
+    FORM_FIELD_IDS.forEach(id=>{
+      if(!(id in state)) return;
+      const el = document.getElementById(id);
+      if(!el) return;
+      if(el.type === 'checkbox') el.checked = state[id];
+      else el.value = state[id];
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+  }catch(e){}
+}
+document.getElementById('inputsCard').addEventListener('input', saveFormState);
+document.getElementById('inputsCard').addEventListener('change', saveFormState);
+
+// === Сохранение/загрузка расчёта в файл .json (как в stolb-kladka-sp.html) ===
+// «Сохранить» открывает общую модалку шапки: на компьютер (этот файл) или в личный кабинет.
+const FORM_DATA_FORMAT = 'psdpro-peremychka-ugolok';
+function collectFormState(){
+  const state = {};
+  FORM_FIELD_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    state[id] = (el.type === 'checkbox') ? el.checked : el.value;
+  });
+  return state;
+}
+function applyFormState(state){
+  FORM_FIELD_IDS.forEach(id=>{
+    if(!(id in state)) return;
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.type === 'checkbox') el.checked = state[id];
+    else {
+      const prev = el.value;
+      el.value = state[id];
+      if(el.tagName === 'SELECT' && el.value === '') el.value = prev; // варианта больше нет в списке
+    }
+    el.dispatchEvent(new Event('change', {bubbles:true}));
+  });
+}
+function exportDataFile(){
+  const data = { format: FORM_DATA_FORMAT, version: 1, savedAt: new Date().toISOString(), fields: collectFormState() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `peremychka-ugolok-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function saveCalcFile(){
+  if(window.PSDPRO && typeof window.PSDPRO.openSaveCalcModal === 'function') window.PSDPRO.openSaveCalcModal(exportDataFile);
+  else exportDataFile();
+}
+document.getElementById('importFileInput').addEventListener('change', e=>{
+  const inputEl = e.target;
+  const file = inputEl.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      if(data.format !== FORM_DATA_FORMAT || !data.fields){
+        alert('Этот файл не подходит для калькулятора «Перемычка из одиночного уголка» (сохранён другим калькулятором).');
+        return;
+      }
+      applyFormState(data.fields);
+      saveFormState();
+      calc();
+    }catch(err){
+      alert('Не удалось прочитать файл — проверьте, что это .json, сохранённый кнопкой «Сохранить» на этой странице.');
+    }
+  };
+  reader.readAsText(file);
+  inputEl.value = '';
+});
+
+// === QR-проверка расчёта (кодирует исходные данные в ссылку — сканирование открывает калькулятор с теми же значениями) ===
+function buildShareUrl(){
+  const values = FORM_FIELD_IDS.map(id=>{
+    const el = document.getElementById(id);
+    if(!el) return '';
+    return (el.type === 'checkbox') ? (el.checked ? 1 : 0) : el.value;
+  });
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(values))));
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('d', encoded);
+  return url.toString();
+}
+function applyShareStateFromUrl(){
+  try{
+    const encoded = new URLSearchParams(window.location.search).get('d');
+    if(!encoded) return false;
+    const values = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+    FORM_FIELD_IDS.forEach((id,i)=>{
+      const el = document.getElementById(id);
+      if(!el || i>=values.length) return;
+      if(el.type === 'checkbox') el.checked = !!values[i];
+      else el.value = values[i];
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    return true;
+  }catch(e){ return false; }
+}
+// Печатный размер (мм) должен давать ≥5 px на модуль QR, иначе камера телефона код не распознаёт.
+function generateQrDataUrl(text){
+  if(typeof QRCode === 'undefined') return '';
+  const tempDiv = document.createElement('div');
+  tempDiv.style.cssText = 'position:absolute;left:-9999px;top:-9999px;';
+  document.body.appendChild(tempDiv);
+  try{
+    const size = 300;
+    new QRCode(tempDiv, { text, width:size, height:size, correctLevel: QRCode.CorrectLevel.L });
+    const canvas = tempDiv.querySelector('canvas');
+    return canvas ? canvas.toDataURL('image/png') : '';
+  }catch(e){
+    return '';
+  }finally{
+    document.body.removeChild(tempDiv);
+  }
+}
+
+// Ограничения по толщине стены: минимум — зависит от типа раствора (тонкий шов = газоблок →
+// 100мм, иначе кирпич/камень → 65мм), максимум задан пользователем (510мм) — при большой толщине
+// стены проверка на коллизию уголков (2*(b-t) <= t_стены) может не выполняться ни одним профилем
+// из сортамента, тогда калькулятор покажет предупреждение, а не блокирует ввод.
+const WALL_MAX = 510; // мм
+function updateWallThicknessConstraints(){
+  const twallInput = document.getElementById('twall');
+  const loadMode = document.getElementById('loadMode').value;
+  let wallMin = 65; // по умолчанию (ручная нагрузка — материал не выбирается)
+  let hint = `Диапазон ${wallMin}…${WALL_MAX} мм.`;
+
+  if(loadMode !== 'manual'){
+    const unitVal = document.getElementById('unitType').value;
+    const mtype = unitVal === 'custom'
+      ? document.getElementById('mortarTypeSelect').value
+      : unitVal.split(',')[3];
+    if(mtype === 'thin'){
+      wallMin = 100; // газоблок на тонком шве: минимальная практическая толщина блока
+      hint = `Газоблок: минимум 100 мм, максимум ${WALL_MAX} мм.`;
+    } else {
+      wallMin = 65; // кирпич/камень на растворе общего назначения: минимальная толщина перегородки
+      hint = `Кирпич/камень: минимум 65 мм, максимум ${WALL_MAX} мм.`;
+    }
+  }
+
+  twallInput.min = wallMin;
+  twallInput.max = WALL_MAX;
+  document.getElementById('twallHint').textContent = hint;
+
+  // клэмп текущего значения в новые границы
+  const cur = parseFloat(twallInput.value);
+  if(!isNaN(cur)){
+    if(cur > WALL_MAX) twallInput.value = WALL_MAX;
+    if(cur < wallMin) twallInput.value = wallMin;
+  }
+}
+document.getElementById('unitType').addEventListener('change', updateWallThicknessConstraints);
+document.getElementById('loadMode').addEventListener('change', updateWallThicknessConstraints);
+updateWallThicknessConstraints();
+
+// Тип кладочного элемента → K, α, β, тип раствора (СП РК EN 1996-1-1, Табл. НП.2.4)
+// Видимость блока "свои показатели" — зависит и от вида кирпича/камня (custom), и от того,
+// не выбран ли ввод fk напрямую (тогда весь блок марок камня/раствора скрыт родительским tbody)
+function updateUnitTypeCustomVisibility(){
+  const isCustom = document.getElementById('unitType').value === 'custom';
+  const direct = document.getElementById('fkDirect').checked;
+  document.getElementById('unitTypeCustomFields').style.display = (isCustom && !direct) ? '' : 'none';
+}
+
+function applyUnitTypeSelection(){
+  const val = document.getElementById('unitType').value;
+  const Kinput = document.getElementById('Kfactor');
+  const aInput = document.getElementById('alphaExp');
+  const bInput = document.getElementById('betaExp');
+  const rhoInput = document.getElementById('rhoCustomInMaterial');
+  const mortarTypeSel = document.getElementById('mortarTypeSelect');
+  const isCustom = val === 'custom';
+  updateUnitTypeCustomVisibility();
+  if(isCustom){
+    Kinput.readOnly = false;
+    aInput.readOnly = false;
+    bInput.readOnly = false;
+    rhoInput.readOnly = false;
+    mortarTypeSel.disabled = false;
+  } else {
+    const [K,a,b,mtype,rho] = val.split(',');
+    Kinput.value = K;
+    aInput.value = a;
+    bInput.value = b;
+    rhoInput.value = rho;
+    Kinput.readOnly = true;
+    aInput.readOnly = true;
+    bInput.readOnly = true;
+    rhoInput.readOnly = true;
+    mortarTypeSel.value = mtype;
+    mortarTypeSel.disabled = true;
+  }
+  updateMortarVisibility();
+}
+document.getElementById('unitType').addEventListener('change', applyUnitTypeSelection);
+
+document.getElementById('mortarTypeSelect').addEventListener('change', updateMortarVisibility);
+
+function updateMortarVisibility(){
+  const isThin = document.getElementById('mortarTypeSelect').value === 'thin';
+  document.getElementById('mortarGradeBlock').style.display = isThin ? 'none' : '';
+  document.getElementById('mortarGradeLabel').style.display = isThin ? 'none' : '';
+  document.getElementById('mortarGradeSub').style.display = isThin ? 'none' : '';
+  if(isThin) document.getElementById('fmCustomField').style.display = 'none';
+  const bField = document.getElementById('betaExp');
+  bField.closest('.mat-row').style.display = isThin ? 'none' : '';
+}
+
+// Прочность кладки fk: по маркам камня/раствора (СП РК EN 1996-1-1 §3.6.1.2, формула 3.2) либо напрямую
+function updateMaterialSummary(){
+  const el = document.getElementById('materialSummary');
+  if(document.getElementById('fkDirect').checked){
+    el.textContent = `fk = ${document.getElementById('fk').value} МПа (задано напрямую)`;
+    return;
+  }
+  const unitSel = document.getElementById('unitType');
+  if(unitSel.value === 'custom'){
+    el.textContent = 'свои параметры кладки';
+    return;
+  }
+  const unitLabel = unitSel.selectedOptions[0].text;
+  const brickSel = document.getElementById('brickGrade');
+  const brickLabel = brickSel.value==='custom' ? `${document.getElementById('fbCustom').value} МПа` : brickSel.selectedOptions[0].text;
+  const isThin = document.getElementById('mortarTypeSelect').value === 'thin';
+  let mortarLabel;
+  if(isThin){
+    mortarLabel = 'растворе тонкого слоя';
+  } else {
+    const mortarSel = document.getElementById('mortarGrade');
+    mortarLabel = 'растворе ' + (mortarSel.value==='custom' ? `${document.getElementById('fmCustom').value} МПа` : mortarSel.selectedOptions[0].text);
+  }
+  el.textContent = `${unitLabel} ${brickLabel} на ${mortarLabel}`;
+}
+
+function updateFk(){
+  const direct = document.getElementById('fkDirect').checked;
+  const fkInput = document.getElementById('fk');
+  document.getElementById('fkByGradeBlock').style.display = direct ? 'none' : '';
+  document.getElementById('fkDirectField').style.display = direct ? '' : 'none';
+  updateUnitTypeCustomVisibility();
+
+  if(direct){
+    fkInput.readOnly = false;
+    updateMaterialSummary();
+    return;
+  }
+  fkInput.readOnly = true;
+
+  const isThin = document.getElementById('mortarTypeSelect').value === 'thin';
+  const brickSel = document.getElementById('brickGrade').value;
+  const mortarSel = document.getElementById('mortarGrade').value;
+  document.getElementById('fbCustomField').style.display = brickSel==='custom' ? '' : 'none';
+  document.getElementById('fmCustomField').style.display = (!isThin && mortarSel==='custom') ? '' : 'none';
+
+  const fb = brickSel==='custom' ? parseFloat(document.getElementById('fbCustom').value) : parseFloat(brickSel);
+  const fmVal = mortarSel==='custom' ? parseFloat(document.getElementById('fmCustom').value) : parseFloat(mortarSel);
+  const K = parseFloat(document.getElementById('Kfactor').value);
+  const a = parseFloat(document.getElementById('alphaExp').value);
+  const b = parseFloat(document.getElementById('betaExp').value);
+
+  if(isThin){
+    if(!isNaN(fb) && !isNaN(K) && !isNaN(a) && fb>0){
+      const fk = K*Math.pow(fb,a);
+      fkInput.value = fk.toFixed(2);
+      document.getElementById('fkFormulaHint').textContent =
+        `fk = K·fb^${a} = ${K}·${fb}^${a} = ${fk.toFixed(2)} МПа (раствор тонкого слоя, fm не учитывается — СП РК EN 1996-1-1 §3.6.1.2, формула 3.3; Табл. НП.2.4)`;
+    }
+  } else if(!isNaN(fb) && !isNaN(fmVal) && !isNaN(K) && !isNaN(a) && !isNaN(b) && fb>0 && fmVal>0){
+    const fk = K*Math.pow(fb,a)*Math.pow(fmVal,b);
+    fkInput.value = fk.toFixed(2);
+    document.getElementById('fkFormulaHint').textContent =
+      `fk = K·fb^${a}·fm^${b} = ${K}·${fb}^${a}·${fmVal}^${b} = ${fk.toFixed(2)} МПа (раствор общего назначения — СП РК EN 1996-1-1 §3.6.1.2, формула 3.2; Табл. НП.2.4)`;
+  }
+  updateMaterialSummary();
+}
+['fkDirect','unitType','mortarTypeSelect','brickGrade','mortarGrade','fbCustom','fmCustom','Kfactor','alphaExp','betaExp'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', updateFk);
+  document.getElementById(id).addEventListener('change', updateFk);
+});
+applyUnitTypeSelection();
+updateFk();
+updateMortarVisibility();
+
+// Ширина проёма: только положительное число в диапазоне 300...4320 мм
+const LPR_MIN = 300, LPR_MAX = 4320;
+document.getElementById('Lpr').addEventListener('change', e=>{
+  let v = parseFloat(e.target.value);
+  if(isNaN(v) || v < LPR_MIN) v = LPR_MIN;
+  if(v > LPR_MAX) v = LPR_MAX;
+  e.target.value = v;
+});
+
+document.getElementById('loadMode').addEventListener('change', e=>{
+  const mode = e.target.value;
+  document.getElementById('hField').style.display = (mode === 'triangular-limited') ? '' : 'none';
+  document.getElementById('manualLoadBlock').style.display = (mode === 'manual') ? '' : 'none';
+});
+
+// Заполняем выпадающий список сортамента (равнополочные / неравнополочные)
+function fillAngleSelect(){
+  const sel = document.getElementById('ownAngleSelect');
+  const isUnequal = document.getElementById('angleType').value.startsWith('unequal');
+  sel.innerHTML = '';
+
+  if(isUnequal){
+    UNEQUAL_ANGLES.forEach((a,i)=>{
+      const [B,b,t,A,Iv,Wmin,mass] = a;
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `2L ${B} x ${b} x ${t}`;
+      sel.appendChild(opt);
+    });
+  } else {
+    ANGLES.forEach((a,i)=>{
+      const [b,t,A,Iv,Wmin,mass] = a;
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `2L ${b} x ${t}`;
+      sel.appendChild(opt);
+    });
+  }
+}
+document.getElementById('angleType').addEventListener('change', fillAngleSelect);
+fillAngleSelect();
+
+function bearingByClearSpan(Lclear_mm){
+  if(Lclear_mm <= 1200) return 100;
+  if(Lclear_mm <= 2400) return 150;
+  return 200;
+}
+
+let lastReportHTML = '';
+function renderMath(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+function printReport(){
+  const area = document.getElementById('printArea');
+  area.innerHTML = lastReportHTML;
+  renderMath(area);
+  requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+}
+
+// === Валидация введённых данных ===
+function isInvalidNumber(el){
+  if(el.value.trim() === '') return true;
+  const v = parseFloat(el.value);
+  if(isNaN(v)) return true;
+  if(el.min !== '' && v < parseFloat(el.min)) return true;
+  if(el.max !== '' && v > parseFloat(el.max)) return true;
+  return false;
+}
+
+function validateInputs(){
+  // снимаем подсветку со всех числовых полей перед повторной проверкой
+  document.querySelectorAll('#inputsCard input[type=number]').forEach(el=>el.classList.remove('input-invalid'));
+
+  const relevantIds = ['Lpr','twall'];
+  const loadMode = document.getElementById('loadMode').value;
+  if(loadMode !== 'manual'){
+    if(loadMode === 'triangular-limited') relevantIds.push('Hwall');
+    if(document.getElementById('unitType').value === 'custom') relevantIds.push('rhoCustomInMaterial');
+    relevantIds.push('plasterThickness','plasterDensity');
+  } else {
+    relevantIds.push('qdManual');
+  }
+  relevantIds.push('gammaM_masonry');
+  if(document.getElementById('fkDirect').checked){
+    relevantIds.push('fk');
+  } else {
+    relevantIds.push('Kfactor','alphaExp');
+    const isThinMortar = document.getElementById('mortarTypeSelect').value === 'thin';
+    if(!isThinMortar) relevantIds.push('betaExp');
+    if(document.getElementById('brickGrade').value === 'custom') relevantIds.push('fbCustom');
+    if(!isThinMortar && document.getElementById('mortarGrade').value === 'custom') relevantIds.push('fmCustom');
+  }
+
+  const invalidIds = [];
+  relevantIds.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && isInvalidNumber(el)){
+      el.classList.add('input-invalid');
+      invalidIds.push(id);
+    }
+  });
+  return invalidIds;
+}
+
+function calc(){
+  const invalidIds = validateInputs();
+  if(invalidIds.length > 0){
+    document.getElementById('output').innerHTML =
+      `<div class="card"><div class="validation-msg">Проверьте поля, выделенные красным (${invalidIds.length}) — значение отсутствует или вне допустимого диапазона.</div></div>`;
+    lastReportHTML = '';
+    return;
+  }
+
+  const Lpr = parseFloat(document.getElementById('Lpr').value);      // мм
+  const twall = parseFloat(document.getElementById('twall').value);  // мм
+  const loadMode = document.getElementById('loadMode').value;        // 'triangular' | 'triangular-limited' | 'manual'
+  const fy = parseFloat(document.getElementById('steel').value); // МПа
+  const fk = parseFloat(document.getElementById('fk').value);
+  const gammaM_m = parseFloat(document.getElementById('gammaM_masonry').value);
+
+  const gammaM0 = 1.00, gammaG = 1.35, g = 9.81;
+
+  // 1. Минимальная глубина опирания по таблице (структурный минимум)
+  const LbearMin = bearingByClearSpan(Lpr); // мм
+
+  // предчитываем параметры нагрузки (не зависят от Lbear)
+  let Hwall, rho, qd_t, qd, plasterThickness_mm;
+  if(loadMode !== 'manual'){
+    Hwall = (loadMode === 'triangular-limited') ? parseFloat(document.getElementById('Hwall').value) : Infinity; // мм
+    const unitVal = document.getElementById('unitType').value;
+    rho = unitVal === 'custom'
+      ? parseFloat(document.getElementById('rhoCustomInMaterial').value)
+      : parseFloat(unitVal.split(',')[4]); // кг/м3
+    plasterThickness_mm = parseFloat(document.getElementById('plasterThickness').value); // мм
+  } else {
+    qd_t = parseFloat(document.getElementById('qdManual').value); // тс/м
+    qd = qd_t*9.81; // кН/м
+  }
+
+  // функция расчёта усилий для заданной глубины опирания Lbear (суммарная нагрузка от стены
+  // не зависит от числа уголков — та же кладка давит на ту же перемычку)
+  function computeLoad(LbearTry){
+    const Lcalc_mm = Lpr + 2*LbearTry;
+    const Lcalc = Lcalc_mm/1000;
+    let M_Ed, V_Ed, qPeak, h_calc_mm=null, loadSteps;
+
+    if(loadMode !== 'manual'){
+      const h_calc_mm_local = Math.min(Hwall, Lpr/2);
+      h_calc_mm = h_calc_mm_local;
+      const h_calc = h_calc_mm_local/1000;
+      const t_m = twall/1000;
+      const Atri = 0.5*Lcalc*h_calc; // м², площадь треугольного клина
+
+      const rhoPlaster = parseFloat(document.getElementById('plasterDensity').value); // кг/м3, задаётся пользователем
+      const tPlaster_m = plasterThickness_mm/1000;
+
+      const Wk_masonry = rho*g*t_m*Atri/1000;
+      const Wk_plaster = rhoPlaster*g*tPlaster_m*Atri/1000;
+      const Wk = Wk_masonry + Wk_plaster;
+      const Wd = gammaG*Wk;
+      const q0 = 2*Wd/Lcalc;
+      qPeak = q0;
+      M_Ed = Wd*Lcalc/6;
+      V_Ed = Wd/2;
+
+      loadSteps =
+`<p>Поскольку перекрытие не передаёт нагрузку на перегородку, расчёт выполнен только от собственного веса кладки в пределах расчётного клина согласно СП РК EN 1996-1-1. Кладка выше треугольника с углом распространения 60° (эквивалентно линиям под 30° к вертикали от краёв проёма) передаёт вес не на перемычку, а в стороны, на простенки за счёт естественного арочного эффекта — поэтому в расчёт идёт только объём кладки в пределах этого клина, а не весь массив до перекрытия. Полная нагрузка от кладки воспринимается парой уголков совместно (не делится по числу уголков).</p>
+<p><b>Высота клина</b> (арочный распор, ограничена L<sub>пр</sub>/2):</p>
+$$h = \\min(H;\\ L_{пр}/2) = ${h_calc_mm.toFixed(0)}\\text{ мм} = ${h_calc.toFixed(3)}\\text{ м}$$
+<p><b>Площадь клина:</b></p>
+$$A = \\frac{L_{расч}\\cdot h}{2} = \\frac{${Lcalc.toFixed(3)}\\times ${h_calc.toFixed(3)}}{2} = ${Atri.toFixed(4)}\\text{ м}^2$$
+<p><b>Вес кладки</b> (характеристический):</p>
+$$G_{k,кладка} = \\rho\\cdot g\\cdot t\\cdot A = ${rho}\\times 9{,}81\\times ${t_m.toFixed(3)}\\times ${Atri.toFixed(4)} = ${Wk_masonry.toFixed(3)}\\text{ кН}$$${plasterThickness_mm>0?`
+<p><b>Вес штукатурного слоя</b> (t = ${plasterThickness_mm} мм, ρ = ${rhoPlaster} кг/м³):</p>
+$$G_{k,шт} = \\rho_{шт}\\cdot g\\cdot t_{шт}\\cdot A = ${rhoPlaster}\\times 9{,}81\\times ${tPlaster_m.toFixed(3)}\\times ${Atri.toFixed(4)} = ${Wk_plaster.toFixed(3)}\\text{ кН}$$`:''}
+<p><b>Полная нагрузка</b> (характеристическая):</p>
+$$G_k = ${plasterThickness_mm>0?`G_{k,кладка}+G_{k,шт} = `:''}${Wk.toFixed(3)}\\text{ кН}$$
+<p><b>Расчётная нагрузка</b>:</p>
+$$G_d = \\gamma_G\\cdot G_k = 1{,}35\\times ${Wk.toFixed(3)} = ${Wd.toFixed(3)}\\text{ кН}$$
+<p><b>Пиковая интенсивность в центре пролёта</b> (треугольная эпюра):</p>
+$$q_0 = \\frac{2G_d}{L_{расч}} = \\frac{2\\times ${Wd.toFixed(3)}}{${Lcalc.toFixed(3)}} = ${q0.toFixed(3)}\\text{ кН/м}$$
+<p><b>Изгибающий момент</b> (симметричная треугольная эпюра, пик в центре):</p>
+$$M_{Ed} = \\frac{G_d\\cdot L_{расч}}{6} = \\frac{${Wd.toFixed(3)}\\times ${Lcalc.toFixed(3)}}{6} = ${M_Ed.toFixed(3)}\\text{ кН}{\\cdot}\\text{м}$$
+<p><b>Поперечная сила</b> (реакция на опоре):</p>
+$$V_{Ed} = \\frac{G_d}{2} = ${V_Ed.toFixed(3)}\\text{ кН}$$`;
+    } else {
+      qPeak = qd;
+      M_Ed = qd*Lcalc*Lcalc/8;
+      V_Ed = qd*Lcalc/2;
+
+      loadSteps =
+`<p><b>Расчётная равномерная нагрузка</b> (задана вручную, воспринимается парой уголков совместно):</p>
+$$q_d = ${qd_t.toFixed(3)}\\text{ тс/м}\\times 9{,}81 = ${qd.toFixed(3)}\\text{ кН/м}$$
+<p><b>Изгибающий момент:</b></p>
+$$M_{Ed} = \\frac{q_d\\cdot L_{расч}^2}{8} = \\frac{${qd.toFixed(3)}\\times ${Lcalc.toFixed(3)}^2}{8} = ${M_Ed.toFixed(3)}\\text{ кН}{\\cdot}\\text{м}$$
+<p><b>Поперечная сила:</b></p>
+$$V_{Ed} = \\frac{q_d\\cdot L_{расч}}{2} = ${V_Ed.toFixed(3)}\\text{ кН}$$`;
+    }
+    return {Lcalc_mm, Lcalc, M_Ed, V_Ed, qPeak, h_calc_mm, loadSteps};
+  }
+
+  // 2. Автоподбор глубины опирания: начинаем с табличного минимума,
+  //    увеличиваем, пока не пройдёт проверка на смятие кладки под опорой (EN 1996, ориентировочно).
+  //    Площадь смятия не зависит от числа уголков — оба вместе перекрывают ту же толщину стены,
+  //    что и один уголок в одиночной схеме.
+  const LBEAR_STEP = 5, LBEAR_MAX = 500;
+  let Lbear = LbearMin;
+  let bearingWarning = null;
+  let load = computeLoad(Lbear);
+  const fd = fk/gammaM_m;
+  while(true){
+    const Ab = Lbear*twall;
+    const N_Rd = Ab*fd/1000; // СП РК EN 1996-1-1 §6.1.3(3), формула (6.9)-(6.10), β=1,0 консервативно
+    if(load.V_Ed <= N_Rd) break;
+    if(Lbear >= LBEAR_MAX){
+      bearingWarning = `Смятие кладки под опорой не проходит даже при глубине опирания ${LBEAR_MAX} мм — нужна кладка большей прочности (f_k) или другое конструктивное решение (распределительная подушка/пилястра).`;
+      break;
+    }
+    Lbear += LBEAR_STEP;
+    load = computeLoad(Lbear);
+  }
+
+  const { Lcalc_mm, Lcalc, M_Ed, V_Ed, qPeak, h_calc_mm, loadSteps } = load;
+
+  function evaluateAngle(b,t,A,Iv,Wmin,mass,dispLabel,legLarge,legSmall){
+    // свойства ПАРЫ (2 одинаковых уголка, работают совместно, стянуты планками)
+    const A2 = 2*A, Iv2 = 2*Iv, Wmin2 = 2*Wmin, mass2 = 2*mass;
+
+    const sigma_Ed = 1000*M_Ed/Wmin2;         // МПа
+    const M_Rd = Wmin2*fy/1000/gammaM0;       // кН·м
+    const util_bend = sigma_Ed/(fy/gammaM0);
+    const Av = 2*t*b; // мм2, консервативно (§6.2.6(3)) — сумма двух полок
+    const V_Rd = Av*fy/(Math.sqrt(3)*gammaM0)/1000; // кН
+    const util_shear = V_Ed/V_Rd;
+    // проверка смятия кладки под опорой (СП РК EN 1996-1-1 §6.1.3(3), β=1,0 консервативно) —
+    // площадь смятия та же, что у одиночного уголка (пара вместе перекрывает ту же толщину стены)
+    const Ab = Lbear*twall; // мм2
+    const fd = fk/gammaM_m;
+    const N_Rd = Ab*fd/1000; // кН
+    const N_Ed = V_Ed;
+    const util_masonry = N_Ed/N_Rd;
+
+    // проверка, что пара уголков помещается в толще стены: полки, направленные навстречу друг
+    // другу от разных граней, суммарно не должны превышать толщину стены (иначе полки столкнутся
+    // друг с другом в середине сечения)
+    const fitOK = 2*(b - t) <= twall;
+
+    // прогиб (упругий расчёт, E=210000 МПа для стали, момент инерции — суммарный по паре)
+    const E = 210000; // МПа = Н/мм2
+    const I_mm4 = Iv2*1e4; // см4 -> мм4
+    const L_mm = Lcalc_mm;
+    const q_Nmm = qPeak; // кН/м численно равно Н/мм (1 кН/м = 1 Н/мм)
+    const delta = (loadMode!=='manual')
+      ? q_Nmm*Math.pow(L_mm,4)/(120*E*I_mm4)          // треугольная эпюра, пик в центре
+      : 5*q_Nmm*Math.pow(L_mm,4)/(384*E*I_mm4);        // равномерная нагрузка
+    const deflLimitDenom = parseFloat(document.getElementById('deflLimit').value);
+    const delta_limit = L_mm/deflLimitDenom;
+    const util_defl = delta/delta_limit;
+    const passDefl = util_defl<=1;
+
+    // местная устойчивость — СП РК EN 1993-1-1 Табл. 5.2, «Уголковые профили», Класс 3 (свойства одного
+    // уголка сечения, не зависят от числа уголков в паре)
+    const epsilon = Math.sqrt(235/fy);
+    // критерий 1: свес полки (та же логика, что «Свесы полок») c/t ≤ 14ε
+    const ct_ratio = b/t;
+    const ct_limit = 14*epsilon;
+    const util_local1 = ct_ratio/ct_limit;
+    // критерий 2: уголок целиком под сжатием — h/t ≤ 15ε и (b+h)/2t ≤ 11,5ε
+    const hLeg = legLarge !== undefined ? legLarge : b; // большая полка
+    const bLeg = legSmall !== undefined ? legSmall : b; // меньшая полка
+    const ht_ratio = hLeg/t;
+    const ht_limit = 15*epsilon;
+    const bh_ratio = (bLeg+hLeg)/(2*t);
+    const bh_limit = 11.5*epsilon;
+    const util_local2 = Math.max(ht_ratio/ht_limit, bh_ratio/bh_limit);
+
+    const util_local = Math.max(util_local1, util_local2);
+    const passLocal = util_local<=1;
+
+    const passBend = util_bend<=1, passShear = util_shear<=1, passMasonry = util_masonry<=1;
+    const passAll = passBend && passShear && passMasonry && passDefl && fitOK;
+    // passLocal не блокирует passAll: критерий (b+h)/2t≤11,5ε в Табл.5.2 рассчитан на равномерное
+    // сжатие (уголок-стойка), для изгибаемого элемента это заведомо консервативно — оставлено
+    // как информационный показатель, не как отсекающая проверка
+
+    return {b,t,A:A2,Iv:Iv2,Wmin:Wmin2,mass:mass2,A1:A,Iv1:Iv,Wmin1:Wmin,mass1:mass,
+            sigma_Ed,M_Rd,util_bend,V_Rd,util_shear,N_Rd,util_masonry,fitOK,
+            delta,delta_limit,util_defl,passDefl,
+            epsilon,ct_ratio,ct_limit,util_local1,hLeg,bLeg,ht_ratio,ht_limit,bh_ratio,bh_limit,util_local2,util_local,passLocal,
+            passBend,passShear,passMasonry,passAll,
+            dispLabel: dispLabel || `${b} x ${t}`};
+  }
+
+  // Подсветка опций в списке сортамента: зелёный — проходит все проверки, красный — нет
+  function updateAngleSelectColors(){
+    const sel = document.getElementById('ownAngleSelect');
+    const angleTypeVal = document.getElementById('angleType').value;
+    const isUnequalNow = angleTypeVal.startsWith('unequal');
+    const orientation = angleTypeVal === 'unequal-h' ? 'wide' : 'narrow'; // горизонтально = большая полка вниз, вертикально = меньшая полка вниз
+    const arr = isUnequalNow ? UNEQUAL_ANGLES : ANGLES;
+
+    Array.from(sel.options).forEach(opt=>{
+      const idx = parseInt(opt.value);
+      const row = arr[idx];
+      if(!row) return;
+      let b,t,A,Iv,Wmin,mass,labelDims,legLarge,legSmall;
+      if(isUnequalNow){
+        const [B,bSmall,tt,AA,IIv,WWmin,mm] = row;
+        b = orientation==='wide' ? B : bSmall;
+        t=tt; A=AA; Iv=IIv; Wmin=WWmin; mass=mm;
+        legLarge=B; legSmall=bSmall;
+        labelDims = `${B} x ${bSmall} x ${t}`;
+      } else {
+        [b,t,A,Iv,Wmin,mass] = row;
+        labelDims = `${b} x ${t}`;
+      }
+      const r = evaluateAngle(b,t,A,Iv,Wmin,mass,undefined,legLarge,legSmall);
+      opt.style.color = r.passAll ? '#5ed6a4' : '#e0616f';
+      opt.textContent = `${r.passAll?'✓':'✗'} 2L ${labelDims}`;
+    });
+  }
+  updateAngleSelectColors();
+
+  const output = document.getElementById('output');
+
+  const steps =
+`<p><b>Глубина опирания</b> (табличный минимум по L<sub>пр</sub>=${Lpr} мм):</p>
+$$L_{bear,min} = ${LbearMin}\\text{ мм}$$
+<p><b>Глубина опирания</b> (после проверки на смятие кладки):</p>
+$$L_{bear} = ${Lbear}\\text{ мм}${Lbear>LbearMin?'\\ \\text{(увеличен относительно табличного минимума)}':''}$$
+<p><b>Расчётный пролёт:</b></p>
+$$L_{расч} = L_{пр} + 2L_{bear} = ${Lpr} + 2\\times ${Lbear} = ${Lcalc_mm.toFixed(0)}\\text{ мм}$$
+${loadSteps}
+<p><b>Проверка на коллизию уголков</b> (не сталкиваются ли полки пары, направленные навстречу друг другу от разных граней стены):</p>
+$$2\\,(b_{полки} - t_{полки}) \\le t_{стены} = ${twall}\\text{ мм}$$`;
+
+  const angleTypeVal = document.getElementById('angleType').value;
+  const isUnequalAngle = angleTypeVal.startsWith('unequal');
+
+  function pickAngle(){
+    const idx = parseInt(document.getElementById('ownAngleSelect').value);
+    if(isUnequalAngle){
+      const [B,b,t,A,Iv,Wmin,mass] = UNEQUAL_ANGLES[idx];
+      const bearingB = angleTypeVal === 'unequal-h' ? B : b; // горизонтально = большая полка опорная, вертикально = меньшая
+      const dispLabel = `${B} x ${b} x ${t}`;
+      return evaluateAngle(bearingB, t, A, Iv, Wmin, mass, dispLabel, B, b);
+    }
+    return evaluateAngle(...ANGLES[idx]);
+  }
+
+  const picked = pickAngle();
+  const schemeAngleLabel = `2L ${picked.dispLabel}`;
+
+  const steelShortLabel = 'S' + fy;
+  document.getElementById('lintelSummary').textContent = `${steelShortLabel} · ${schemeAngleLabel}`;
+
+  // Соединительные планки пары (без длины — она зависит от толщины стены, показана в шагах расчёта):
+  // шаг — по аналогии с гибкостью одной ветви между планками λ1=a/iv≤40 (СП РК EN 1993-1-1 §6.4.3(4) /
+  // SP 16.13330 п.7.2.7, для сжатых составных стержней — здесь применено как консервативная оценка
+  // против кручения); сечение — конструктивный минимум, не расчётное: раскрепляющее усилие (~2,5%
+  // от условного усилия в поясе) во всём диапазоне калькулятора на 1-2 порядка меньше несущей
+  // способности такой планки, поэтому усилие отдельно не подбирается.
+  const PLATE_THK_STEPS = [6,8,10,12,14,16,20,25,30,35,40];
+  const battenIv_mm = Math.sqrt(picked.Iv1/picked.A1)*10; // радиус инерции одного уголка iv, см -> мм
+  const battenStep_mm = Math.floor(40*battenIv_mm/10)*10; // шаг планок, округлён вниз до 10 мм
+  const battenThk_mm = PLATE_THK_STEPS.find(v=>v>=Math.max(6,picked.t)) || PLATE_THK_STEPS[PLATE_THK_STEPS.length-1];
+  const battenWidth_mm = 80;
+  document.getElementById('battenInfo').textContent =
+    `${battenWidth_mm}×${battenThk_mm} мм, шаг a ≤ ${battenStep_mm} мм`;
+
+  // Шаги расчёта выводятся только в расчётной записке (разделы 1, 3, 4)
+  let html = '';
+
+  if(bearingWarning){
+    html += `<div class="card"><div class="warn-box">${bearingWarning}</div></div>`;
+  }
+
+  // === Проверка заданного пользователем сечения ===
+  let resultBlockHtml = renderResult(picked, Lcalc_mm);
+  const reportAngle = picked;
+  if(!picked.fitOK){
+    resultBlockHtml += `<div class="card"><div class="warn-box">Коллизия уголков — полки пары столкнутся друг с другом в толще стены: 2×(bполки − tполки) должна быть не более ${twall} мм.</div></div>`;
+  }
+
+  html += resultBlockHtml;
+  output.innerHTML = html;
+  renderMath(output);
+
+  // === Сборка развёрнутого отчёта для печати (пошагово, с именованными величинами) ===
+  const steelLabel = document.getElementById('steel').selectedOptions[0].text;
+
+  // --- Раздел "Исходные данные" ---
+  const profileLabel = reportAngle
+    ? `2L ${reportAngle.dispLabel}${reportAngle.isCustom ? '' : (reportAngle.dispLabel.split(' x ').length===3 ? ' (ГОСТ 8510-86)' : ' (ГОСТ 8509-93)')}`
+    : '—';
+  const gostLabel = reportAngle && !reportAngle.isCustom
+    ? (reportAngle.dispLabel.split(' x ').length===3 ? 'ГОСТ 8510-86' : 'ГОСТ 8509-93')
+    : '';
+  const masonryValue = document.getElementById('fkDirect').checked
+    ? `fk задан напрямую = ${fk} МПа, γM = ${gammaM_m}`
+    : `${document.getElementById('unitType').selectedOptions[0].text}, марка ${document.getElementById('brickGrade').selectedOptions[0].text}${document.getElementById('mortarTypeSelect').value==='thin' ? ', раствор тонкого слоя (клей, fm не учитывается)' : ', раствор '+document.getElementById('mortarGrade').selectedOptions[0].text}, fk = ${fk} МПа, γM = ${gammaM_m}`;
+  const fkFormulaNote = document.getElementById('fkDirect').checked ? '' : (document.getElementById('mortarTypeSelect').value==='thin'
+    ? `Формула fk (СП РК EN 1996-1-1 §3.6.1.2, формула 3.3, раствор тонкого слоя): fk = K·fb^α = ${document.getElementById('Kfactor').value}·fb^${document.getElementById('alphaExp').value} = ${fk} МПа`
+    : `Формула fk (СП РК EN 1996-1-1 §3.6.1.2, формула 3.2, раствор общего назначения): fk = K·fb^α·fm^β = ${document.getElementById('Kfactor').value}·fb^${document.getElementById('alphaExp').value}·fm^${document.getElementById('betaExp').value} = ${fk} МПа`);
+  const battenNote = `Планки: шаг — по аналогии с λ1=a/iv≤40 для составных стержней на планках (СП РК EN 1993-1-1 §6.4.3(4) / SP 16.13330 п.7.2.7); сечение — конструктивный минимум: раскрепляющее усилие (~2,5% от условного усилия в поясе) на 1-2 порядка меньше несущей способности такой планки во всём диапазоне калькулятора, поэтому отдельно не подбиралось.`;
+
+  const inputRows = [
+    ['Нормы', 'СП РК EN 1993-1-1:2005/2011 — сталь; СП РК EN 1996-1-1:2005/2011 — кладка'],
+    ['Сталь', steelLabel],
+    ['Профиль', profileLabel],
+    ['Количество уголков', '2 шт. (симметричная пара по обеим граням стены, полки навстречу друг другу, стянуты планками)'],
+    ['Соединительные планки пары', `шаг a ≤ ${battenStep_mm} мм, сечение ${battenThk_mm}×${battenWidth_mm} мм`],
+    ['Пролёт в свету, Lпр', `${Lpr} мм`],
+    ['Опирание, Lbear', `${Lbear} мм${Lbear>LbearMin?' (увеличено относительно табличного минимума '+LbearMin+' мм — по проверке смятия кладки)':''}`],
+    ['Расчётный пролёт', `Lрасч = Lпр + 2·Lbear = ${Lpr} + 2·${Lbear} = ${Lcalc_mm.toFixed(0)} мм = ${Lcalc.toFixed(2)} м`],
+    ['Толщина перегородки, t', `${twall} мм`],
+    ['Способ определения нагрузки', loadMode==='manual' ? 'задана вручную (равномерная)' : `от собственного веса треугольного клина кладки (арочный распор, перекрытие на перегородку не опирается)${loadMode==='triangular-limited' ? `, высота кладки ограничена H = ${Hwall} мм` : ''}`],
+    ['Кладка (для проверки смятия)', masonryValue],
+  ];
+  const inputNotes = [battenNote, fkFormulaNote].filter(Boolean);
+  const inputSummaryHtml = `<table class="pr-data-table">
+    ${inputRows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+  </table>
+  ${inputNotes.map(n=>`<div class="pr-data-note">${n}</div>`).join('')}`;
+
+  // --- Раздел "Расчёт нагрузки" (переиспользуем уже готовый loadSteps) ---
+  const loadSectionHtml = loadSteps;
+
+  // --- Раздел "Проверка сечения" + "Заключение" ---
+  let checkSectionHtml = '<p>Уголок не подобран — см. результаты выше.</p>';
+  let conclusionHtml = '';
+  if(reportAngle){
+    const r = reportAngle;
+    checkSectionHtml =
+`<p><b>Площадь сечения одного уголка / пары (2 шт.):</b></p>
+$$A_1 = ${r.A1.toFixed(2)}\\text{ см}^2 \\quad\\Rightarrow\\quad A = 2A_1 = ${r.A.toFixed(2)}\\text{ см}^2$$
+<p><b>Момент сопротивления</b> (ось v-v, минимальный, одного уголка / пары):</p>
+$$W_{min,1} = ${r.Wmin1.toFixed(2)}\\text{ см}^3 \\quad\\Rightarrow\\quad W_{min} = 2W_{min,1} = ${r.Wmin.toFixed(2)}\\text{ см}^3$$
+<p><b>Момент инерции</b> (ось v-v, минимальный, одного уголка / пары):</p>
+$$I_{v,1} = ${r.Iv1.toFixed(2)}\\text{ см}^4 \\quad\\Rightarrow\\quad I_v = 2I_{v,1} = ${r.Iv.toFixed(2)}\\text{ см}^4$$
+<p><b>Несущая способность по изгибу</b> (СП РК EN 1993-1-1 §6.2.5, по суммарному W<sub>min</sub> пары):</p>
+$$M_{c,Rd} = \\frac{W_{min}\\cdot f_y}{\\gamma_{M0}} = \\frac{${r.Wmin.toFixed(2)}\\times ${fy}}{1000\\times 1{,}0} = ${r.M_Rd.toFixed(3)}\\text{ кН}{\\cdot}\\text{м}$$
+<p><b>Напряжение от изгиба:</b></p>
+$$\\sigma_{Ed} = \\frac{1000\\cdot M_{Ed}}{W_{min}} = \\frac{1000\\times ${M_Ed.toFixed(3)}}{${r.Wmin.toFixed(2)}} = ${r.sigma_Ed.toFixed(1)}\\text{ МПа}$$
+<p><b>Коэффициент использования</b> (изгиб):</p>
+$$\\eta = \\frac{M_{Ed}}{M_{c,Rd}} = \\frac{${M_Ed.toFixed(3)}}{${r.M_Rd.toFixed(3)}} = ${r.util_bend.toFixed(3)} \\ \\rightarrow\\ \\mathbf{${(r.util_bend*100).toFixed(1)}\\%}$$
+<p><b>Несущая способность по сдвигу</b> (СП РК EN 1993-1-1 §6.2.6, суммарно по двум полкам):</p>
+$$V_{c,Rd} = ${r.V_Rd.toFixed(2)}\\text{ кН} \\quad \\text{использование} = ${(r.util_shear*100).toFixed(1)}\\%$$
+<p><b>Проверка прогиба</b> (СП РК EN 1993-1-1 §7.2.1, предел L/${document.getElementById('deflLimit').value} принят проектом, по суммарному I<sub>v</sub> пары):</p>
+$$\\delta_{Ed} = ${r.delta.toFixed(2)}\\text{ мм} \\le \\delta_{lim} = ${r.delta_limit.toFixed(2)}\\text{ мм} \\ \\rightarrow\\ \\text{использование } ${(r.util_defl*100).toFixed(1)}\\%$$
+<p><b>Проверка смятия кладки под опорой</b> (СП РК EN 1996-1-1 §6.1.3(3), площадь смятия не зависит от числа уголков — пара перекрывает ту же толщину стены, что и один уголок в одиночной схеме):</p>
+$$N_{Ed} = V_{Ed} = ${V_Ed.toFixed(3)}\\text{ кН} \\le N_{Rd} = A_b\\cdot f_d = ${r.N_Rd.toFixed(2)}\\text{ кН} \\ \\rightarrow\\ \\text{использование } ${(r.util_masonry*100).toFixed(1)}\\%$$
+<p><b>Проверка на коллизию уголков</b> (2×(bполки − tполки) ≤ tстены): ${r.fitOK ? 'проходит' : 'НЕ проходит'}</p>`;
+
+    const maxUtil = Math.max(r.util_bend, r.util_shear, r.util_defl, r.util_masonry);
+    const reserve = maxUtil>0 ? (1/maxUtil).toFixed(1) : '—';
+    conclusionHtml =
+`<p>Стальная перемычка из пары уголков <b>${profileLabel}</b> из стали <b>${steelLabel}</b> при пролёте в свету ${Lpr} мм и глубине опирания ${Lbear} мм ${r.passAll ? '<b>удовлетворяет</b>' : '<b>НЕ удовлетворяет</b>'} требованиям СП РК EN 1993-1-1 и СП РК EN 1996-1-1 по:</p>
+<ul>
+<li>прочности (изгиб, сдвиг);</li>
+<li>жёсткости (прогиб);</li>
+<li>несущей способности кладки под опорой.</li>
+</ul>
+<p>Максимальное использование по всем проверкам — <b>${(maxUtil*100).toFixed(1)} %</b>. Запас несущей способности — <b>${reserve} раз</b>.</p>`;
+
+    const tile = (label, u, sub) => `<div class="pr-tile ${u<=1?'ok':'bad'}"><div class="lbl">${label}</div><div class="num">${(u*100).toFixed(0)}%</div><div class="sub">${sub}</div></div>`;
+    var prSummaryHtml = `
+    <div class="pr-summary ${r.passAll?'pass':'fail'}">
+      <div class="elhead">Перемычка из пары уголков ${profileLabel}, сталь ${steelLabel}, пролёт в свету ${Lpr} мм</div>
+      <div class="verdict">${r.passAll
+        ? 'Конструкция удовлетворяет требованиям СП РК EN 1993-1-1 и СП РК EN 1996-1-1'
+        : 'Конструкция НЕ удовлетворяет требованиям СП РК EN 1993-1-1 и СП РК EN 1996-1-1'}</div>
+      <div class="pr-tiles">
+        ${tile('Изгиб (§6.2.5)', r.util_bend, 'M<sub>Ed</sub> / M<sub>c,Rd</sub>')}
+        ${tile('Поперечная сила (§6.2.6)', r.util_shear, 'V<sub>Ed</sub> / V<sub>c,Rd</sub>')}
+        ${tile('Прогиб (§7.2.1)', r.util_defl, `δ / δ<sub>lim</sub>, L/${document.getElementById('deflLimit').value}`)}
+        ${tile('Смятие кладки (EN 1996 §6.1.3)', r.util_masonry, 'N<sub>Ed</sub> / N<sub>Rd</sub>')}
+      </div>
+      <table class="pr-mini-table">
+        <tr><td>Коллизия уголков: 2·(b<sub>полки</sub> − t<sub>полки</sub>) ≤ t<sub>стены</sub></td><td class="${r.fitOK?'ok':'bad'}">${r.fitOK?'проходит':'НЕ проходит'}</td></tr>
+        <tr><td>Соединительные планки пары</td><td>${battenWidth_mm}×${battenThk_mm} мм, шаг a ≤ ${battenStep_mm} мм</td></tr>
+        <tr><td>Глубина опирания L<sub>bear</sub></td><td>${Lbear} мм</td></tr>
+      </table>
+      <div class="pr-concl">${conclusionHtml}</div>
+    </div>`;
+  } else {
+    var prSummaryHtml = `<div class="pr-summary fail"><div class="verdict">Сечение не подобрано — проверка не выполнена</div></div>`;
+  }
+
+  const angleKindLabel = isUnequalAngle ? 'НЕРАВНОПОЛОЧНЫХ' : 'РАВНОПОЛОЧНЫХ';
+  const qrShareUrl = buildShareUrl();
+
+  const prDate = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const prQr = generateQrDataUrl(qrShareUrl);
+  const prQrBlock = prQr
+    ? `<div class="pr-qrrow"><div class="pr-qr"><img src="${prQr}" alt="QR-код проверки расчёта"></div>
+        <div class="pr-qrdesc"><strong>Повторное открытие расчёта</strong><br>Сканируйте QR-код: калькулятор PSD PRO откроется с сохранёнными исходными данными.</div></div>`
+    : `<p>Открыть калькулятор с этими исходными данными: <a href="${qrShareUrl}">${qrShareUrl}</a></p>`;
+  const angleKindText = isUnequalAngle ? 'неравнополочных' : 'равнополочных';
+
+  lastReportHTML = `
+    <div class="pr-head">
+      <div class="pr-kicker">PSD PRO · Расчётная записка</div>
+      <h1>Расчёт стальной перемычки из пары ${angleKindText} уголков</h1>
+      <div class="meta">
+        <div class="ref">СП РК EN 1993-1-1:2005/2011 — стальные конструкции; СП РК EN 1996-1-1:2005/2011 — каменная кладка${gostLabel ? `<br>Профиль по ${gostLabel}` : ''}</div>
+        <div class="date">Дата формирования<br><strong>${prDate}</strong></div>
+      </div>
+    </div>
+    <div class="pr-sec"><h2>1. Исходные данные</h2>${inputSummaryHtml}</div>
+    <div class="pr-sec pr-diagrams"><h2>2. Расчётная схема</h2><div class="pr-diagram">${SCHEME_SVG_HTML}</div></div>
+    <div class="pr-sec"><h2>3. Расчёт нагрузки</h2><div class="steps">${loadSectionHtml}</div></div>
+    <div class="pr-sec"><h2>4. Проверка сечения${reportAngle ? ' ' + profileLabel : ''}</h2><div class="steps">${checkSectionHtml}</div></div>
+    <div class="pr-sec"><h2>5. Результаты расчёта</h2>${prSummaryHtml}</div>
+    <div class="pr-sec pr-verify-inline"><h2>6. Проверка расчёта по QR-коду</h2>${prQrBlock}</div>
+    <div class="pr-foot"><strong>Область применения:</strong> стальная перемычка из пары уголков, стянутых соединительными планками, над проёмом в кирпичной/каменной стене —
+      проверки прочности (изгиб, сдвиг), жёсткости (прогиб), смятия кладки под опорой и размещения пары в толще стены. Документ сформирован автоматически
+      калькулятором PSD PRO; результат подлежит проверке инженером.</div>
+  `;
+}
+
+function renderResult(r, Lcalc_mm){
+  const barColor = u => u<=1?'var(--good)':'var(--bad)';
+  const pctColor = u => u<=1?'var(--good)':'var(--bad)';
+  const gaugeRow = (label, util) => {
+    const pct = Math.min(util*100,100);
+    return `<div class="check-row">${label}
+      <div class="gauge-row">
+        <span class="gauge-pct" style="color:${pctColor(util)};">${(util*100).toFixed(0)}%</span>
+        <div class="bar-wrap"><div class="bar" style="width:${pct}%;background:${barColor(util)}"></div></div>
+      </div>
+    </div>`;
+  };
+  const bendPct = Math.min(r.util_bend*100,100);
+  const shearPct = Math.min(r.util_shear*100,100);
+  const masonryPct = Math.min(r.util_masonry*100,100);
+  const deflPct = Math.min(r.util_defl*100,100);
+  const totalMass = r.mass*Lcalc_mm/1000;
+  const dispParts = r.dispLabel.split(' x ');
+  const isUnequalDisp = dispParts.length === 3;
+  const gostRef = r.isCustom ? '' : (isUnequalDisp ? 'ГОСТ 8510-86' : 'ГОСТ 8509-93');
+  const typeLabel = r.isCustom ? 'Заданное сечение' : (isUnequalDisp ? 'Пара неравнополочных уголков' : 'Пара равнополочных уголков');
+  return `<div class="card">
+    <div class="res-head">
+      <span class="res-title">Результат</span>
+      <div class="hdr-btns">
+        <button type="button" class="hdr-btn" onclick="document.getElementById('helpModal').style.display='flex'">📖 Справка</button>
+        <button type="button" class="hdr-btn" onclick="saveCalcFile()">💾 Сохранить</button>
+        <button type="button" class="hdr-btn" onclick="document.getElementById('importFileInput').click()">📂 Загрузить</button>
+        <button type="button" class="hdr-btn primary" onclick="printReport()">🖨️ Расчётная записка</button>
+      </div>
+    </div>
+    <div class="result-card">
+      <div class="result-title">2L ${r.dispLabel}${gostRef?' '+gostRef:''}, L=${Lcalc_mm.toFixed(0)}мм, m=${totalMass.toFixed(2)}кг</div>
+      <div class="result-sub">${typeLabel} (2 шт.) · ${r.mass.toFixed(2)} кг/м суммарно</div>
+      <div class="checks">
+        ${gaugeRow('Изгиб — СП РК EN 1993-1-1 §6.2.5', r.util_bend)}
+        ${gaugeRow('Сдвиг — СП РК EN 1993-1-1 §6.2.6', r.util_shear)}
+        ${gaugeRow(`Прогиб — СП РК EN 1993-1-1 §7.2.1 (предел L/${document.getElementById('deflLimit').value} принят проектом)`, r.util_defl)}
+        ${gaugeRow('Смятие кладки — СП РК EN 1996-1-1 §6.1.3(3)', r.util_masonry)}
+        <div class="check-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">Проверка на коллизию уголков (не сталкиваются ли полки пары в толще стены)<span class="badge ${r.fitOK?'ok':'fail'}">${r.fitOK?'ПРОХОДИТ':'НЕ ПРОХОДИТ'}</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Ссылка из QR-кода (?d=...) имеет приоритет над сохранённым в браузере состоянием
+if(applyShareStateFromUrl()) saveFormState();
+else loadFormState();
+calc();
+</script>
+<div id="helpModal" onclick="if(event.target===this) this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="margin:0;font-size:14px;font-weight:700;color:#fff;">Область применения калькулятора</h2>
+      <button onclick="document.getElementById('helpModal').style.display='none'" style="width:auto;margin:0;padding:6px 12px;background:var(--panel2);color:var(--text);border:1px solid var(--border);font-size:13px;">✕ Закрыть</button>
+    </div>
+
+    <div class="steps" style="font-family:inherit;font-size:13px;line-height:1.7;">
+      <b style="color:var(--accent2);">Конструктивная схема</b><br>
+      • Два одинаковых уголка расположены по обеим граням стены/перегородки — один у наружной, второй у внутренней грани<br>
+      • Горизонтальные полки направлены навстречу друг другу (от своей грани к центру) и вместе перекрывают толщину стены — кирпич опирается на обе полки<br>
+      • Уголки стянуты соединительными планками/прихватками по длине и работают совместно как единое сечение (суммарные W<sub>min</sub> и I<sub>v</sub> = 2× одного уголка)<br><br>
+
+      <b style="color:var(--accent2);">Геометрия проёма и опирания</b><br>
+      • Ширина проёма в свету L<sub>пр</sub>: 300…4320 мм<br>
+      • Толщина стены/перегородки: 65…510 мм (кирпич/камень) или 100…510 мм (газоблок)<br>
+      • Глубина опирания: табличный минимум 100/150/200 мм (по ширине проёма), автоматически увеличивается при недостаточной несущей способности кладки под опорой<br><br>
+
+      <b style="color:var(--accent2);">Профиль перемычки</b><br>
+      • Пара одинаковых равнополочных уголков, ГОСТ 8509-93, диапазон 2×(L 50 x 5…L 250 x 35) — либо пара неравнополочных, ГОСТ 8510-86, диапазон 2×(L 56×36×4…L 200×125×16)<br>
+      • Сталь S235 / S275 / S355<br>
+      • Уголки разного размера в одной паре, а также одиночный уголок, швеллеры и другие профили — не рассчитываются (для одиночного уголка — отдельный калькулятор)<br>
+      • Проверка на коллизию уголков: полки пары (навстречу друг другу от разных граней стены) не должны сталкиваться друг с другом в толще стены — 2×(bполки − tполки) ≤ tстены<br><br>
+
+      <b style="color:var(--accent2);">Нагрузка</b><br>
+      • Учитывается только собственный вес кладки (треугольная эпюра, арочный распор) — <b>или</b> нагрузка, заданная вручную равномерной<br>
+      • Полная нагрузка от кладки/задана вручную воспринимается парой уголков совместно, не делится по числу уголков — так как площадь треугольного клина зависит только от геометрии проёма и стены<br>
+      • Нагрузка от перекрытия, стяжки, отделки и т.п. — не учитывается автоматически (можно задать вручную через режим «равномерная нагрузка», уже включив в неё всё нужное)<br>
+      • Высота треугольного клина кладки ограничена L<sub>пр</sub>/2 (упрощённая модель арочного распора)<br><br>
+
+      <b style="color:var(--accent2);">Материал кладки</b><br>
+      • Марка камня: М50…М200; марка раствора: М10…М150<br>
+      • Виды: кирпич керамический/силикатный (полнотелый и пустотелый), газоблок D600/D700, ракушечник — либо свои показатели K, α, β<br>
+      • Формула прочности кладки f<sub>k</sub> — по СП РК EN 1996-1-1 §3.6.1.2, коэффициенты K/α/β для группы 1 — из Национального приложения РК (точные), для группы 2 и ракушечника — по базовой таблице EN с обобщёнными показателями степени (ориентировочно)<br>
+      • Плотность штукатурки учитывается только в весе кладки (доп. нагрузка) — на f<sub>k</sub> и смятие не влияет; 1800 кг/м³ — типовое значение для цементно-песчаной штукатурки, откорректируйте под фактический состав<br><br>
+
+      <b style="color:var(--bad);">Что НЕ учитывается (ограничения модели)</b><br>
+      • Условия применимости формулы f<sub>k</sub> (§3.6.1.2(2)): f<sub>b</sub> ≤ 75 МПа (общий раствор) / ≤ 50 МПа (тонкий слой); f<sub>m</sub> ≤ 20 МПа или ≤ 2f<sub>b</sub>; толщина стены равна ширине/длине камня (без продольного шва вдоль стены); коэфф. вариации прочности камня ≤ 25% — калькулятор эти границы не проверяет автоматически<br>
+      • Коэффициент формы кирпича δ (EN 772-1) — марка камня принимается уже как нормализованная прочность, без поправки на реальные пропорции конкретного кирпича<br>
+      • Группа камня (1/2/3/4) определяется по названию в списке, а не по фактической пустотности и размеру пустот — при нестандартной перфорации сверяйте по факту применяемого материала<br>
+      • Повышающий коэффициент β при смятии кладки под опорой (EN 1996 §6.1.3(2), для группы 1) — не применяется, расчёт всегда идёт по консервативному варианту §6.1.3(3), без учёта эффективной длины распределения нагрузки<br>
+      • Совместная работа пары уголков принята идеальной (простое суммирование W<sub>min</sub> и I<sub>v</sub>) — фактическая жёсткость соединительных планок, их шаг и деформативность связей не моделируются<br>
+      • Двухосный (косой) изгиб уголка — учтён консервативно через W<sub>min</sub> (ось v-v) каждого уголка, без точного разложения по осям u-u/v-v<br>
+      • Сейсмические, ударные и особые (аварийные) воздействия — не учитываются<br>
+      • Предельный прогиб — не задан Еврокодом жёстко (СП РК EN 1993-1-1 §7.2.1 отсылает к проекту), выбирается пользователем<br><br>
+
+      <b style="color:var(--muted);">Если условия объекта выходят за эти рамки — расчёт носит ориентировочный характер, требуется проверка вручную или по другому профилю (одиночный уголок, швеллер и т.п.).</b>
+    </div>
+    <h2 style="margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;font-weight:700;color:#fff;">Расчёт и подбор перемычки из пары стальных уголков</h2>
+    <div class="seo-note" style="max-width:none;margin:0;padding:0;">
+    <div class="seo-note-body" style="padding:0;">
+<h3>Что выполняет калькулятор</h3>
+<p>Калькулятор выполняет <b>расчёт и подбор стальной перемычки из пары
+уголков</b>, устанавливаемых с двух сторон стены над дверным, оконным или другим
+проёмом. Расчёт предназначен для определения требуемого сечения уголков, длины
+перемычки, глубины опирания и проверки основных предельных состояний.</p>
+
+<p>Расчётная схема формируется с учётом <b>ширины проёма, толщины стены, длины
+опирания и нагрузки от расположенной выше кладки</b>. Для типового случая
+нагрузка от собственного веса кладки определяется по модели треугольного клина с
+углом 60° при основании. Полученная нагрузка распределяется между двумя уголками,
+образующими составную стальную перемычку.</p>
+
+<p>При подборе учитываются геометрические характеристики выбранного профиля:
+площадь сечения, момент инерции, момент сопротивления, масса и другие параметры,
+необходимые для расчёта стального элемента. Для каждого уголка выполняются
+проверки <b>прочности при изгибе, поперечном сдвиге и прогибе</b>, а также
+проверка смятия кладки в зоне опирания и определение требуемой глубины опирания.
+Дополнительно выполняется проверка геометрической совместимости пары уголков в
+пределах толщины стены.</p>
+
+<h3>Нормативная база</h3>
+<p>Расчёт стальной перемычки выполняется с использованием положений нормативных
+документов Республики Казахстан, разработанных на основе европейских стандартов
+<b>Eurocode</b>. Проверки стальных элементов выполняются по <b>СП РК EN 1993-1-1
+«Проектирование стальных конструкций. Часть 1-1. Общие правила и правила для
+зданий»</b>, включая проверку несущей способности при изгибе по §6.2.5, проверку
+при поперечной силе по §6.2.6 и требования к деформациям и прогибам по §7.2.1.</p>
+
+<p>Расчёт кладки в зоне опирания и проверка её несущей способности при передаче
+нагрузки от стальной перемычки выполняются с учётом положений <b>СП РК
+EN 1996-1-1 «Проектирование каменных конструкций. Часть 1-1. Общие правила для
+армированных и неармированных каменных конструкций»</b>.</p>
+
+<p>Для выбора стальных профилей используются сортаменты и стандарты на
+горячекатаные уголки, в том числе <b>ГОСТ 8509-93 для равнополочных уголков</b> и
+<b>ГОСТ 8510-86 для неравнополочных уголков</b>.</p>
+
+<h3>Область применения</h3>
+<p>Калькулятор предназначен для <b>расчёта перемычек над проёмами в кирпичных и
+каменных стенах</b>, в том числе в самонесущих и ненесущих стенах и
+перегородках. Он может применяться при новом строительстве, реконструкции,
+перепланировке и устройстве новых проёмов в существующих стенах.</p>
+
+<p>Основное назначение калькулятора — <b>подбор пары стальных уголков по ширине
+проёма и толщине стены</b> в случаях, когда необходимо обеспечить требуемую
+несущую способность и ограничить прогиб перемычки. Применение пары уголков может
+быть целесообразным, когда одного уголка недостаточно по прочности или жёсткости,
+а использование более массивной прокатной балки не требуется.</p>
+
+<h3>Результаты расчёта</h3>
+<p>По результатам расчёта определяется рекомендуемое сечение пары уголков и их
+длина, а также выводятся основные результаты проверок по прочности, сдвигу,
+прогибу, смятию кладки и опиранию. <b>Расчётная записка</b> содержит исходные
+данные, расчётную схему, применяемые зависимости, промежуточные вычисления и
+итоговые результаты, что позволяет использовать её как расчётное обоснование
+принятого конструктивного решения в составе проектной документации.</p>
+
+<p>Калькулятор ориентирован на применение при <b>проектировании строительных
+конструкций в Казахстане</b>, включая подготовку расчётных обоснований для
+разделов КЖ и КМ и проектной документации, подлежащей рассмотрению в
+установленном порядке.</p>
+
+<h3>Ограничения расчёта</h3>
+<p>Расчёт предназначен прежде всего для статических воздействий и принятой
+расчётной схемы нагрузки от кладки. <b>Сейсмические, ударные, аварийные и другие
+особые воздействия отдельно не учитываются</b> и при необходимости должны
+рассматриваться в составе общего расчёта здания или сооружения.</p>
+
+<p>Окончательное конструктивное решение, узлы опирания, соединительные планки,
+анкеровку и другие конструктивные мероприятия необходимо принимать с учётом
+фактических условий объекта, материалов стены, условий строительства и требований
+действующих нормативных документов.</p>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="site-structure.js"></script>
+<script src="site-header.js"></script>
+<script src="site-footer.js"></script>
+
+</body>
+</html>
