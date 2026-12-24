@@ -25,8 +25,9 @@
 | svai-proverka-materiala.html | `/api/calc-svai` | `_calc-svai.js`, `_svai-run.js`, `_svai-core.js` | вариант C+: страница и таблицы грунта (`svai-soil-core.js`) целиком в linkedom; клиент получает «области» результата (innerHTML) и правки полей; гость — только приглашение войти (расчёт не выполняется) |
 | peremychka-ugolok.html, peremychka-2ugolka.html | `/api/calc-peremychka-ugolok`, `/api/calc-peremychka-2ugolka` | `_calc-peremychki.js`, `_peremychki-run.js`, `_peremychka-<имя>-core.js` | вариант C: скрипт страницы в linkedom (`tools/gen-peremychki-core.mjs <имя>`); состояние = поля формы (`FORM_FIELD_IDS`); регионы `output`, `ownAngleSelect` (✓/✗), `lintelSummary`, `battenInfo`; гость — только приглашение |
 | peremychka-arochnaya.html | `/api/calc-peremychka-arochnaya` | те же модули, `_peremychka-arochnaya-core.js` | вариант C (`gen-peremychki-core.mjs arochnaya`); регионы `resultBox`, `checks`, `thrustNote`, `steps`, `errNote`, `supOut`, `supHint`, `schemeHint`, `spanHint`; на странице — только списки выбора и проверка ввода |
+| sneg-krovlya, veter-krovlya, veter-steny, veter-shchit | `/api/calc-<имя>` | `_calc-pages.js`, `_page-run.js`, `_page-<имя>-core.js` | вариант C с автоматическими правками DOM (`gen-page-core.mjs <имя>`): сервер выполняет скрипт страницы, сравнивает элементы с id до/после `calc()` и отдаёт патчи; «абсолютные» id (в которые пишет calc) отдаются всегда — иначе страница залипает в прошлом состоянии; город приходит в запросе (`sanitizeCity`); гость — приглашение входа |
 Не сделаны (по ценности): стальные балка/стойка, кладка ×4,
-перегородка, местная прочность, снег, ветер ×2, смета/каталоги. Готовы: свая, продавливание ×2 (вариант C).
+перегородка, местная прочность, смета/каталоги. Готовы: свая, продавливание ×2 (вариант C).
 
 ## ЛИМИТ: 12 серверных функций Vercel (грабли 2026-12-20)
 Новый эндпоинт **нельзя** делать отдельным файлом `api/calc-<имя>.js`: 13-я функция проваливает деплой (старые адреса остаются,

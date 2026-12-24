@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расчёт ветровой нагрузки на рекламный щит — PSD PRO</title>
+<meta name="description" content="Расчёт ветровой нагрузки на рекламный щит по СП РК EN 1991-1-4, п. 7.4.3: коэффициент силы cf = 1,80, ветровое давление, сила, эксцентриситет e = 0,25b, крутящий и опрокидывающий моменты, расчётная записка.">
+<!-- Превью при отправке ссылки в мессенджер/соцсеть.
+     Только статикой: скраперы WhatsApp/Telegram не выполняют JS. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSD PRO">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Расчёт ветровой нагрузки на рекламный щит онлайн — СП РК EN 1991-1-4 | PSD PRO">
+<meta property="og:description" content="Расчёт ветровой нагрузки на рекламный щит по СП РК EN 1991-1-4, п. 7.4.3: коэффициент силы cf = 1,80, ветровое давление, сила, эксцентриситет e = 0,25b, крутящий и опрокидывающий моменты, расчётная записка.">
+<meta property="og:url" content="https://www.psdpro.kz/veter-shchit.html">
+<meta property="og:image" content="https://www.psdpro.kz/icons/Shapka.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="site-footer.css">
+<style>
+:root {
+  --bg:       #020617;
+  --surface:  #0f172a;
+  --surface2: #1e293b;
+  --border:   #334155;
+  --accent:   #3b82f6;
+  --green:    #7dd3a8;
+  --warn:     #f4b942;
+  --red:      #ef4444;
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --mono:     'JetBrains Mono','Courier New',monospace;
+  --sans:     'Inter','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;padding:24px 16px 48px;}
+.page-wrap{max-width:1100px;margin:0 auto;}
+.page-title{font-size:22px;font-weight:700;color:#fff;text-align:center;margin-bottom:4px;}
+.page-subtitle{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;}
+
+/* ── Карточки ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;}
+.card-header{background:var(--surface2);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.card-header .title{font-size:13px;font-weight:700;color:#fff;}
+.card-header .ref{font-family:var(--mono);font-size:10.5px;color:var(--accent);background:transparent;border:none;padding:0;opacity:.85;}
+.card-body{padding:16px;}
+
+/* ── Поля ввода ── */
+.field{margin-bottom:14px;min-width:0;}
+.field:last-child{margin-bottom:0;}
+.field label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;}
+.field input[type=text],.field input[type=number],.field select{
+  width:100%;background:transparent;border:1px solid transparent;color:var(--green);
+  font-family:var(--sans);font-size:14px;font-weight:600;padding:10px 12px;border-radius:7px;outline:none;
+  transition:background .15s,border-color .15s;
+}
+.field input::placeholder{color:var(--green);opacity:.65;font-weight:500;}
+.field input:hover,.field select:hover{background:var(--surface2);border-color:var(--border);}
+.field input:focus,.field select:focus{background:var(--surface2);border-color:var(--accent);}
+.field .hint{font-size:11px;color:var(--muted);margin-top:5px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.checkbox-field{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.checkbox-field input{width:16px;height:16px;accent-color:var(--accent);}
+.checkbox-field label{margin:0;text-transform:none;font-size:13px;font-weight:500;color:var(--text);}
+@media(max-width:640px){ .field-row,.field-row3{grid-template-columns:1fr;} }
+
+/* ── Табличная форма (label | значение) ── */
+table.input-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.input-table td{padding:6px 16px;border-bottom:1px solid var(--border);vertical-align:middle;}
+table.input-table tr:last-child td{border-bottom:none;}
+table.input-table td.it-label{width:260px;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;}
+table.input-table td.it-value{position:relative;}
+table.input-table input[type=text],table.input-table input[type=number],table.input-table select{
+  width:100%;background:transparent;border:1px solid transparent;color:var(--green);
+  font-family:var(--sans);font-size:14px;font-weight:600;padding:8px 10px;border-radius:7px;outline:none;
+  transition:background .15s,border-color .15s;
+}
+table.input-table input::placeholder{color:var(--green);opacity:.65;font-weight:500;}
+table.input-table input:hover,table.input-table select:hover{background:var(--surface2);border-color:var(--border);}
+table.input-table input:focus,table.input-table select:focus{background:var(--surface2);border-color:var(--accent);}
+table.input-table .hint{font-size:11px;color:var(--muted);margin-top:5px;}
+@media(max-width:640px){
+  table.input-table,table.input-table tbody,table.input-table tr,table.input-table td{display:block;width:auto;}
+  table.input-table td.it-label{padding-bottom:4px;}
+  table.input-table td.it-value{padding-top:0;}
+}
+
+/* ── Города (комбобокс) ── */
+.combo-wrap{position:relative;min-width:0;}
+.combo-input{padding-right:44px !important;}
+.combo-arrow{position:absolute;right:0;top:0;bottom:0;width:40px;background:transparent;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--green);}
+.combo-dropdown{display:none;position:fixed;z-index:200;background:var(--surface2);border:1px solid var(--border);border-radius:8px;max-height:340px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.combo-dropdown div{padding:9px 14px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border);}
+.combo-dropdown div:hover,.combo-dropdown div.active{background:var(--surface);}
+
+/* ── Результаты — таблица зон ── */
+table.zones{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+table.zones th{background:var(--surface2);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:1px solid var(--border);text-align:center;}
+table.zones th:first-child{text-align:left;}
+table.zones td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:center;}
+table.zones td:first-child{text-align:left;font-weight:700;color:#fff;}
+table.zones tr:last-child td{border-bottom:none;}
+table.zones tr:nth-child(even){background:rgba(255,255,255,.02);}
+td.zone-empty{color:var(--muted);font-style:italic;}
+td.we-val{font-family:var(--mono);font-weight:700;color:var(--warn);}
+
+/* ── Использованные данные ── */
+table.usedparams{width:100%;border-collapse:collapse;font-size:12px;}
+table.usedparams td{padding:7px 12px;border-bottom:1px solid var(--border);}
+table.usedparams tr:last-child td{border-bottom:none;}
+table.usedparams td:first-child{color:var(--muted);width:55%;}
+table.usedparams td:nth-child(2){color:var(--text);font-family:var(--mono);font-weight:600;text-align:right;}
+
+/* ── Формулы (KaTeX) ── */
+.formula-steps{font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--text);}
+.formula-steps p{margin:8px 0 4px;}
+.formula-steps p:first-child{margin-top:0;}
+.formula-steps b{color:var(--green);}
+.formula-steps .katex{color:#e8ecf1;font-size:1.05em;}
+.formula-steps .katex-display{margin:4px 0 10px;}
+
+/* ── Сворачиваемые карточки ── */
+summary.card-header{cursor:pointer;list-style:none;user-select:none;}
+summary.card-header::-webkit-details-marker{display:none;}
+summary.card-header:hover{background:var(--surface);}
+.details-arrow{display:inline-block;margin-right:8px;font-size:10px;color:var(--accent);transition:transform .15s ease;}
+details[open] > summary.card-header .details-arrow{transform:rotate(90deg);}
+
+.warn-box{background:rgba(244,185,66,.08);border:1px solid rgba(244,185,66,.35);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--warn);margin:0 16px 16px;}
+.error-box{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--red);}
+.error-box ul{margin:4px 0 0;padding-left:18px;}
+input.input-invalid{border-color:var(--red)!important;background:rgba(239,68,68,.08)!important;}
+
+/* ── Печать отчёта ── */
+.print-btn{width:auto;background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--sans);}
+.print-btn:hover{background:var(--surface);border-color:var(--accent);}
+/* Расчётная схема — на белом фоне; SVG рисуется через var(--text/--muted/--accent), поэтому переопределяем их на тёмные внутри карточки */
+#schemeCard{background:#fff;padding:16px;overflow-x:auto;border-bottom:1px solid var(--border);--text:#111827;--muted:#4b5563;--accent:#2563eb;}
+.print-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.print-btn.primary:hover{background:#4a8ffb;border-color:#4a8ffb;}
+#printArea{display:none;}
+@media print{
+  /* Расчётная записка А4 — оформление как в stolb-kladka-sp.html (колонтитулы, «Страница N из M») */
+  @page{
+    size:A4;
+    margin:18mm 15mm 18mm;
+    @top-left{content:"PSD PRO  |  ИНЖЕНЕРНЫЕ РАСЧЁТЫ";font:700 7.5pt Arial,sans-serif;color:#263955;border-bottom:0.35pt solid #b9c5d3;padding-bottom:2mm;}
+    @top-right{content:"ВЕТРОВАЯ НАГРУЗКА НА РЕКЛАМНЫЙ ЩИТ · СП РК EN 1991-1-4";font:400 7pt Arial,sans-serif;color:#526174;border-bottom:0.35pt solid #b9c5d3;padding-bottom:2mm;}
+    @bottom-left{content:"PSD PRO  ·  www.psdpro.kz";font:400 7.5pt Arial,sans-serif;color:#526174;border-top:0.35pt solid #b9c5d3;padding-top:2mm;}
+    @bottom-right{content:"Страница " counter(page) " из " counter(pages);font:600 7.5pt Arial,sans-serif;color:#263955;border-top:0.35pt solid #b9c5d3;padding-top:2mm;}
+  }
+  html,body{background:#fff!important;}
+  body{padding:0!important;margin:0!important;}
+  body > *:not(#printArea){display:none!important;}
+  #printArea{
+    display:block!important;background:#fff;color:#17202d;
+    font:9.5pt/1.43 Arial,'Segoe UI',sans-serif;
+    --bg:#fff;--surface:#fff;--surface2:#f3f6fa;--border:#ccd5df;
+    --accent:#245a9d;--green:#166534;--warn:#805500;--red:#a12b25;
+    --text:#17202d;--muted:#475569;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  #printArea *,#printArea *::before,#printArea *::after{box-sizing:border-box;}
+  #printArea table{border-spacing:0;}
+  .pr-head{border-bottom:1.5pt solid #243b5b;padding-bottom:5mm;margin-bottom:4mm;break-inside:avoid;}
+  .pr-head .pr-kicker{font-size:8pt;letter-spacing:1.1px;font-weight:700;color:#245a9d;text-transform:uppercase;margin-bottom:1.5mm;}
+  .pr-head h1{font-size:17pt;letter-spacing:-.35px;line-height:1.16;margin:0 0 3mm;color:#13253d;font-weight:750;}
+  .pr-head .meta{display:flex;justify-content:space-between;align-items:end;gap:8mm;font-size:8.2pt;color:#536171;line-height:1.45;}
+  .pr-head .meta .ref{max-width:70%;}
+  .pr-head .meta .date{text-align:right;white-space:nowrap;}
+  .pr-sec{margin-bottom:5mm;}
+  .pr-sec h2{font-size:11.2pt;font-weight:700;line-height:1.25;padding-bottom:1.4mm;margin:0 0 2.2mm;
+    border-bottom:.65pt solid #c4ced8;color:#1b3556;break-after:avoid;page-break-after:avoid;}
+  .pr-data-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;}
+  .pr-data-table tr{break-inside:avoid;page-break-inside:avoid;}
+  .pr-data-table td{padding:1.4mm 2.5mm;border-bottom:.35pt solid #e1e7ef;vertical-align:top;overflow-wrap:break-word;}
+  .pr-data-table tr:nth-child(even){background:#f7f9fc;}
+  .pr-data-table td:first-child{width:58%;color:#475569;}
+  .pr-data-table td:last-child{width:42%;color:#17202d;font-weight:600;}
+  .pr-zones{width:100%;border-collapse:collapse;font-size:8.8pt;}
+  .pr-zones tr{break-inside:avoid;page-break-inside:avoid;}
+  .pr-zones th{background:#eef2f7;color:#1b3556;font-weight:700;font-size:8pt;padding:1.6mm 2mm;border-bottom:.65pt solid #c4ced8;text-align:center;}
+  .pr-zones th:first-child,.pr-zones td:first-child{text-align:left;}
+  .pr-zones td{padding:1.4mm 2mm;border-bottom:.35pt solid #e1e7ef;text-align:center;color:#17202d;}
+  .pr-zones tr:nth-child(even) td{background:#f7f9fc;}
+  .pr-zones td.we-val{font-weight:700;color:#13253d;font-family:inherit;font-size:inherit;}
+  .pr-zones td.zone-empty{color:#64748b;font-style:italic;}
+  .pr-diagrams{break-inside:avoid;page-break-inside:avoid;}
+  .pr-diagram-row{display:flex;gap:4mm;justify-content:center;align-items:flex-start;}
+  .pr-diagram-row > div{flex:1;min-width:0;}
+  .pr-diagram-row svg{display:block;width:100%;height:auto;max-height:75mm;margin:0 auto;}
+  .pr-diagram-single svg{display:block;width:100%;height:auto;max-height:85mm;max-width:130mm;margin:0 auto;}
+  #printArea .formula-steps{font-family:Arial,'Segoe UI',sans-serif;font-size:9.1pt;line-height:1.5;color:#17202d;}
+  #printArea .formula-steps p{margin:1.6mm 0;line-height:1.42;orphans:3;widows:3;}
+  #printArea .formula-steps b{color:#1e477a;}
+  #printArea .formula-steps .katex{color:#17202d;font-size:.92em;}
+  #printArea .formula-steps .katex-display{margin:1.5mm 0 2.2mm;padding:1mm 0;overflow:visible;max-width:100%;break-inside:avoid;page-break-inside:avoid;}
+  .pr-verify-inline{break-inside:avoid;page-break-inside:avoid;margin-top:3mm;}
+  .pr-verify-inline h2{font-size:9pt;color:#426487;border-bottom:none;margin-bottom:1mm;}
+  .pr-qrrow{display:flex;gap:5mm;align-items:center;break-inside:avoid;}
+  .pr-qr{width:33mm;flex:0 0 33mm;text-align:center;}
+  .pr-qr img{width:32mm;height:32mm;display:block;margin:0 auto;padding:1mm;border:.4pt solid #cbd5e1;}
+  .pr-qrdesc{font-size:8.3pt;line-height:1.45;max-width:95mm;color:#475569;}
+  .pr-qrdesc strong{font-size:9pt;color:#19314c;}
+  .pr-foot{margin-top:4mm;padding-top:2mm;border-top:.5pt solid #cbd5e1;font-size:7.7pt;line-height:1.4;color:#475569;break-inside:avoid;}
+}
+
+/* ── Вкладки выбора поверхности ─────────────────────────────────
+   Настоящие ссылки, а не кнопки: каждая — отдельная индексируемая
+   страница. Выглядит как прежний переключатель.                   */
+.mode-switch{display:flex;gap:8px;background:var(--surface,#0f172a);
+  border:1px solid var(--border,#334155);border-radius:10px;padding:5px;
+  margin:0 auto 16px;max-width:520px;}
+.mode-switch a{flex:1;text-align:center;border-radius:7px;
+  color:var(--muted,#64748b);font-size:13px;font-weight:600;padding:10px 12px;
+  text-decoration:none;transition:color .15s,background .15s;}
+.mode-switch a.active{background:rgba(47,125,250,.14);color:var(--accent,#3b82f6);}
+.mode-switch a:not(.active):hover{color:var(--text,#e2e8f0);}
+
+/* ── Описание методики внизу страницы ───────────────────────────*/
+.seo-note{max-width:1100px;margin:28px auto 0;padding:0 16px;}
+.seo-note details{background:var(--surface,#0f172a);
+  border:1px solid var(--border,#334155);border-radius:10px;overflow:hidden;}
+.seo-note summary{cursor:pointer;list-style:none;user-select:none;
+  padding:14px 18px;font-size:13px;font-weight:600;color:var(--text,#e2e8f0);}
+.seo-note summary::-webkit-details-marker{display:none;}
+.seo-note summary::before{content:'\25B6';display:inline-block;margin-right:10px;
+  font-size:10px;color:var(--accent,#3b82f6);transition:transform .15s ease;}
+.seo-note details[open] summary::before{transform:rotate(90deg);}
+.seo-note .seo-note-body{padding:0 18px 18px;font-size:13px;line-height:1.65;
+  color:var(--muted,#64748b);}
+.seo-note .seo-note-body h3{font-size:12px;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--text,#e2e8f0);margin:18px 0 8px;font-weight:600;}
+.seo-note .seo-note-body h3:first-child{margin-top:0;}
+.seo-note .seo-note-body p{margin:0 0 10px;}
+.seo-note .seo-note-body ul,
+.seo-note .seo-note-body ol{margin:0 0 10px;padding-left:20px;}
+.seo-note .seo-note-body li{margin-bottom:4px;}
+.seo-note .seo-note-body b{color:var(--text,#e2e8f0);font-weight:600;}
+/* Группа «Габариты здания» — рамка с подписью, поле справа (как .scheme-fieldset в stolb-kladka-sp.html) */
+.scheme-fieldset{border:1px solid var(--border);border-radius:8px;padding:10px 14px 4px;margin:0;max-width:480px;min-width:0;}
+.scheme-fieldset legend{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:0 4px;}
+.dim-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 24px;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--text);}
+.dim-row input{width:100%;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--green);font-family:var(--sans);font-size:14px;font-weight:600;padding:6px 10px;outline:none;text-align:right;transition:border-color .15s;}
+.dim-row input:hover{border-color:var(--muted);}
+.dim-row input:focus{border-color:var(--accent);}
+.dim-row .unit{font-size:12px;color:var(--muted);}
+@media(max-width:400px){ .dim-row{grid-template-columns:minmax(0,1fr) 90px 22px;} }
+/* Две группы рядом: «Площадка строительства» слева, «Габариты здания» справа */
+.groups-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding:14px 16px 10px;align-items:stretch;}
+.groups-grid .scheme-fieldset{max-width:none;}
+@media(max-width:820px){ .groups-grid{grid-template-columns:minmax(0,1fr);} }
+.site-row{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--text);}
+.site-row > span{min-width:0;}
+.site-row select,.site-row input[type=text],.site-row input[type=number]{width:100%;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--green);font-family:var(--sans);font-size:14px;font-weight:600;padding:6px 10px;outline:none;transition:border-color .15s;}
+.site-row input[type=number]{text-align:right;max-width:110px;justify-self:start;}
+.site-row select:hover,.site-row input:hover{border-color:var(--muted);}
+.site-row select:focus,.site-row input:focus{border-color:var(--accent);}
+.site-row input::placeholder{color:var(--green);opacity:.65;font-weight:500;}
+.site-row .hint{font-size:11px;color:var(--muted);margin-top:4px;}
+.site-row .checkbox-field{margin:0;}
+@media(max-width:400px){ .site-row{grid-template-columns:minmax(0,1fr);gap:4px;} }
+.dim-row-select{grid-template-columns:minmax(0,1fr) minmax(0,200px);}
+.dim-row select{width:100%;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--green);font-family:var(--sans);font-size:14px;font-weight:600;padding:6px 8px;outline:none;cursor:pointer;transition:border-color .15s;}
+.dim-row select:hover{border-color:var(--muted);}
+.dim-row select:focus{border-color:var(--accent);}
+.dim-row .dim-hint{grid-column:2 / 4;font-size:11px;color:var(--muted);margin-top:-4px;text-align:right;padding-right:32px;}
+/* Значения полей в «Исходных данных» — белые (по просьбе пользователя, вместо зелёного) */
+#inputsCard input[type=text],#inputsCard input[type=number],#inputsCard select,#inputsCard .combo-arrow{color:var(--text) !important;}
+#inputsCard input::placeholder{color:var(--muted) !important;opacity:1;}
+/* Строки таблицы суммарного давления — в цвет зон на расчётной схеме */
+table.zones tr.zr-f td{background:#fbd6d6;}
+table.zones tr.zr-g td{background:#fdf1d9;}
+table.zones tr.zr-h td{background:#e3edfe;}
+table.zones tr.zr-i td{background:#edf9f3;}
+table.zones tr.zr-f td,table.zones tr.zr-g td,table.zones tr.zr-h td,table.zones tr.zr-i td{color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-f td:first-child,table.zones tr.zr-g td:first-child,table.zones tr.zr-h td:first-child,table.zones tr.zr-i td:first-child{color:#13253d;}
+table.zones tr.zr-f td.we-val,table.zones tr.zr-g td.we-val,table.zones tr.zr-h td.we-val,table.zones tr.zr-i td.we-val{color:#a14b00;}
+table.zones tr.zr-f td.zone-empty,table.zones tr.zr-g td.zone-empty,table.zones tr.zr-h td.zone-empty,table.zones tr.zr-i td.zone-empty{color:#64748b;}
+/* Записка: строки зон — в цвет зон на схеме (как на экране) */
+@media print{
+  .pr-zones tr.zr-f td{background:#fbd6d6;}
+  .pr-zones tr.zr-g td{background:#fdf1d9;}
+  .pr-zones tr.zr-h td{background:#e3edfe;}
+  .pr-zones tr.zr-i td{background:#edf9f3;}
+}
+#cityWindHint:empty{display:none;}
+.sch-item{flex:1 1 380px;min-width:0;max-width:560px;}
+table.zones tr.zr-j td{background:#efe2fb;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-j td:first-child{color:#13253d;}
+table.zones tr.zr-j td.we-val{color:#a14b00;}
+table.zones tr.zr-k td{background:#dcf5e3;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-l td{background:#fbdcec;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-m td{background:#d9f0fb;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-n td{background:#e6e9ee;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-k td:first-child,table.zones tr.zr-l td:first-child,table.zones tr.zr-m td:first-child,table.zones tr.zr-n td:first-child{color:#13253d;}
+table.zones tr.zr-k td.we-val,table.zones tr.zr-l td.we-val,table.zones tr.zr-m td.we-val,table.zones tr.zr-n td.we-val{color:#a14b00;}
+table.zones tr.zr-d td{background:#efe2fb;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-t td{background:#e6e9ee;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-d td:first-child,table.zones tr.zr-t td:first-child{color:#13253d;}
+table.zones tr.zr-d td.we-val,table.zones tr.zr-t td.we-val{color:#a14b00;}
+table.zones tr.zr-a td{background:#fbd6d6;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-b td{background:#fdf1d9;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-c td{background:#e3edfe;color:#17202d;border-bottom-color:rgba(15,23,42,.12);}
+table.zones tr.zr-a td:first-child,table.zones tr.zr-b td:first-child,table.zones tr.zr-c td:first-child{color:#13253d;}
+table.zones tr.zr-a td.we-val,table.zones tr.zr-b td.we-val,table.zones tr.zr-c td.we-val{color:#a14b00;}
+@media print{ .pr-zones tr.zr-d td{background:#efe2fb;} .pr-zones tr.zr-t td{background:#e6e9ee;} .pr-zones tr.zr-a td{background:#fbd6d6;} .pr-zones tr.zr-b td{background:#fdf1d9;} .pr-zones tr.zr-c td{background:#e3edfe;} .pr-zones tr.zr-j td{background:#efe2fb;} .pr-zones tr.zr-k td{background:#dcf5e3;} .pr-zones tr.zr-l td{background:#fbdcec;} .pr-zones tr.zr-m td{background:#d9f0fb;} .pr-zones tr.zr-n td{background:#e6e9ee;} }
+.sch-item{flex:1 1 380px;min-width:0;max-width:560px;}
+.mode-switch{max-width:640px;}
+table.zones td:first-child{font-weight:600;}
+table.zones td:nth-child(2){color:var(--muted);font-size:12px;}
+table.zones td:nth-child(3){font-family:var(--mono);font-weight:600;}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Расчёт ветровой нагрузки на рекламный щит онлайн — СП РК EN 1991-1-4 | PSD PRO",
+      "url": "https://www.psdpro.kz/veter-shchit.html",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Любой браузер",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KZT" },
+      "publisher": { "@type": "Organization", "name": "PSD PRO", "url": "https://www.psdpro.kz/" },
+      "description": "Расчёт ветровой нагрузки на отдельно стоящий рекламный щит по СП РК EN 1991-1-4, п. 7.4.3: давление, равнодействующая сила, эксцентриситет и моменты в основании."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.psdpro.kz/" },
+        { "@type": "ListItem", "position": 2, "name": "Расчёты", "item": "https://www.psdpro.kz/raschety.html" },
+        { "@type": "ListItem", "position": 3, "name": "Расчёт ветровой нагрузки на рекламный щит онлайн — СП РК EN 1991-1-4 | PSD PRO" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+<div id="printArea"></div>
+<div class="page-wrap">
+
+<h1 class="page-title">Расчёт ветровой нагрузки на рекламный щит</h1>
+
+<nav class="mode-switch" aria-label="Поверхность здания">
+  <a href="veter-steny.html">Боковые стены</a>
+  <a href="veter-krovlya.html">Кровля</a>
+  <a href="veter-shchit.html" class="active">Рекламный щит</a>
+</nav>
+<div class="page-subtitle">Ветровое давление, сила, эксцентриситет и моменты для отдельно стоящего рекламного щита — СП РК EN 1991-1-4:2005/2011 §7.4.3</div>
+
+<!-- ═══════════════ ИСХОДНЫЕ ДАННЫЕ ═══════════════ -->
+<div class="card" id="inputsCard">
+  <div class="card-header">
+    <span class="title">Исходные данные</span>
+  </div>
+  <div class="card-body" style="padding:0;">
+    <div class="groups-grid">
+      <fieldset class="scheme-fieldset">
+        <legend>Площадка строительства</legend>
+        <div class="site-row"><span>Населённый пункт</span>
+          <div>
+            <div class="combo-wrap">
+              <input type="text" id="cityInput" class="combo-input" placeholder="Загрузка данных..." autocomplete="off" disabled
+                onfocus="showCityDropdown(this.value)" onblur="setTimeout(closeCityDropdown,150)">
+              <button type="button" class="combo-arrow" onclick="toggleCityDropdown()"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div id="cityDropdown" class="combo-dropdown"></div>
+            </div>
+            <div class="hint" id="cityWindHint">—</div>
+          </div>
+        </div>
+        <label class="site-row"><span>Тип местности (Табл. 4.1)</span>
+          <select id="terrain">
+            <option value="0">0 — моря, открытые побережья</option>
+            <option value="I">I — озёра, плоская местность без препятствий</option>
+            <option value="II" selected>II — открытая местность с низкой растительностью</option>
+            <option value="III">III — равномерная застройка/лес (посёлки, пригород)</option>
+            <option value="IV">IV — плотная городская застройка (&gt;15% площади, здания &gt;15 м)</option>
+          </select>
+        </label>
+        <div class="site-row"><span>Орография</span>
+          <div class="checkbox-field">
+            <input type="checkbox" id="flatTerrain" checked>
+            <label for="flatTerrain">Ровная местность, орографический коэффициент c₀ = 1,0</label>
+          </div>
+        </div>
+        <label class="site-row" id="c0Field" style="display:none;"><span>Орографический коэффициент, c₀</span><input type="number" id="c0Manual" value="1.0" min="1" max="2" step="0.01"></label>
+      </fieldset>
+      <fieldset class="scheme-fieldset">
+        <legend>Рекламный щит</legend>
+        <label class="dim-row"><span>Ширина щита, b</span><input type="number" id="bWidth" value="6" min="0.1" step="0.1"><span class="unit">м</span></label>
+        <label class="dim-row"><span>Высота щита, h</span><input type="number" id="hHeight" value="3" min="0.1" step="0.1"><span class="unit">м</span></label>
+        <label class="dim-row"><span>Высота низа щита над землёй, z<sub>g</sub></span><input type="number" id="zGap" value="4" min="0" step="0.1"><span class="unit">м</span><span class="hint dim-hint">0 — щит стоит на земле (допустимо только при b/h ≤ 1)</span></label>
+      </fieldset>
+    </div>
+
+    <div id="validationErrors" style="display:none;padding:0 16px 16px;"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ПРИМЕЧАНИЕ ═══════════════ -->
+<div class="card" id="noteCard" style="display:none;">
+  <div class="card-body">
+    <div class="warn-box" style="margin:0;"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ РАСЧЁТНАЯ СХЕМА + РЕЗУЛЬТАТЫ ═══════════════ -->
+<div class="card" id="netCard" style="display:none;">
+  <div class="card-header">
+    <span class="title" id="netTitle">Расчётная схема и нагрузка</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="print-btn" onclick="document.getElementById('helpModal').style.display='flex'">📖 Справка</button>
+      <button class="print-btn primary" onclick="printReport()">🖨️ Расчётная записка</button>
+    </div>
+  </div>
+  <div id="schemeCard" style="display:none;">
+    <div id="schemePlanContainer" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:center;max-width:1160px;margin:0 auto;"></div>
+  </div>
+  <div class="card-body">
+    <table class="zones" id="netTable"></table>
+    <div class="hint" style="margin-top:10px;">
+      Давление w — на 1 м² щита (для задания нагрузки на плоскость щита в расчётной модели); сила F<sub>w</sub> — равнодействующая на весь щит,
+      прикладывается на высоте центра щита z<sub>e</sub> со смещением ±e от оси. Нагрузка направлена по нормали к щиту.
+    </div>
+  </div>
+</div>
+
+<div class="card" id="usedParamsCard" style="display:none;">
+  <details>
+    <summary class="card-header">
+      <span class="title"><span class="details-arrow">▶</span>Использованные параметры</span>
+    </summary>
+    <div class="card-body">
+      <table class="usedparams" id="usedParamsTable"></table>
+    </div>
+  </details>
+</div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   Ветровая нагрузка на рекламный щит
+   СП РК EN 1991-1-4:2005/2011 (разд. 4 — скоростной напор, 7.4.3 — рекламные щиты).
+   ══════════════════════════════════════════════════════ */
+
+/* Табл. 4.1 — типы местности и параметры шероховатости */
+const TERRAIN_TABLE = {
+  '0':  { z0: 0.003, zmin: 1,  label: '0 — моря, открытые побережья' },
+  'I':  { z0: 0.01,  zmin: 1,  label: 'I — озёра, плоская местность без препятствий' },
+  'II': { z0: 0.05,  zmin: 2,  label: 'II — открытая местность с низкой растительностью' },
+  'III':{ z0: 0.3,   zmin: 5,  label: 'III — равномерная застройка/лес' },
+  'IV': { z0: 1.0,   zmin: 10, label: 'IV — плотная городская застройка' }
+};
+
+const RHO = 1.25; // кг/м3 — плотность воздуха, НП.2.2.5.2
+const KGF_PER_TS = 9.80665; // 1 тс/м2 = 9,80665 кПа
+function tsm2(kpa){ return kpa / KGF_PER_TS; }
+function fmtTsm2(kpa){ return `${tsm2(kpa).toFixed(4)} тс/м²`; }
+
+const BACKEND = 'https://rebar-backend-henna.vercel.app/api/sheet-data';
+let CITIES = [];
+window._currentCity = null;
+
+function v(val){ return (val === null || val === undefined || val === '') ? '—' : String(val); }
+
+/* === Сохранение введённых данных между визитами (localStorage) === */
+const FORM_STORAGE_KEY = 'psdpro-veter-shchit-v1';
+const FORM_FIELD_IDS = ['terrain','flatTerrain','c0Manual','bWidth','hHeight','zGap'];
+function saveFormState(){
+  try{
+    const state = {};
+    FORM_FIELD_IDS.forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      state[id] = (el.type === 'checkbox') ? el.checked : el.value;
+    });
+    state.city = document.getElementById('cityInput').value;
+    localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+function loadFormState(){
+  try{
+    const raw = localStorage.getItem(FORM_STORAGE_KEY);
+    if(!raw) return null;
+    const state = JSON.parse(raw);
+    FORM_FIELD_IDS.forEach(id=>{
+      if(!(id in state)) return;
+      const el = document.getElementById(id);
+      if(!el) return;
+      if(el.type === 'checkbox') el.checked = state[id];
+      else el.value = state[id];
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    return state.city || null;
+  }catch(e){ return null; }
+}
+
+/* ══════════════════════════════════════════════════════
+   QR-ПРОВЕРКА РАСЧЁТА (как в lentochny-fundament.html) —
+   кодирует исходные данные в ссылку ?d=..., сканирование/клик
+   открывает калькулятор с теми же значениями.
+   ══════════════════════════════════════════════════════ */
+function buildShareUrl(){
+  const state = {};
+  FORM_FIELD_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    state[id] = (el.type === 'checkbox') ? el.checked : el.value;
+  });
+  state.city = document.getElementById('cityInput').value;
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('d', encoded);
+  return url.toString();
+}
+function applyShareStateFromUrl(){
+  try{
+    const encoded = new URLSearchParams(window.location.search).get('d');
+    if(!encoded) return null;
+    const state = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+    FORM_FIELD_IDS.forEach(id=>{
+      if(!(id in state)) return;
+      const el = document.getElementById(id);
+      if(!el) return;
+      if(el.type === 'checkbox') el.checked = state[id];
+      else el.value = state[id];
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    return state.city || null;
+  }catch(e){ return null; }
+}
+function generateQrDataUrl(text){
+  if(typeof QRCode === 'undefined') return '';
+  const tempDiv = document.createElement('div');
+  tempDiv.style.cssText = 'position:absolute;left:-9999px;top:-9999px;';
+  document.body.appendChild(tempDiv);
+  try{
+    const size = 300;
+    new QRCode(tempDiv, { text, width:size, height:size, correctLevel: QRCode.CorrectLevel.L });
+    const canvas = tempDiv.querySelector('canvas');
+    return canvas ? canvas.toDataURL('image/png') : '';
+  }catch(e){
+    return '';
+  }finally{
+    document.body.removeChild(tempDiv);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   ЗАГРУЗКА ГОРОДОВ (климатика — Google Sheets через бэкенд)
+   ══════════════════════════════════════════════════════ */
+let _savedCityName = null;
+async function loadCities(){
+  const input = document.getElementById('cityInput');
+  try {
+    const res = await fetch(`${BACKEND}?book=climat&sheet=climat_kz`, { headers:{ 'x-app-key':'spravochnik-km-2026-x7k9' } });
+    const json = await res.json();
+    CITIES = (json.records || []).sort((a,b) => a.name.localeCompare(b.name,'ru'));
+    input.disabled = false;
+    input.placeholder = 'Введите название или выберите из списка...';
+    const saved = _savedCityName && CITIES.find(c => c.name === _savedCityName);
+    const astana = CITIES.find(c => c.name === 'Астана');
+    selectCity(saved ? saved.name : (astana ? 'Астана' : (CITIES[0] && CITIES[0].name)));
+  } catch(e){
+    input.placeholder = 'Ошибка загрузки — обновите страницу';
+    console.error('Ошибка загрузки климатических данных:', e);
+  }
+}
+
+function selectCity(name){
+  if (!name) return;
+  document.getElementById('cityInput').value = name;
+  closeCityDropdown();
+  window._currentCity = CITIES.find(c => c.name === name);
+  if (!window._currentCity) return;
+  const c = window._currentCity;
+  const vb = parseFloat(c.wind_speed);
+  document.getElementById('cityWindHint').textContent = isFinite(vb)
+    ? ''  /* район и v_b показаны в «Использованных параметрах» */
+    : 'Нет данных по базовой скорости ветра для этого города';
+  calc();
+  saveFormState();
+}
+
+let cityDropdownOpen = false;
+function positionDropdownFixed(dd, inputEl){
+  const rect = inputEl.getBoundingClientRect();
+  dd.style.left = rect.left + 'px';
+  dd.style.top = (rect.bottom + 2) + 'px';
+  dd.style.width = rect.width + 'px';
+}
+function showCityDropdown(query){
+  const dd = document.getElementById('cityDropdown');
+  const input = document.getElementById('cityInput');
+  const q = (query||'').trim().toLowerCase();
+  const matches = q.length === 0 ? CITIES : CITIES.filter(c => c.name.toLowerCase().startsWith(q));
+  dd.innerHTML = matches.length
+    ? matches.map(c => `<div onmousedown="event.preventDefault();selectCity('${c.name.replace(/'/g,"\\'")}')">${c.name}</div>`).join('')
+    : '<div style="color:var(--muted);">Ничего не найдено</div>';
+  if (input) positionDropdownFixed(dd, input);
+  dd.style.display = 'block';
+  cityDropdownOpen = true;
+}
+function closeCityDropdown(){ document.getElementById('cityDropdown').style.display = 'none'; cityDropdownOpen = false; }
+function toggleCityDropdown(){
+  const input = document.getElementById('cityInput');
+  cityDropdownOpen ? closeCityDropdown() : (input.focus(), showCityDropdown(''));
+}
+document.getElementById('cityInput').addEventListener('input', function(){ showCityDropdown(this.value); });
+
+/* ══════════════════════════════════════════════════════
+   KaTeX
+   ══════════════════════════════════════════════════════ */
+function renderMath(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   РАСЧЁТ
+   ══════════════════════════════════════════════════════ */
+let lastReportHTML = '';
+
+/* Пиковый скоростной напор q_p(z) на произвольной высоте z (Формулы 4.4, 4.7, 4.8) */
+function qpAt(z, z0, zmin, c0, vb){
+  const zEff = Math.max(z, zmin);
+  const kr = 0.19 * Math.pow(z0/0.05, 0.07);
+  const cr = kr * Math.log(zEff/z0);
+  const vm = cr * c0 * vb;
+  const Iv = 1 / (c0 * Math.log(zEff/z0)); // kl = 1,0 (НП.2.2.4.1)
+  const qp = (1 + 7*Iv) * 0.5 * RHO * vm*vm / 1000; // кПа
+  return { zEff, kr, cr, vm, Iv, qp };
+}
+
+/* ══════════════════════════════════════════════════════
+   РЕКЛАМНЫЙ ЩИТ — §7.4.3, Формулы (7.7), (7.8), Рис. 7.21
+   c_f = 1,80 (щит над землёй при z_g > h/4, а также при z_g < h/4 и b/h ≤ 1);
+   сила F_w = c_f·q_p(z_e)·A_ref, A_ref = b·h, z_e = z_g + h/2;
+   равнодействующая — нормально к щиту, на высоте центра щита, с эксцентриситетом e = ±0,25·b.
+   ══════════════════════════════════════════════════════ */
+const CF_SIGN = 1.80;
+function fmtTs(kn){ return `${tsm2(kn).toFixed(3)} тс`; }
+function fmtTsM(knm){ return `${tsm2(knm).toFixed(3)} тс·м`; }
+function fmtM(x){ return `${x.toFixed(2)} м`; }
+
+function dimHor(x1, x2, y, label){
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--muted)" stroke-width="1"/><line x1="${x1}" y1="${y-4}" x2="${x1}" y2="${y+4}" stroke="var(--muted)" stroke-width="1"/><line x1="${x2}" y1="${y-4}" x2="${x2}" y2="${y+4}" stroke="var(--muted)" stroke-width="1"/>`
+    + `<text x="${(x1+x2)/2}" y="${y-5}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${label}</text>`;
+}
+function dimVer(x, y1, y2, label, toLeft){
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--muted)" stroke-width="1"/><line x1="${x-4}" y1="${y1}" x2="${x+4}" y2="${y1}" stroke="var(--muted)" stroke-width="1"/><line x1="${x-4}" y1="${y2}" x2="${x+4}" y2="${y2}" stroke="var(--muted)" stroke-width="1"/>`
+    + `<text x="${toLeft ? x-6 : x+8}" y="${(y1+y2)/2+3}" text-anchor="${toLeft ? 'end' : 'start'}" font-size="9.5" fill="var(--muted)">${label}</text>`;
+}
+
+function buildFrontSVG(g){
+  const { b, h, zg, ze, e } = g;
+  const Wv = 560, Hv = 340, yg = 292, x0 = 160;
+  const k = Math.min(300/b, 190/(zg + h));
+  const X = x => x0 + x*k, Y = y => yg - y*k;
+  const xt = X(b), yTop = Y(zg + h), yBot = Y(zg), xc = X(b/2), yze = Y(ze);
+  let s = `<text x="${Wv/2}" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Вид на щит со стороны ветра</text>`;
+  s += `<line x1="${x0-100}" y1="${yg}" x2="${xt+80}" y2="${yg}" stroke="var(--muted)" stroke-width="1.2"/>`;
+  if (zg > 1e-9) [0.2, 0.8].forEach(fx => { s += `<line x1="${X(b*fx)}" y1="${yg}" x2="${X(b*fx)}" y2="${yBot}" stroke="var(--text)" stroke-width="3"/>`; });
+  s += `<rect x="${x0}" y="${yTop}" width="${b*k}" height="${h*k}" fill="rgba(47,125,250,.16)" stroke="var(--text)" stroke-width="2"/>`;
+  s += `<line x1="${xc}" y1="${yTop-6}" x2="${xc}" y2="${yBot+6}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="6 3 1 3"/>`;
+  s += `<line x1="${x0-100}" y1="${yze}" x2="${xt+8}" y2="${yze}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>`;
+  const xe1 = X(b/2 - e), xe2 = X(b/2 + e);
+  s += `<circle cx="${xc}" cy="${yze}" r="3" fill="var(--text)"/><circle cx="${xe1}" cy="${yze}" r="4.5" fill="var(--accent)"/><circle cx="${xe2}" cy="${yze}" r="4.5" fill="var(--accent)"/>`;
+  s += `<text x="${(xc+xe2)/2}" y="${yze-8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">e</text><text x="${(xc+xe1)/2}" y="${yze-8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">e</text>`;
+  s += dimHor(x0, xt, yTop - 16, `b = ${b} м`);
+  s += dimVer(xt + 30, yBot, yTop, `h = ${h} м`, false);
+  if (zg > 1e-9) s += dimVer(x0 - 26, yg, yBot, `z_g = ${zg} м`, true);
+  s += dimVer(x0 - 60, yg, yze, `z_e = ${ze.toFixed(2)} м`, true);
+  s += `<text x="${xc}" y="${Hv-8}" text-anchor="middle" font-size="10" fill="var(--muted)">e = ±0,25·b = ±${e.toFixed(2)} м — точки приложения равнодействующей</text>`;
+  return `<svg viewBox="0 0 ${Wv} ${Hv}" width="100%" style="display:block;">${s}</svg>`;
+}
+
+function buildSideSVG(g){
+  const { h, zg, ze } = g;
+  const Wv = 560, Hv = 340, yg = 292, xs = 230;
+  const k = 190/(zg + h);
+  const Y = y => yg - y*k;
+  const yTop = Y(zg + h), yBot = Y(zg), yze = Y(ze);
+  let s = `<text x="${Wv/2}" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Разрез (вид сбоку)</text>`;
+  s += `<defs><marker id="arrowFr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"/></marker></defs>`;
+  s += `<line x1="60" y1="${yg}" x2="520" y2="${yg}" stroke="var(--muted)" stroke-width="1.2"/>`;
+  if (zg > 1e-9) s += `<line x1="${xs}" y1="${yg}" x2="${xs}" y2="${yBot}" stroke="var(--text)" stroke-width="3"/>`;
+  s += `<rect x="${xs-4}" y="${yTop}" width="8" height="${h*k}" fill="rgba(47,125,250,.45)" stroke="var(--text)" stroke-width="1.6"/>`;
+  [0.15, 0.5, 0.85].forEach(f => { const ay = Y(zg + h*f); s += `<line x1="70" y1="${ay}" x2="${xs-16}" y2="${ay}" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrowFr)"/>`; });
+  s += `<text x="70" y="${yTop-8}" font-size="10" fill="var(--accent)">Ветер</text>`;
+  s += `<line x1="${xs+8}" y1="${yze}" x2="${xs+110}" y2="${yze}" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arrowFr)"/>`;
+  s += `<text x="${xs+60}" y="${yze-8}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">F_w</text>`;
+  s += dimVer(xs + 130, yg, yze, `z_e = ${ze.toFixed(2)} м`, false);
+  s += `<line x1="${xs+8}" y1="${yze}" x2="${xs+130}" y2="${yze}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  if (zg > 1e-9) s += dimVer(xs + 215, yg, yBot, `z_g = ${zg} м`, false);
+  s += dimVer(xs + 215, yBot, yTop, `h = ${h} м`, false);
+  return `<svg viewBox="0 0 ${Wv} ${Hv}" width="100%" style="display:block;">${s}</svg>`;
+}
+
+function calc(){
+  const c = window._currentCity;
+  if(!c) return;
+  const hideAll = () => ['noteCard','schemeCard','netCard','usedParamsCard'].forEach(id => document.getElementById(id).style.display = 'none');
+  const vb = parseFloat(c.wind_speed);
+  if(!isFinite(vb)){ hideAll(); return; }
+
+  const terrainKey = document.getElementById('terrain').value;
+  const terrain = TERRAIN_TABLE[terrainKey];
+  const z0 = terrain.z0, zmin = terrain.zmin;
+  const b = parseFloat(document.getElementById('bWidth').value);
+  const h = parseFloat(document.getElementById('hHeight').value);
+  const zg = parseFloat(document.getElementById('zGap').value);
+  const flat = document.getElementById('flatTerrain').checked;
+  document.getElementById('c0Field').style.display = flat ? 'none' : '';
+  const c0 = flat ? 1.0 : parseFloat(document.getElementById('c0Manual').value);
+
+  /* ── Проверка исходных данных ── */
+  ['bWidth','hHeight','zGap','c0Manual'].forEach(id => document.getElementById(id).classList.remove('input-invalid'));
+  const errors = [];
+  function fail(id, msg){ errors.push(msg); document.getElementById(id).classList.add('input-invalid'); }
+  if (!isFinite(b) || b <= 0) fail('bWidth', 'Ширина щита b — должна быть положительным числом');
+  if (!isFinite(h) || h <= 0) fail('hHeight', 'Высота щита h — должна быть положительным числом');
+  if (!isFinite(zg) || zg < 0) fail('zGap', 'Высота низа щита над землёй z_g — не может быть отрицательной (0 — щит стоит на земле)');
+  if (!flat && (!isFinite(c0) || c0 < 1)) fail('c0Manual', 'Орографический коэффициент c₀ — не может быть меньше 1,0');
+  if (!errors.length && zg < h/4 - 1e-9 && b/h > 1 + 1e-9)
+    fail('zGap', `При z_g = ${zg} м < h/4 = ${(h/4).toFixed(2)} м и b/h = ${(b/h).toFixed(2)} > 1 щит по п. 7.4.3(3) считается как свободно стоящая стена (п. 7.4.1, Табл. 7.9) — этим калькулятором не рассчитывается. Поднимите щит так, чтобы z_g ≥ h/4, или уменьшите b/h до 1.`);
+
+  const errBox = document.getElementById('validationErrors');
+  if (errors.length){
+    errBox.innerHTML = `<div class="error-box"><b>Проверьте исходные данные:</b><ul>${errors.map(e=>`<li>${e}</li>`).join('')}</ul></div>`;
+    errBox.style.display = '';
+    hideAll();
+    return;
+  }
+  errBox.style.display = 'none';
+
+  const qb = 0.5 * RHO * vb*vb / 1000;          // кПа
+  const ze = zg + h/2;                          // Рис. 7.21, прим. 1
+  const q = qpAt(ze, z0, zmin, c0, vb);
+  const Aref = b * h;                           // Рис. 7.21, прим. 2
+  const w = CF_SIGN * q.qp;                     // кПа
+  const F = w * Aref;                           // кН
+  const e = 0.25 * b;                           // (7.8)
+  const T = F * e;                              // кН·м
+  const Mb = F * ze;                            // кН·м
+  const bh = b / h;
+  const caseTxt = zg > h/4 + 1e-9 ? `z_g = ${zg} м &gt; h/4 = ${(h/4).toFixed(2)} м` : `z_g = ${zg} м ≤ h/4 = ${(h/4).toFixed(2)} м, но b/h = ${bh.toFixed(2)} ≤ 1`;
+
+  /* ── Примечание ── */
+  const noteText = `<b>Рекламный щит (§7.4.3).</b> Расчёт по п. 7.4.3(1): ${caseTxt} — c<sub>f</sub> = 1,80. Давление действует по нормали к щиту при ветре, направленном на щит. Равнодействующую принимают на высоте центра щита, смещённой по горизонтали на e = ±0,25·b от оси (смещение в обе стороны даёт крутящий момент относительно опоры, проверять оба знака). Нагрузки на опоры (стойки) и их фундамент — отдельно: на стойки также действует ветер (c<sub>f</sub> по §7.6–7.9), здесь они не учитываются. Нужна проверка на дивергенцию и срывной флаттер (норма, после Рис. 7.21).`;
+  document.getElementById('noteCard').querySelector('.warn-box').innerHTML = noteText;
+  document.getElementById('noteCard').style.display = '';
+
+  /* ── Промежуточные шаги (KaTeX) ── */
+  const steps = `
+<p><b>Базовая скорость ветра</b> (город: ${c.name}, СП РК 2.04-01-2017 прил. А ≈ Приложение Ж СП РК EN 1991-1-4):</p>
+$$v_b = c_{dir}\\cdot c_{season}\\cdot v_{b,0} = 1{,}0\\times 1{,}0\\times ${vb} = ${vb}\\text{ м/с}$$
+<p><b>Базовый скоростной напор</b> (Формула 4.9, ρ = ${RHO} кг/м³):</p>
+$$q_b = 0{,}5\\cdot \\rho\\cdot v_b^2 = 0{,}5\\times ${RHO}\\times ${vb}^2 = ${(qb*1000).toFixed(1)}\\text{ Па} = ${tsm2(qb).toFixed(4)}\\text{ тс/м}^2$$
+<p><b>Коэффициент местности</b> (тип ${terrainKey}, z₀ = ${z0} м, Формула 4.5):</p>
+$$k_r = 0{,}19\\left(\\frac{z_0}{0{,}05}\\right)^{0{,}07} = 0{,}19\\left(\\frac{${z0}}{0{,}05}\\right)^{0{,}07} = ${q.kr.toFixed(4)}$$
+<p><b>Опорная высота</b> (Рис. 7.21, прим. 1) и пиковый скоростной напор:</p>
+$$z_e = z_g + \\frac{h}{2} = ${zg} + \\frac{${h}}{2} = ${ze.toFixed(2)}\\text{ м} \\ \\Rightarrow\\ q_p(z_e) = ${tsm2(q.qp).toFixed(4)}\\text{ тс/м}^2\\ \\ (c_e = q_p/q_b = ${(q.qp/qb).toFixed(3)})$$
+<p><b>Коэффициент силы</b> (п. 7.4.3(1), Формула 7.7; ${caseTxt.replace(/&gt;/g, '>')}):</p>
+$$c_f = 1{,}80$$
+<p><b>Ветровое давление и сила</b> (Формула 5.3 при c<sub>s</sub>c<sub>d</sub> = 1, A<sub>ref</sub> = b·h):</p>
+$$w = c_f\\cdot q_p(z_e) = 1{,}80\\times ${tsm2(q.qp).toFixed(4)} = ${tsm2(w).toFixed(4)}\\text{ тс/м}^2$$
+$$F_w = w\\cdot A_{ref} = ${tsm2(w).toFixed(4)}\\times ${b}\\times ${h} = ${tsm2(F).toFixed(3)}\\text{ тс}$$
+<p><b>Эксцентриситет</b> равнодействующей (п. 7.4.3(2), Формула 7.8) и моменты:</p>
+$$e = \\pm 0{,}25\\,b = \\pm 0{,}25\\times ${b} = \\pm ${e.toFixed(2)}\\text{ м},\\qquad T = F_w\\cdot e = ${tsm2(T).toFixed(3)}\\text{ тс·м}$$
+$$M_{осн} = F_w\\cdot z_e = ${tsm2(F).toFixed(3)}\\times ${ze.toFixed(2)} = ${tsm2(Mb).toFixed(3)}\\text{ тс·м}$$`;
+
+  /* ── Таблица результатов ── */
+  const resRows = [
+    ['Базовый скоростной напор q<sub>b</sub>', '0,5·ρ·v<sub>b</sub>²', fmtTsm2(qb), false],
+    [`Пиковый скоростной напор q<sub>p</sub>(z<sub>e</sub>), z<sub>e</sub> = ${fmtM(ze)}`, 'Ф. 4.8', fmtTsm2(q.qp), false],
+    ['Коэффициент силы c<sub>f</sub>', 'Ф. (7.7)', '1,80', false],
+    ['Ветровое давление на щит, w', 'c<sub>f</sub>·q<sub>p</sub>(z<sub>e</sub>)', fmtTsm2(w), true],
+    [`Равнодействующая сила, F<sub>w</sub> (A<sub>ref</sub> = ${Aref.toFixed(2)} м²)`, 'w·b·h', fmtTs(F), true],
+    ['Эксцентриситет равнодействующей, e', '±0,25·b, Ф. (7.8)', `±${fmtM(e)}`, false],
+    ['Крутящий момент от эксцентриситета, T', 'F<sub>w</sub>·e', fmtTsM(T), true],
+    [`Опрокидывающий момент у основания, M (плечо z<sub>e</sub> = ${fmtM(ze)})`, 'F<sub>w</sub>·z<sub>e</sub>', fmtTsM(Mb), true]
+  ];
+  const resHtml = resRows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td${r[3] ? ' class="we-val"' : ''}>${r[2]}</td></tr>`).join('');
+  const resHead = '<tr><th>Величина</th><th>Формула</th><th>Значение</th></tr>';
+  document.getElementById('netTable').innerHTML = resHead + resHtml;
+  document.getElementById('netTitle').textContent = 'Расчётная схема и нагрузка на рекламный щит';
+
+  const geom = { b, h, zg, ze, e };
+  const frontSVG = buildFrontSVG(geom);
+  const sideSVG = buildSideSVG(geom);
+  document.getElementById('schemePlanContainer').innerHTML = `<div class="sch-item">${frontSVG}</div><div class="sch-item">${sideSVG}</div>`;
+  document.getElementById('schemeCard').style.display = '';
+  document.getElementById('netCard').style.display = '';
+
+  /* ── Использованные параметры ── */
+  const usedRows = [
+    ['Город', c.name],
+    ['Тип местности', terrain.label],
+    ['z₀ / z_min', `${z0} м / ${zmin} м`],
+    ['Орографический коэффициент c₀', c0.toFixed(2)],
+    ['Ветровой район (СП РК 2.04-01-2017, прил. А)', c.wind_zone || '—'],
+    ['v_b', `${vb} м/с`],
+    ['q_b', fmtTsm2(qb)],
+    ['b × h (ширина × высота щита)', `${b} × ${h} м`],
+    ['z_g — высота низа щита над землёй', `${zg} м`],
+    ['b/h; h/4', `${bh.toFixed(2)}; ${(h/4).toFixed(2)} м`],
+    [`q_p(z_e) — реф. высота z_e = z_g + h/2 = ${ze.toFixed(2)} м`, fmtTsm2(q.qp)],
+    ['A_ref = b·h', `${Aref.toFixed(2)} м²`]
+  ];
+  document.getElementById('usedParamsTable').innerHTML = usedRows.map(([k,val])=>`<tr><td>${k}</td><td>${val}</td></tr>`).join('');
+  document.getElementById('usedParamsCard').style.display = '';
+
+  /* ── Расчётная записка (А4) ── */
+  const prTbl = list => `<table class="pr-data-table">${list.map(([k,val]) => `<tr><td>${k}</td><td>${val}</td></tr>`).join('')}</table>`;
+  const prDate = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const prShareUrl = buildShareUrl();
+  const prQr = generateQrDataUrl(prShareUrl);
+  const prQrBlock = prQr
+    ? `<div class="pr-qrrow"><div class="pr-qr"><img src="${prQr}" alt="QR-код проверки расчёта"></div>
+        <div class="pr-qrdesc"><strong>Повторное открытие расчёта</strong><br>Сканируйте QR-код: калькулятор PSD PRO откроется с сохранёнными исходными данными.</div></div>`
+    : `<p>Открыть калькулятор с этими исходными данными: <a href="${prShareUrl}">${prShareUrl}</a></p>`;
+  lastReportHTML = `
+    <div class="pr-head">
+      <div class="pr-kicker">PSD PRO · Расчётная записка</div>
+      <h1>Ветровая нагрузка на рекламный щит</h1>
+      <div class="meta">
+        <div class="ref">СП РК EN 1991-1-4:2005/2011, §7.4.3, Рис. 7.21 + НТП РК 01-01-3.1(4.1)-2017<br>b × h = ${b} × ${h} м, z_g = ${zg} м</div>
+        <div class="date">Дата формирования<br><strong>${prDate}</strong></div>
+      </div>
+    </div>
+    <div class="pr-sec"><h2>1. Исходные данные</h2>${prTbl(usedRows)}</div>
+    <div class="pr-sec pr-diagrams"><h2>2. Расчётная схема</h2><div class="pr-diagram-row"><div>${frontSVG}</div><div>${sideSVG.replace(/arrowFr/g, 'prArrowFr')}</div></div></div>
+    <div class="pr-sec"><h2>3. Ход расчёта</h2><div class="formula-steps">${steps}</div></div>
+    <div class="pr-sec"><div class="pr-foot" style="margin-top:0;">${noteText}</div></div>
+    <div class="pr-sec"><h2>4. Результаты</h2>
+      <table class="pr-zones">
+        ${resHead}
+        ${resHtml}
+      </table>
+    </div>
+    <div class="pr-sec pr-verify-inline"><h2>5. Проверка расчёта по QR-коду</h2>${prQrBlock}</div>
+    <div class="pr-foot"><strong>Область применения:</strong> плоский рекламный щит на опорах, ветер нормально к плоскости щита (СП РК EN 1991-1-4, §7.4.3).
+      Документ сформирован автоматически калькулятором PSD PRO; результат подлежит проверке инженером.</div>
+  `;
+}
+
+function printReport(){
+  const el = document.getElementById('printArea');
+  el.innerHTML = lastReportHTML;
+  renderMath(el);
+  // Двойной requestAnimationFrame: QR-картинка (data:-URI) должна успеть отрисоваться до печати
+  requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+}
+
+/* ══════════════════════════════════════════════════════
+   ИНИЦИАЛИЗАЦИЯ
+   ══════════════════════════════════════════════════════ */
+document.getElementById('inputsCard').addEventListener('change', () => { calc(); saveFormState(); });
+document.getElementById('inputsCard').addEventListener('input', () => { calc(); saveFormState(); });
+
+// Ссылка из QR-кода (?d=...) имеет приоритет над сохранённым в браузере состоянием
+const _sharedCity = applyShareStateFromUrl();
+if (_sharedCity !== null) { _savedCityName = _sharedCity; saveFormState(); }
+else { _savedCityName = loadFormState(); }
+loadCities();
+</script>
+
+<div id="helpModal" onclick="if(event.target===this) this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="margin:0;font-size:14px;font-weight:700;color:#fff;">Область применения калькулятора</h2>
+      <button onclick="document.getElementById('helpModal').style.display='none'" style="width:auto;margin:0;padding:6px 12px;background:var(--surface2);color:var(--text);border:1px solid var(--border);font-size:13px;">✕ Закрыть</button>
+    </div>
+    <div style="font-size:13px;line-height:1.65;color:var(--muted);">
+      <p style="margin:0 0 10px;"><b style="color:var(--text);">Что считается.</b> Ветровая нагрузка на плоский рекламный щит (билборд, вывеска на опорах) по п. 7.4.3 СП РК EN 1991-1-4: давление w = c<sub>f</sub>·q<sub>p</sub>(z<sub>e</sub>), равнодействующая F<sub>w</sub> = w·b·h, эксцентриситет e = ±0,25·b, крутящий момент T = F<sub>w</sub>·e и опрокидывающий момент у основания M = F<sub>w</sub>·z<sub>e</sub>.</p>
+      <p style="margin:0 0 10px;"><b style="color:var(--text);">Когда применимо.</b></p>
+      <ul style="margin:0 0 10px;padding-left:20px;">
+        <li>щит оторван от земли: z<sub>g</sub> &gt; h/4 (любое соотношение b/h);</li>
+        <li>щит ближе к земле: z<sub>g</sub> &lt; h/4, но b/h ≤ 1;</li>
+        <li>при z<sub>g</sub> &lt; h/4 и b/h &gt; 1 щит считается как свободно стоящая стена (п. 7.4.1, Табл. 7.9) — калькулятор в этом случае сообщает об ошибке.</li>
+      </ul>
+      <p style="margin:0 0 10px;"><b style="color:var(--text);">Принятые допущения.</b> c<sub>f</sub> = 1,80 (Формула 7.7); z<sub>e</sub> = z<sub>g</sub> + h/2, A<sub>ref</sub> = b·h (Рис. 7.21); конструкционный коэффициент c<sub>s</sub>c<sub>d</sub> = 1,0; e = ±0,25·b — рекомендуемое значение (Формула 7.8, Национальное приложение его не меняет). Скоростной напор q<sub>p</sub> — как в остальных ветровых калькуляторах PSD PRO (Формулы 4.4–4.9, тип местности, c<sub>0</sub>).</p>
+      <p style="margin:0 0 10px;"><b style="color:var(--text);">Не учитывается.</b></p>
+      <ul style="margin:0 0 10px;padding-left:20px;">
+        <li>ветер на опоры (стойки) щита и их фундамент — рассчитывается отдельно;</li>
+        <li>щиты, закреплённые на стене или кровле здания (там действует давление на поверхность, к которой щит примыкает), щиты с проёмами и сетки (п. 7.11);</li>
+        <li>проверка на дивергенцию и срывной флаттер — норма требует выполнить её отдельно (текст после Рис. 7.21);</li>
+        <li>динамическое усиление (c<sub>s</sub>c<sub>d</sub> &gt; 1) для высоких и гибких опор;</li>
+        <li>экранирование соседними щитами или зданиями.</li>
+      </ul>
+      <p style="margin:0;"><b style="color:var(--text);">Как применять в модели.</b> Давление w задают на плоскость щита (нагрузка по нормали). Равнодействующую F<sub>w</sub> прикладывают на высоте центра щита со смещением e от его оси — в обе стороны, чтобы получить наибольшее кручение опоры.</p>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="site-structure.js"></script>
+<script src="site-header.js"></script>
+<script src="site-footer.js"></script>
+</body>
+</html>

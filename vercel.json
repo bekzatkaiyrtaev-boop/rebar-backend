@@ -39,6 +39,22 @@
     {
       "source": "/api/calc-peremychka-arochnaya",
       "destination": "/api/calc?calc=peremychka-arochnaya"
+    },
+    {
+      "source": "/api/calc-sneg-krovlya",
+      "destination": "/api/calc?calc=sneg-krovlya"
+    },
+    {
+      "source": "/api/calc-veter-steny",
+      "destination": "/api/calc?calc=veter-steny"
+    },
+    {
+      "source": "/api/calc-veter-shchit",
+      "destination": "/api/calc?calc=veter-shchit"
+    },
+    {
+      "source": "/api/calc-veter-krovlya",
+      "destination": "/api/calc?calc=veter-krovlya"
     }
   ]
 }
