@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расчёт простенка из кирпичной кладки по Еврокоду — PSD PRO</title>
+<meta name="description" content="Несущая способность простенка или столба каменной кладки при центральном и внецентренном сжатии по СП РК EN 1996-1-1:2005/2011, §6.1.2 и Приложение G. Расчёт f_k по маркам ГОСТ 530-2012, коэффициенты Φi и Φm, собственный вес, эксцентриситеты, ползучесть.">
+<!-- Превью при отправке ссылки в мессенджер/соцсеть.
+     Только статикой: скраперы WhatsApp/Telegram не выполняют JS. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PSD PRO">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Расчёт простенка из кирпичной кладки по Еврокоду — PSD PRO">
+<meta property="og:description" content="Несущая способность простенка или столба каменной кладки при центральном и внецентренном сжатии по СП РК EN 1996-1-1:2005/2011, §6.1.2 и Приложение G. Расчёт f_k по маркам ГОСТ 530-2012, коэффициенты Φi и Φm, собственный вес, эксцентриситеты, ползучесть.">
+<meta property="og:url" content="https://www.psdpro.kz/prostenok-kladka.html">
+<meta property="og:image" content="https://www.psdpro.kz/icons/Shapka.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg:       #0f1117;
+  --surface:  #1a1d27;
+  --surface2: #22263a;
+  --border:   #2e3347;
+  --accent:   #2f7dfa;
+  --green:    #7dd3a8;
+  --warn:     #f4b942;
+  --red:      #ef4444;
+  --text:     #d6daf0;
+  --muted:    #6b7099;
+  --mono:     'JetBrains Mono','Courier New',monospace;
+  --sans:     'Inter','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;padding:24px 16px 48px;}
+.page-wrap{max-width:1100px;margin:0 auto;}
+
+.page-title{text-align:center;margin-bottom:6px;font-size:22px;font-weight:700;color:#fff;}
+.page-sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;}
+.page-sub .ref{font-family:var(--mono);color:var(--accent);}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;}
+.card-header{background:var(--surface2);padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.card-header .title{font-size:13px;font-weight:700;color:#fff;}
+.card-header .ref{font-family:var(--mono);font-size:10.5px;color:var(--accent);opacity:.85;}
+.card-body{padding:14px 16px;}
+
+.field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;margin-bottom:0;}
+.field-grid + .field-grid{margin-top:12px;}
+@media(max-width:860px){ .field-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:560px){ .field-grid{grid-template-columns:1fr;} }
+.field{min-width:0;}
+.field label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px;}
+.field input, .field select{
+  width:100%;background:transparent;border:1px solid transparent;border-radius:6px;
+  color:var(--green);font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:8px 10px;outline:none;transition:background .15s,border-color .15s;
+}
+.field input:hover, .field select:hover{background:var(--surface2);border-color:var(--border);}
+.field input:focus, .field select:focus{background:var(--surface2);border-color:var(--accent);}
+.field input.invalid, .field select.invalid{background:rgba(239,68,68,.08);border-color:var(--red);}
+.field.full{grid-column:1 / -1;}
+.field .hint{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
+.grid-caption{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--accent);opacity:.8;margin:16px 0 8px;}
+.grid-caption:first-child{margin-top:0;}
+/* строка с чекбоксом — «раскрыть» группу полей */
+.chk-row{display:flex;align-items:center;gap:9px;margin:16px 0 10px;cursor:pointer;user-select:none;font-size:12.5px;color:var(--text);}
+.chk-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex:none;}
+.chk-row:hover span{color:#fff;}
+/* поле, которое в текущих условиях не влияет на результат */
+.field-inactive{opacity:.45;}
+.field-inactive input,.field-inactive select{pointer-events:none;}
+/* вычисляемое поле — не вводится пользователем, см. п.14 конвенций */
+#selfWOut{color:var(--accent);cursor:default;}
+
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.mode-tab{
+  flex:1 1 auto;min-width:160px;padding:10px 14px;border-radius:6px;cursor:pointer;
+  background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  font-family:var(--sans);font-size:12.5px;font-weight:600;text-align:center;transition:all .15s;
+}
+.mode-tab:hover{border-color:var(--accent);color:var(--text);}
+.mode-tab.active{border-color:var(--accent);color:#fff;background:rgba(47,125,250,.14);}
+
+.result-box{margin-top:16px;padding:20px;border-radius:8px;text-align:center;border:1px solid var(--border);background:var(--surface2);}
+.result-box .verdict{font-size:20px;font-weight:800;letter-spacing:.4px;margin-bottom:8px;}
+.result-box.pass{border-color:var(--green);}
+.result-box.pass .verdict{color:var(--green);}
+.result-box.fail{border-color:var(--red);}
+.result-box.fail .verdict{color:var(--red);}
+.result-box .detail{font-family:var(--mono);font-size:13px;color:var(--text);}
+.result-box .detail b{color:#fff;}
+
+.check-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--border);border-radius:6px;margin-top:8px;background:var(--surface2);flex-wrap:wrap;}
+.check-row .cname{font-size:12px;color:var(--muted);}
+.check-row .cval{font-family:var(--mono);font-size:12.5px;color:var(--text);}
+.check-row .badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.4px;}
+.badge.ok{background:rgba(125,211,168,.14);color:var(--green);border:1px solid rgba(125,211,168,.4);}
+.badge.no{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.4);}
+
+table.datatable{width:100%;border-collapse:collapse;font-size:12px;}
+table.datatable th{background:var(--surface2);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:8px;border:1px solid var(--border);text-align:center;}
+table.datatable td{padding:7px 8px;border:1px solid var(--border);text-align:center;color:var(--text);font-family:var(--mono);}
+table.datatable td.label{text-align:left;color:var(--muted);font-family:var(--sans);}
+
+.text-block{padding:16px;font-size:13px;line-height:1.8;color:var(--text);}
+.text-block p{margin-bottom:10px;}
+.text-block p:last-child{margin-bottom:0;}
+.text-block b{color:#fff;}
+.text-block a{color:var(--accent);}
+
+.warn-note{margin-top:10px;padding:10px 12px;border-radius:6px;background:rgba(244,185,66,.08);border:1px solid rgba(244,185,66,.35);color:var(--warn);font-size:12px;line-height:1.6;}
+.err-note{margin-top:10px;padding:10px 12px;border-radius:6px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);color:var(--red);font-size:12px;line-height:1.6;}
+.info-note{margin-top:10px;padding:10px 12px;border-radius:6px;background:rgba(47,125,250,.08);border:1px solid rgba(47,125,250,.35);color:var(--text);font-size:12px;line-height:1.6;}
+
+details{margin-top:2px;}
+summary.card-header{cursor:pointer;list-style:none;user-select:none;}
+summary.card-header::-webkit-details-marker{display:none;}
+.details-arrow{display:inline-block;margin-right:8px;font-size:10px;color:var(--accent);transition:transform .15s ease;}
+details[open] > summary.card-header .details-arrow{transform:rotate(90deg);}
+
+.steps{padding:16px;font-size:13px;line-height:2.1;color:var(--text);}
+.steps p{margin:10px 0 2px;}
+.steps p:first-child{margin-top:0;}
+.steps b{color:#fff;}
+.steps .katex{color:var(--text);font-size:1.02em;}
+.steps .katex-display{margin:2px 0 10px;}
+
+.scheme-wrap{padding:18px 16px;text-align:center;}
+.scheme-wrap svg{max-width:620px;width:100%;height:auto;}
+
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.btn{padding:10px 18px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s;}
+.btn:hover{border-color:var(--accent);color:#fff;}
+
+#printReport{display:none;}
+@media print{
+  body{background:#fff;color:#000;padding:0;font-size:11pt;}
+  .page-wrap, #site-header, #site-footer{display:none !important;}
+  #printReport{display:block !important;color:#000;}
+  #printReport h1{font-size:15pt;margin-bottom:4pt;}
+  #printReport h2{font-size:12pt;margin:10pt 0 4pt;border-bottom:1px solid #999;}
+  #printReport table{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:8pt;}
+  #printReport th,#printReport td{border:1px solid #999;padding:3pt 5pt;text-align:left;}
+  .print-section{page-break-inside:avoid;}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="site-footer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Расчёт простенка из кирпичной кладки по Еврокоду — PSD PRO",
+      "url": "https://www.psdpro.kz/prostenok-kladka.html",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Любой браузер",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KZT"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PSD PRO",
+        "url": "https://www.psdpro.kz/"
+      },
+      "description": "Несущая способность простенка или столба каменной кладки при центральном и внецентренном сжатии по СП РК EN 1996-1-1:2005/2011, §6.1.2 и Приложение G. Расчёт f_k по маркам ГОСТ 530-2012, коэффициенты Φi и Φm, собственный вес, эксцентриситеты, ползучесть."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://www.psdpro.kz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Расчёты",
+          "item": "https://www.psdpro.kz/raschety.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Расчёт простенка из кирпичной кладки по Еврокоду — PSD PRO"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="page-wrap">
+
+<div id="site-header"></div>
+
+<div class="page-title">Расчёт простенка из кирпичной кладки</div>
+<div class="page-sub">Центральное и внецентренное сжатие · <span class="ref">СП РК EN 1996-1-1:2005/2011, §6.1.2 и Приложение G</span></div>
+
+<!-- ══════ Расчётная схема ══════ -->
+<div class="card">
+  <details>
+  <summary class="card-header"><span class="title"><span class="details-arrow">▶</span>Расчётная схема</span></summary>
+  <div class="scheme-wrap">
+    <svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+        </marker>
+        <marker id="arL" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"></path>
+        </marker>
+      </defs>
+
+      <!-- стена с проёмами -->
+      <rect x="20" y="40" width="330" height="200" fill="none" stroke="var(--border)" stroke-width="1.5"></rect>
+      <rect x="40" y="65" width="95" height="150" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"></rect>
+      <text x="87" y="145" text-anchor="middle" fill="var(--muted)" font-size="10.5">проём</text>
+      <rect x="235" y="65" width="95" height="150" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"></rect>
+      <text x="282" y="145" text-anchor="middle" fill="var(--muted)" font-size="10.5">проём</text>
+
+      <!-- простенок -->
+      <rect x="150" y="40" width="70" height="200" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.8"></rect>
+      <g stroke="var(--border)" stroke-width="0.9">
+        <line x1="150" y1="60" x2="220" y2="60"></line><line x1="150" y1="80" x2="220" y2="80"></line>
+        <line x1="150" y1="100" x2="220" y2="100"></line><line x1="150" y1="120" x2="220" y2="120"></line>
+        <line x1="150" y1="140" x2="220" y2="140"></line><line x1="150" y1="160" x2="220" y2="160"></line>
+        <line x1="150" y1="180" x2="220" y2="180"></line><line x1="150" y1="200" x2="220" y2="200"></line>
+        <line x1="150" y1="220" x2="220" y2="220"></line>
+        <line x1="185" y1="40" x2="185" y2="60"></line><line x1="167" y1="60" x2="167" y2="80"></line>
+        <line x1="203" y1="60" x2="203" y2="80"></line><line x1="185" y1="80" x2="185" y2="100"></line>
+      </g>
+
+      <!-- размер l -->
+      <line x1="150" y1="28" x2="220" y2="28" stroke="var(--accent)" stroke-width="1.1" marker-start="url(#ar)" marker-end="url(#ar)"></line>
+      <text x="185" y="23" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-family="var(--mono)">l</text>
+      <!-- размер h -->
+      <line x1="362" y1="40" x2="362" y2="240" stroke="var(--accent)" stroke-width="1.1" marker-start="url(#ar)" marker-end="url(#ar)"></line>
+      <text x="374" y="144" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-family="var(--mono)" transform="rotate(90 374 144)">h</text>
+
+      <!-- сечение с эксцентриситетом -->
+      <g transform="translate(430,40)">
+        <text x="55" y="-14" text-anchor="middle" fill="var(--muted)" font-size="10.5">сечение · эксцентриситет</text>
+        <rect x="20" y="0" width="70" height="200" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.5"></rect>
+        <!-- ось -->
+        <line x1="55" y1="-4" x2="55" y2="212" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="4 4"></line>
+        <!-- линия действия силы, смещена -->
+        <line x1="72" y1="-4" x2="72" y2="212" stroke="var(--warn)" stroke-width="1.1" stroke-dasharray="3 3"></line>
+        <!-- сила N -->
+        <line x1="72" y1="-34" x2="72" y2="-6" stroke="var(--warn)" stroke-width="2" marker-end="url(#arL)"></line>
+        <text x="86" y="-24" fill="var(--warn)" font-size="11.5" font-family="var(--mono)">N</text>
+        <!-- эксцентриситет -->
+        <line x1="55" y1="216" x2="72" y2="216" stroke="var(--warn)" stroke-width="1.1" marker-start="url(#ar)" marker-end="url(#ar)"></line>
+        <text x="63" y="232" text-anchor="middle" fill="var(--warn)" font-size="11" font-family="var(--mono)">e</text>
+        <!-- толщина t -->
+        <line x1="20" y1="248" x2="90" y2="248" stroke="var(--accent)" stroke-width="1.1" marker-start="url(#ar)" marker-end="url(#ar)"></line>
+        <text x="55" y="262" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-family="var(--mono)">t</text>
+        <!-- точки проверки -->
+        <circle cx="55" cy="6" r="3.2" fill="var(--accent)"></circle>
+        <text x="100" y="10" fill="var(--muted)" font-size="10">Φi — верх</text>
+        <circle cx="55" cy="100" r="3.2" fill="var(--accent)"></circle>
+        <text x="100" y="104" fill="var(--muted)" font-size="10">Φm — середина</text>
+        <circle cx="55" cy="194" r="3.2" fill="var(--accent)"></circle>
+        <text x="100" y="198" fill="var(--muted)" font-size="10">Φi — низ</text>
+      </g>
+    </svg>
+  </div>
+  </details>
+</div>
+
+<!-- ══════ Геометрия ══════ -->
+<div class="card" id="geomCard">
+  <div class="card-header">
+    <span class="title">Геометрия и условия закрепления</span>
+    <span class="ref">§5.5.1</span>
+  </div>
+  <div class="card-body">
+    <div class="field-grid">
+      <div class="field">
+        <label>Толщина простенка t, мм</label>
+        <input type="number" id="inT" value="380" min="1" step="10">
+      </div>
+      <div class="field">
+        <label>Длина простенка l, мм</label>
+        <input type="number" id="inL" value="640" min="1" step="10">
+      </div>
+      <div class="field">
+        <label>Высота в свету h, мм</label>
+        <input type="number" id="inH" value="3000" min="1" step="10">
+        <div class="hint">Высота этажа в свету между перекрытиями</div>
+      </div>
+      <div class="field">
+        <label>Тип перекрытия сверху и снизу</label>
+        <select id="inFloor">
+          <option value="rc">Железобетонные плиты</option>
+          <option value="timber">Деревянное перекрытие</option>
+        </select>
+        <div class="hint">Опирание с двух сторон, либо с одной при длине опоры ≥ ⅔t (для дерева — ещё и ≥ 85 мм)</div>
+      </div>
+      <div class="field" id="rho2Field">
+        <label>Коэффициент ρ₂ для ж/б перекрытий</label>
+        <select id="inRho2">
+          <option value="0.75">ρ₂ = 0,75 — защемление учитывается</option>
+          <option value="1.0">ρ₂ = 1,0 — защемление не учитывается</option>
+        </select>
+        <div class="hint" id="rho2Hint"></div>
+      </div>
+      <div class="field">
+        <label>Боковое закрепление простенка</label>
+        <select id="inLateral">
+          <option value="none">Нет — только верх и низ</option>
+          <option value="one">По одному вертикальному краю (ρ₃)</option>
+          <option value="two">По двум вертикальным краям (ρ₄)</option>
+        </select>
+      </div>
+    </div>
+    <div id="geomNote"></div>
+  </div>
+</div>
+
+<!-- ══════ Материал ══════ -->
+<div class="card" id="matCard">
+  <div class="card-header">
+    <span class="title">Материал кладки</span>
+    <span class="ref">§3.6.1 · табл. НП.2.4 · табл. 7.14 НТП РК 06.1-2011</span>
+  </div>
+  <div class="card-body">
+    <div class="mode-tabs">
+      <div class="mode-tab active" id="tabGost"  onclick="setMatMode('gost')">По маркам ГОСТ 530-2012</div>
+      <div class="mode-tab"        id="tabDirect" onclick="setMatMode('direct')">Задать f<sub>k</sub> напрямую</div>
+    </div>
+
+    <div id="matGost">
+      <div class="grid-caption">Кладочный элемент</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Тип элемента и группа</label>
+          <select id="inMasonry"></select>
+          <div class="hint" id="groupHint"></div>
+        </div>
+        <div class="field">
+          <label>Формат — ГОСТ 530-2012</label>
+          <select id="inFormat"></select>
+          <div class="hint" id="deltaHint"></div>
+        </div>
+        <div class="field">
+          <label>Марка по прочности</label>
+          <select id="inBrick"></select>
+          <div class="hint" id="fbHint"></div>
+        </div>
+        <div class="field" id="customSizeField" style="display:none;">
+          <label>Свои размеры: наим. гориз. × высота, мм</label>
+          <div style="display:flex;gap:8px;">
+            <input type="number" id="inBw" value="120" min="1" step="5" style="flex:1;">
+            <input type="number" id="inBh" value="65" min="1" step="5" style="flex:1;">
+          </div>
+          <div class="hint">Длина изделия на δ не влияет — только эти два размера</div>
+        </div>
+      </div>
+
+      <div class="grid-caption">Кладочный раствор</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Тип раствора</label>
+          <select id="inMortarType">
+            <option value="gp">Общего назначения</option>
+            <option value="thin">Тонкослойный (0,5–3 мм)</option>
+            <option value="lw1">Лёгкий, ρ<sub>d</sub> 600…800 кг/м³</option>
+            <option value="lw2">Лёгкий, ρ<sub>d</sub> 800…1300 кг/м³</option>
+          </select>
+          <div class="hint" id="mortarTypeHint"></div>
+        </div>
+        <div class="field" id="mortarField">
+          <label>Марка раствора</label>
+          <select id="inMortar"></select>
+        </div>
+      </div>
+    </div>
+
+    <div id="matDirect" style="display:none;">
+      <div class="field-grid">
+        <div class="field">
+          <label>f<sub>k</sub>, МПа — характеристическое сопротивление кладки сжатию</label>
+          <input type="number" id="inFk" value="2.85" min="0.01" step="0.01">
+          <div class="hint">Из протокола испытаний кладки или из отдельного расчёта</div>
+        </div>
+        <div class="field">
+          <label>K<sub>E</sub> — для модуля упругости E = K<sub>E</sub>·f<sub>k</sub></label>
+          <input type="number" id="inKE" value="1000" min="1" step="50">
+          <div class="hint">Табл. НП.2.9: керамика и бетон гр.1 — 1000, силикат — 850…1000, ячеистый бетон — 850</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-caption">Метод расчёта f<sub>k</sub> и качество работ</div>
+    <div class="field-grid">
+      <div class="field" id="fkMethodField">
+        <label>Метод определения f<sub>k</sub> — §3.6.1.2(1)</label>
+        <select id="inFkMethod">
+          <option value="np">Метод (i) — ф. (3.1), константы НП.2.4</option>
+          <option value="en">Метод (ii) — ф. (3.2)/(3.3), K по табл. 3.3</option>
+        </select>
+        <div class="hint">Норма допускает оба. Результат второго показан ниже для сравнения.</div>
+      </div>
+      <div class="field">
+        <label>Категория кладочных элементов</label>
+        <select id="inCat">
+          <option value="I">Категория I</option>
+          <option value="II">Категория II</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Класс контроля производства работ</label>
+        <select id="inCtrl">
+          <option value="1">Класс I — обученный персонал, надзор, контроль растворов</option>
+          <option value="2">Класс II — контроль класса I не выполнен</option>
+        </select>
+        <div class="hint" id="gammaHint"></div>
+      </div>
+    </div>
+    <div id="matNote"></div>
+  </div>
+</div>
+
+<!-- ══════ Справка: группы элементов ══════ -->
+<div class="card">
+  <details>
+    <summary class="card-header">
+      <span class="title"><span class="details-arrow">▶</span>Как определить группу кладочного элемента</span>
+      <span class="ref">табл. 3.1</span>
+    </summary>
+    <div class="text-block">
+      <p><b>Коротко.</b> Группа — это классификация элемента <b>по пустотности</b>, а не по прочности
+      или материалу. Она определяет коэффициент K в формуле для f<sub>k</sub> и предельную деформацию
+      кладки, поэтому влияет на результат напрямую.</p>
+      <p>
+        <b>Группа 1</b> — полнотелые и малопустотные: общий объём пустот <b>≤ 25 %</b>.<br>
+        <b>Группы 2 и 3</b> — с <b>вертикальными</b> пустотами, отличаются их объёмом и толщиной стенок.<br>
+        <b>Группа 4</b> — с <b>горизонтальными</b> пустотами (у нас это керамический камень <b>КРГ</b>).
+      </p>
+      <p><b>Практически по ГОСТ 530-2012:</b> полнотелый кирпич — почти всегда группа 1;
+      пустотелый с вертикальными пустотами — группа 2 или 3, смотреть фактическую пустотность
+      в паспорте или маркировке изделия; КРГ — группа 4. Если пустотность неизвестна, запрашивайте
+      её у производителя: принять группу 1 «по умолчанию» для пустотелого кирпича нельзя, это
+      завысит несущую способность.</p>
+    </div>
+    <div style="overflow-x:auto;padding:0 16px 16px;">
+      <table class="datatable">
+        <thead>
+          <tr>
+            <th rowspan="2">Критерий</th><th rowspan="2">Материал</th>
+            <th rowspan="2">Группа 1</th>
+            <th colspan="2">Вертикальные пустоты</th>
+            <th>Гориз. пустоты</th>
+          </tr>
+          <tr><th>Группа 2</th><th>Группа 3</th><th>Группа 4</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="label" rowspan="3">Общий объём пустот,<br>% к объёму элемента</td>
+              <td class="label">Кирпич</td><td rowspan="3">≤ 25</td><td>&gt;25; ≤55</td><td>≥25; ≤70</td><td>&gt;25; ≤70</td></tr>
+          <tr><td class="label">Силикатный</td><td>&gt;25; ≤55</td><td>—</td><td>—</td></tr>
+          <tr><td class="label">Бетонный</td><td>&gt;25; ≤60</td><td>&gt;25; ≤70</td><td>&gt;25; ≤50</td></tr>
+
+          <tr><td class="label" rowspan="3">Объём отдельной пустоты,<br>% к объёму элемента</td>
+              <td class="label">Кирпич</td><td rowspan="3">≤ 12,5</td><td>≤2 (выемки до 12,5)</td><td>≤2 (выемки до 12,5)</td><td>≤30</td></tr>
+          <tr><td class="label">Силикатный</td><td>≤15 (выемки до 30)</td><td>—</td><td>—</td></tr>
+          <tr><td class="label">Бетонный</td><td>≤30 (выемки до 30)</td><td>≤30 (выемки до 30)</td><td>≤25</td></tr>
+
+          <tr><td class="label" rowspan="3">Толщина стенок, мм<br>внутренняя / внешняя</td>
+              <td class="label">Кирпич</td><td rowspan="3">не норм.</td><td>≥5 / ≥8</td><td>≥3 / ≥6</td><td>≥5 / ≥6</td></tr>
+          <tr><td class="label">Силикатный</td><td>≥5 / ≥10</td><td>—</td><td>—</td></tr>
+          <tr><td class="label">Бетонный</td><td>≥15 / ≥18</td><td>≥15 / ≥15</td><td>≥20 / ≥20</td></tr>
+
+          <tr><td class="label" rowspan="3">Суммарная толщина стенок,<br>% к ширине элемента</td>
+              <td class="label">Кирпич</td><td rowspan="3">не норм.</td><td>≥16</td><td>≥12</td><td>≥12</td></tr>
+          <tr><td class="label">Силикатный</td><td>≥20</td><td>—</td><td>—</td></tr>
+          <tr><td class="label">Бетонный</td><td>≥18</td><td>≥15</td><td>≥45</td></tr>
+        </tbody>
+      </table>
+      <div class="hint" style="margin-top:10px;">
+        «—» — сочетание нормой не предусмотрено. Суммарная толщина стенок измеряется горизонтально
+        и суммируется в основном направлении. Для скошенных, овальных и круглых пустот принимается
+        среднее значение толщины стенок.
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- ══════ Нагрузки ══════ -->
+<div class="card" id="loadCard">
+  <div class="card-header">
+    <span class="title">Нагрузки</span>
+    <span class="ref">§6.1.2.2</span>
+  </div>
+  <div class="card-body">
+    <div class="mode-tabs">
+      <div class="mode-tab active" id="tabCentral" onclick="setLoadMode('central')">Центральное сжатие</div>
+      <div class="mode-tab"        id="tabEcc"     onclick="setLoadMode('ecc')">Внецентренное сжатие</div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label>N<sub>Ed</sub> — расчётная вертикальная нагрузка, тс</label>
+        <input type="number" id="inN" value="15" min="0" step="0.1">
+        <div class="hint">От перекрытий и вышележащих этажей, уже с частными коэффициентами
+          по нагрузке (γ<sub>F</sub>). <span id="nKnHint"></span></div>
+      </div>
+      <div class="field" id="phiInfField">
+        <label>φ<sub>∞</sub> — предельный коэффициент ползучести</label>
+        <input type="number" id="inPhiInf" value="1.5" min="0" step="0.1">
+        <div class="hint" id="creepHint"></div>
+      </div>
+    </div>
+
+    <!-- Собственный вес простенка -->
+    <label class="chk-row">
+      <input type="checkbox" id="inSelfW" checked>
+      <span>Учитывать собственный вес простенка</span>
+    </label>
+    <div class="field-grid" id="selfWFields">
+      <div class="field">
+        <label>Объёмный вес кладки, Т/м³</label>
+        <input type="number" id="inRhoMas" value="1.8" min="0" step="0.1">
+        <div class="hint">Кирпичная кладка — 1,8; силикатная — 1,9; ячеистый бетон — 0,6…0,9</div>
+      </div>
+      <div class="field">
+        <label>γ<sub>G</sub> — частный коэффициент</label>
+        <input type="number" id="inGammaG" value="1.35" min="0" step="0.05">
+        <div class="hint">Постоянная нагрузка, неблагоприятное действие — EN 1990, табл. А1.2(B)</div>
+      </div>
+      <div class="field">
+        <label>Добавка к N<sub>Ed</sub>, тс</label>
+        <input type="text" id="selfWOut" readonly>
+        <div class="hint">t · l · h · ρ · γ<sub>G</sub> — вес всего простенка, в запас по нижнему сечению</div>
+      </div>
+    </div>
+
+    <!-- Моменты и горизонтальные нагрузки — только при внецентренном сжатии -->
+    <div id="eccBlock">
+      <div class="grid-caption">Моменты и горизонтальные нагрузки</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>M<sub>id</sub> — момент по верху/низу, тс·м</label>
+          <input type="number" id="inMi" value="0.3" min="0" step="0.01">
+          <div class="hint">От эксцентриситета опирания перекрытия (рис. 6.1)</div>
+        </div>
+        <div class="field">
+          <label>M<sub>md</sub> — момент в середине высоты, тс·м</label>
+          <input type="number" id="inMm" value="0.15" min="0" step="0.01">
+        </div>
+      </div>
+      <label class="chk-row">
+        <input type="checkbox" id="inHorizOn">
+        <span>На простенок действует горизонтальная нагрузка (ветер, давление грунта)</span>
+      </label>
+      <div class="field-grid" id="horizFields">
+        <div class="field">
+          <label>e<sub>he</sub> — эксцентриситет по верху/низу, мм</label>
+          <input type="number" id="inEhe" value="0" min="0" step="1">
+        </div>
+        <div class="field">
+          <label>e<sub>hm</sub> — то же в середине высоты, мм</label>
+          <input type="number" id="inEhm" value="0" min="0" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div id="centralNote"></div>
+  </div>
+</div>
+
+<!-- ══════ Результат ══════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="title">Несущая способность</span>
+    <span class="ref">ф. (6.1), (6.2)</span>
+  </div>
+  <div class="card-body">
+    <div id="errNote"></div>
+    <div class="result-box" id="resBox">
+      <div class="verdict" id="verdict">—</div>
+      <div class="detail" id="detail">Заполните параметры</div>
+    </div>
+    <div id="checks"></div>
+    <div id="warnNote"></div>
+    <div class="btn-row">
+      <button class="btn" onclick="doPrint()">Печатная записка</button>
+    </div>
+  </div>
+  <details id="stepsDetails">
+    <summary class="card-header"><span class="title"><span class="details-arrow">▶</span>Промежуточные шаги</span></summary>
+    <div class="steps" id="steps"></div>
+  </details>
+</div>
+
+<!-- ══════ Армирование ══════ -->
+<div class="card">
+  <details id="reinfDetails">
+    <summary class="card-header">
+      <span class="title"><span class="details-arrow">▶</span>Армированная кладка</span>
+      <span class="ref" id="reinfRef">§6.6</span>
+    </summary>
+    <div class="card-body" style="padding-top:0;">
+      <div id="reinfInfo"></div>
+    </div>
+  </details>
+</div>
+
+<!-- ══════ Пояснения ══════ -->
+<div class="card">
+  <details>
+  <summary class="card-header"><span class="title"><span class="details-arrow">▶</span>Пояснения и допущения</span></summary>
+  <div class="text-block">
+    <p><b>Что считается.</b> Несущая способность простенка при <b>внецентренном сжатии</b> по §6.1.2:
+    N<sub>Rd</sub> = Φ·t·l·f<sub>d</sub>. Коэффициент Φ берётся наименьшим из Φ<sub>i</sub> (верх и низ сечения,
+    ф. 6.4) и Φ<sub>m</sub> (середина высоты, Приложение G). Эксцентриситет входит в метод по определению —
+    даже при центральном приложении нагрузки норма требует минимум e ≥ 0,05t и случайный эксцентриситет
+    e<sub>init</sub> = h<sub>ef</sub>/450.</p>
+    <p><b>Прочность кладки.</b> Цепочка: марка по ГОСТ 530-2012 → средний предел прочности f →
+    приведённая (нормализованная) прочность f<sub>b</sub> = δ·f (коэффициент формы δ по табл. 7.14
+    НТП РК 06.1-2011, интерполяция по размерам элемента) → f<sub>k</sub> = K·f<sub>b</sub><sup>α</sup>·f<sub>m</sub><sup>β</sup>
+    → f<sub>d</sub> = f<sub>k</sub>/γ<sub>M</sub>.</p>
+    <p><b>Внимание к K, α, β.</b> В основном тексте норм формула (3.2) записана с фиксированными
+    показателями 0,7 и 0,3, но <b>Национальное приложение (табл. НП.2.4) предписывает свои значения
+    K, α и β для каждого типа элемента</b> — и они отличаются. Расчёт ведётся по НП.</p>
+    <p><b>Ползучесть.</b> При гибкости λ ≤ λ<sub>c</sub> = 15 (НП.2.14) эксцентриситет от ползучести
+    e<sub>k</sub> принимается равным нулю. Норма задаёт φ<sub>∞</sub> диапазоном (табл. НП.2.11), а не
+    одним значением — по умолчанию подставлена верхняя, консервативная граница.</p>
+    <p style="color:var(--warn);"><b>Не входит в объём расчёта:</b> местное смятие под опорой перемычки
+    (§6.1.3 — будет отдельным калькулятором), срез и сдвиг (§6.2), тавровые и сложные сечения,
+    многослойные стены, сейсмика. Итоговое проектное решение должен проверить конструктор.</p>
+  </div>
+  </details>
+</div>
+
+</div>
+
+<div id="printReport"></div>
+<div id="site-footer"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   СП РК EN 1996-1-1:2005/2011 — нормативные данные
+   Все таблицы сверены с текстом норм; источники указаны построчно.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* §3.6.1.2(1) даёт ДВА метода определения fk, и они дают разные числа:
+     метод (i)  — ф. (3.1) fk = K·fb^α·fm^β, константы K, α, β из табл. НП.2.4
+                  (национальные, выведены из базы испытаний РК);
+     метод (ii) — ф. (3.2) fk = K·fb^0,7·fm^0,3 для раствора общего назначения,
+                  ф. (3.3) fk = K·fb^0,85 и ф. (3.4) fk = K·fb^0,7 для тонкого слоя,
+                  K — по табл. 3.3 базового Еврокода.
+   Примеры в НТП РК 06.1-2011 считают по методу (ii), но это Пособие 2011 г.,
+   написанное ДО Национального приложения (см. примечание к п. 3.9 примера 1.1).
+   Выбор метода оставлен пользователю; на экран выводятся оба значения.
+
+   np   — константы метода (i), null если материал в НП.2.4 не нормирован;
+   en   — K по табл. 3.3: gp = раствор общего назначения, thin = тонкий слой,
+          lw1/lw2 = лёгкий раствор с сухой плотностью 600…800 и 800…1300 кг/м³,
+          thinF = номер формулы для тонкого слоя ('3.3' → fb^0,85, '3.4' → fb^0,7);
+          null = сочетание нормой не предусмотрено;
+   KE   — табл. НП.2.9, модуль упругости E = KE·fk (null → зависит от раствора);
+   creep— диапазон φ∞ по табл. НП.2.11. */
+const MASONRY = [
+  { id:'clay_g1', mat:'Кирпич и камень керамический', group:1,
+    label:'Полнотелый, либо вертикальные пустоты ≤ 25 %',
+    np:{K:0.40,a:0.65,b:0.30}, en:{gp:0.55,thin:0.75,thinF:'3.3',lw1:0.30,lw2:0.40}, KE:1000, creep:[0.5,1.5] },
+  { id:'clay_g2', mat:'Кирпич и камень керамический', group:2,
+    label:'Вертикальные пустоты 25–55 %, стенки ≥ 5 / 8 мм',
+    np:null, en:{gp:0.45,thin:0.70,thinF:'3.4',lw1:0.25,lw2:0.30}, KE:1000, creep:[0.5,1.5] },
+  { id:'clay_g3', mat:'Кирпич и камень керамический', group:3,
+    label:'Вертикальные пустоты до 70 %, стенки ≥ 3 / 6 мм',
+    np:null, en:{gp:0.35,thin:0.50,thinF:'3.4',lw1:0.20,lw2:0.25}, KE:1000, creep:[0.5,1.5] },
+  { id:'clay_g4', mat:'Кирпич и камень керамический', group:4,
+    label:'Горизонтальные пустоты — камень КРГ',
+    np:null, en:{gp:0.35,thin:0.35,thinF:'3.3',lw1:0.20,lw2:0.25}, KE:1000, creep:[0.5,1.5] },
+
+  { id:'sil_g1',  mat:'Кирпич и блок силикатный', group:1,
+    label:'Полнотелый, либо вертикальные пустоты ≤ 25 %',
+    np:{K:0.55,a:0.70,b:0.23}, en:{gp:0.55,thin:0.80,thinF:'3.3',lw1:null,lw2:null}, KE:null, creep:[1.0,2.0] },
+  { id:'sil_g2',  mat:'Кирпич и блок силикатный', group:2,
+    label:'Вертикальные пустоты 25–55 %, стенки ≥ 5 / 10 мм',
+    np:null, en:{gp:0.45,thin:0.65,thinF:'3.3',lw1:null,lw2:null}, KE:null, creep:[1.0,2.0] },
+
+  { id:'conc_g1', mat:'Блок бетонный', group:1,
+    label:'Полнотелый, либо вертикальные пустоты ≤ 25 %',
+    np:{K:0.55,a:0.70,b:0.25}, en:{gp:0.55,thin:0.80,thinF:'3.3',lw1:0.45,lw2:0.45}, KE:1000, creep:[1.0,2.0] },
+  { id:'conc_g2', mat:'Блок бетонный', group:2,
+    label:'Вертикальные пустоты 25–60 %, стенки ≥ 15 / 18 мм',
+    np:{K:0.45,a:0.65,b:0.17}, en:{gp:0.45,thin:0.65,thinF:'3.3',lw1:0.45,lw2:0.45}, KE:1000, creep:[1.0,2.0] },
+  { id:'conc_g3', mat:'Блок бетонный', group:3,
+    label:'Вертикальные пустоты до 70 %, стенки ≥ 15 / 15 мм',
+    np:null, en:{gp:0.40,thin:0.50,thinF:'3.3',lw1:null,lw2:null}, KE:1000, creep:[1.0,2.0] },
+  { id:'conc_g4', mat:'Блок бетонный', group:4,
+    label:'Горизонтальные пустоты, стенки ≥ 20 / 20 мм',
+    np:null, en:{gp:0.35,thin:null,thinF:'3.3',lw1:null,lw2:null}, KE:1000, creep:[1.0,2.0] },
+
+  { id:'aac_g1',  mat:'Блок из ячеистого бетона', group:1,
+    label:'Ячеистый бетон (поры не считаются пустотами)',
+    np:{K:0.55,a:0.70,b:0.25,thinK:0.70,thinA:0.70}, en:{gp:0.55,thin:0.80,thinF:'3.3',lw1:0.45,lw2:0.45},
+    KE:850, KEthin:700, creep:[0.5,1.5] }
+];
+
+/* Расчёт fk обоими методами. Возвращает {fk, formula, note} либо {err}. */
+function computeFk(mat, method, mortarType, fb, fm){
+  if (mortarType === 'thin'){
+    if (method === 'np'){
+      if (!mat.np || mat.np.thinK == null)
+        return { err:'Для этого материала таблица НП.2.4 не нормирует раствор на тонком слое — выберите метод (ii) или раствор общего назначения.' };
+      return { fk: mat.np.thinK * Math.pow(fb, mat.np.thinA),
+               formula:`f_k = ${fmt(mat.np.thinK,2)}\\cdot f_b^{${fmt(mat.np.thinA,2)}}`, ref:'табл. НП.2.4' };
+    }
+    const K = mat.en.thin;
+    if (K == null) return { err:'Такое сочетание элемента и раствора таблицей 3.3 не нормируется.' };
+    const p = (mat.en.thinF === '3.3') ? 0.85 : 0.70;
+    return { fk: K * Math.pow(fb, p),
+             formula:`f_k = K f_b^{${fmt(p,2)}} = ${fmt(K,2)}\\cdot ${fmt(fb,2)}^{${fmt(p,2)}}`,
+             ref:`ф. (${mat.en.thinF}), K по табл. 3.3` };
+  }
+  const light = (mortarType === 'lw1' || mortarType === 'lw2');
+  if (method === 'np'){
+    if (light) return { err:'Лёгкий раствор таблицей НП.2.4 не нормирован — выберите метод (ii).' };
+    if (!mat.np) return { err:'Этот материал в таблице НП.2.4 не нормирован — доступен только метод (ii).' };
+    const {K,a,b} = mat.np;
+    return { fk: K * Math.pow(fb,a) * Math.pow(fm,b),
+             formula:`f_k = K f_b^{\\alpha} f_m^{\\beta} = ${fmt(K,2)}\\cdot ${fmt(fb,2)}^{${fmt(a,2)}}\\cdot ${fmt(fm,1)}^{${fmt(b,2)}}`,
+             ref:'ф. (3.1), K, α, β по табл. НП.2.4' };
+  }
+  // Лёгкий раствор идёт по той же ф. (3.2), но со своим K — он зависит от сухой плотности
+  const K = light ? mat.en[mortarType] : mat.en.gp;
+  if (K == null) return { err:'Такое сочетание элемента и раствора таблицей 3.3 не нормируется.' };
+  return { fk: K * Math.pow(fb,0.7) * Math.pow(fm,0.3),
+           formula:`f_k = K f_b^{0{,}7} f_m^{0{,}3} = ${fmt(K,2)}\\cdot ${fmt(fb,2)}^{0{,}7}\\cdot ${fmt(fm,1)}^{0{,}3}`,
+           ref:`ф. (3.2), K по табл. 3.3${light?' (лёгкий раствор)':''}` };
+}
+
+/* Таблица НП.2.1 — частные коэффициенты γM.
+   [класс контроля I, класс контроля II] */
+const GAMMA_M = { 'I':[1.7,2.2], 'II':[2.0,2.5] };
+
+/* Марки по ГОСТ 530-2012 → средний предел прочности при сжатии, МПа.
+   Марка численно равна среднему пределу в кгс/см², т.е. М100 → 10,0 МПа. */
+const BRICK_GRADES = [
+  ['М300',30.0],['М250',25.0],['М200',20.0],['М175',17.5],['М150',15.0],
+  ['М125',12.5],['М100',10.0],['М75',7.5],['М50',5.0],['М35',3.5],['М25',2.5]
+];
+
+/* Марки раствора → прочность на сжатие fm, МПа */
+const MORTAR_GRADES = [
+  ['М200',20.0],['М150',15.0],['М100',10.0],['М75',7.5],
+  ['М50',5.0],['М25',2.5],['М10',1.0],['М4',0.4]
+];
+
+/* Таблица 7.14 НТП РК 06.1-2011 — коэффициент формы δ.
+   Строки — высота элемента, столбцы — ширина (наименьший горизонтальный размер).
+   Промежуточные значения — интерполяцией (примечание к таблице). */
+const DELTA_H = [40, 50, 65, 100, 150, 200, 250];
+const DELTA_W = [50, 100, 150, 200, 250];
+const DELTA = [
+  [0.80, 0.70, null, null, null],
+  [0.85, 0.75, 0.70, null, null],
+  [0.95, 0.85, 0.75, 0.70, 0.65],
+  [1.15, 1.00, 0.90, 0.80, 0.75],
+  [1.30, 1.20, 1.10, 1.00, 0.95],
+  [1.45, 1.35, 1.25, 1.15, 1.10],
+  [1.55, 1.45, 1.35, 1.25, 1.15]
+];
+
+/* Табл. 3.1 — группа определяется пустотностью элемента, не прочностью.
+   Подсказка под селектором; полная таблица — в раскрывающемся блоке на странице. */
+const GROUP_HINT = {
+  g1: 'Объём отдельной пустоты тоже должен быть ≤ 12,5 %. В маркировке по ГОСТ 530-2012 указано только «полнотелый/пустотелый» — процент пустотности берите из паспорта изделия.',
+  g2: 'Если стенки тоньше указанных — изделие относится к <b>группе 3</b>, а не 2. Диапазоны объёма пустот у групп 2 и 3 перекрываются, различает их именно толщина стенок.',
+  g3: 'От группы 2 отличается <b>не объёмом пустот</b> (диапазоны перекрываются), а допуском более тонких стенок. Если стенки толще — берите группу 2, она выгоднее.',
+  g4: 'Предельная деформация кладки ниже, чем у группы 1: ε<sub>mu</sub> = 0,002 против 0,0035 (§6.6.1).'
+};
+
+/* Форматы по ГОСТ 530-2012 (табл. 1 — кирпич, табл. 2 — камень).
+   Для δ значимы только ДВА размера: высота и наименьший горизонтальный.
+   Длина не влияет, поэтому форматы, совпадающие по этой паре, объединены.
+   value = "<наим. гориз.>x<высота>". */
+const FORMATS = [
+  { g:'Кирпич (КР)', items:[
+    ['0,5 НФ · 250×60×65',    60,  65],
+    ['0,7 НФ · 250×85×65',    85,  65],
+    ['0,8 НФ · 250×120×55',   120, 55],
+    ['1 НФ · 250×120×65',     120, 65],
+    ['1,3 НФ · 288×138×65',   138, 65],
+    ['1,4 НФ · 250×120×88',   120, 88],
+    ['1,8 НФ · 288×138×88',   138, 88]
+  ]},
+  { g:'Кирпич с горизонт. пустотами (КРГ)', items:[
+    ['1,4 НФ · 250×120×88',   120, 88],
+    ['1,8 НФ · 250×200×70',   200, 70]
+  ]},
+  { g:'Камень (КМ)', items:[
+    ['2,1 НФ · 250×120×140',  120, 140],
+    ['4,5 НФ · 250×250×140',  250, 140],
+    ['6,8 НФ · 380×250×140',  250, 140],
+    ['6,0 НФ · 250×250×188',  250, 188],
+    ['6,9 НФ · 510×120×219',  120, 219],
+    ['7,0 НФ · 250×250×219',  250, 219],
+    ['10,7 НФ · 380×250×219', 250, 219],
+    ['14,3 НФ · 510×250×219', 250, 219],
+    ['11,1 НФ · 260×380×219', 260, 219]
+  ]},
+  { g:'Камень шлифованный (h = 229)', items:[
+    ['7,2 НФ · 510×120×229',  120, 229],
+    ['11,2 НФ · 380×250×229', 250, 229],
+    ['15,0 НФ · 510×250×229', 250, 229]
+  ]},
+  { g:'Камень доборный (КМД)', items:[
+    ['3,6 НФ · 129×250×219',  129, 219],
+    ['5,2 НФ · 188×250×219',  188, 219]
+  ]}
+];
+
+const LAMBDA_C   = 15;   // НП.2.14 — ниже ползучесть не учитывается
+const LAMBDA_MAX = 27;   // §5.5.1.4(2)
+const LAMBDA_REINF_LIMIT = 12; // §6.6.2(7)
+
+// Нагрузки пользователь вводит в тс/тс·м, вся математика нормы — в кН/кН·м
+const TS = 9.80665;                  // 1 тс = 9,80665 кН
+const toTs = kN => kN / TS;
+
+/* ═══════════════════════════════════════════════════════════════
+   Утилиты
+   ═══════════════════════════════════════════════════════════════ */
+function lerp(x, x0, x1, y0, y1){ return x1 === x0 ? y0 : y0 + (y1-y0)*(x-x0)/(x1-x0); }
+
+function clampIdx(v, arr){
+  if (v <= arr[0]) return {i:0, j:0, f:0};
+  if (v >= arr[arr.length-1]) return {i:arr.length-1, j:arr.length-1, f:0};
+  for (let i=0;i<arr.length-1;i++){
+    if (v >= arr[i] && v <= arr[i+1]) return {i:i, j:i+1, f:(v-arr[i])/(arr[i+1]-arr[i])};
+  }
+  return {i:arr.length-1, j:arr.length-1, f:0};
+}
+
+/* Билинейная интерполяция δ по табл. 7.14 с обходом пустых клеток:
+   если клетка не нормируется (null), берём ближайшую заполненную в строке. */
+function cellDelta(ri, ci){
+  const row = DELTA[ri];
+  if (row[ci] != null) return row[ci];
+  for (let k=ci-1;k>=0;k--) if (row[k]!=null) return row[k];
+  for (let k=ci+1;k<row.length;k++) if (row[k]!=null) return row[k];
+  return null;
+}
+
+function getDelta(h, w){
+  const H = clampIdx(h, DELTA_H), W = clampIdx(w, DELTA_W);
+  const v00 = cellDelta(H.i, W.i), v01 = cellDelta(H.i, W.j);
+  const v10 = cellDelta(H.j, W.i), v11 = cellDelta(H.j, W.j);
+  const top = v00 + (v01-v00)*W.f;
+  const bot = v10 + (v11-v10)*W.f;
+  return top + (bot-top)*H.f;
+}
+
+function markInvalid(id, bad){
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('invalid', !!bad);
+}
+
+function readNum(id, label, errors, opts){
+  opts = opts || {};
+  const min = opts.min !== undefined ? opts.min : 0;
+  const minIncl = opts.minIncl !== undefined ? opts.minIncl : false;
+  const el = document.getElementById(id);
+  const raw = el.value;
+  if (raw === '' || raw == null){ errors.push(`«${label}» — не заполнено`); markInvalid(id,true); return null; }
+  const v = parseFloat(raw);
+  if (isNaN(v)){ errors.push(`«${label}» — введите число`); markInvalid(id,true); return null; }
+  if (minIncl ? (v < min) : (v <= min)){
+    errors.push(`«${label}» должно быть ${minIncl?'не менее':'больше'} ${min}`); markInvalid(id,true); return null;
+  }
+  if (opts.max !== undefined && v > opts.max){
+    errors.push(`«${label}» не должно превышать ${opts.max}`); markInvalid(id,true); return null;
+  }
+  markInvalid(id,false);
+  return v;
+}
+
+function renderMath(el){
+  if (window.renderMathInElement){
+    renderMathInElement(el, {
+      delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+      throwOnError:false
+    });
+  }
+}
+
+function fmt(v, n){ return (Math.round(v*Math.pow(10,n))/Math.pow(10,n)).toFixed(n).replace('.', ','); }
+
+/* ═══════════════════════════════════════════════════════════════
+   Заполнение селектов
+   ═══════════════════════════════════════════════════════════════ */
+function populate(){
+  // Группируем по материалу: инженер выбирает описание изделия, номер группы — справочно
+  const byMat = [];
+  MASONRY.forEach(m => {
+    let g = byMat.find(x => x.mat === m.mat);
+    if (!g){ g = { mat:m.mat, items:[] }; byMat.push(g); }
+    g.items.push(m);
+  });
+  document.getElementById('inMasonry').innerHTML = byMat.map(g =>
+    `<optgroup label="${g.mat}">` +
+    g.items.map(m => `<option value="${m.id}">${m.label} · группа ${m.group}</option>`).join('') +
+    `</optgroup>`
+  ).join('');
+  document.getElementById('inBrick').innerHTML =
+    BRICK_GRADES.map(([g,v]) => `<option value="${v}">${g} — ${fmt(v,1)} МПа</option>`).join('');
+  document.getElementById('inMortar').innerHTML =
+    MORTAR_GRADES.map(([g,v]) => `<option value="${v}">${g} — ${fmt(v,1)} МПа</option>`).join('');
+  document.getElementById('inBrick').value = '10';
+  document.getElementById('inMortar').value = '7.5';
+
+  document.getElementById('inFormat').innerHTML =
+    FORMATS.map(g => `<optgroup label="${g.g}">` +
+      g.items.map(([lbl,w,h]) => `<option value="${w}x${h}">${lbl}</option>`).join('') +
+    `</optgroup>`).join('') +
+    `<option value="custom">Свои размеры…</option>`;
+  document.getElementById('inFormat').value = '120x65';   // 1 НФ по умолчанию
+}
+
+let matMode = 'gost';
+function setMatMode(m){
+  matMode = m;
+  document.getElementById('tabGost').classList.toggle('active', m==='gost');
+  document.getElementById('tabDirect').classList.toggle('active', m==='direct');
+  document.getElementById('matGost').style.display   = (m==='gost')   ? '' : 'none';
+  document.getElementById('matDirect').style.display = (m==='direct') ? '' : 'none';
+  // При прямом вводе fk выбирать метод нечего
+  document.getElementById('fkMethodField').style.display = (m==='gost') ? '' : 'none';
+  calc(); saveState();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Режим нагружения и показ зависимых групп полей
+   ═══════════════════════════════════════════════════════════════ */
+let loadMode = 'central';
+function setLoadMode(m, silent){
+  loadMode = m;
+  document.getElementById('tabCentral').classList.toggle('active', m==='central');
+  document.getElementById('tabEcc').classList.toggle('active', m==='ecc');
+  document.getElementById('eccBlock').style.display = (m==='ecc') ? '' : 'none';
+  document.getElementById('centralNote').innerHTML = (m==='central')
+    ? `<div class="info-note">Моменты и эксцентриситеты от горизонтальных нагрузок приняты нулевыми.
+         Норма всё равно учитывает случайный эксцентриситет e<sub>init</sub> = h<sub>ef</sub>/450
+         (§5.5.1.1(4)) и не допускает e меньше 0,05t (ф. 6.5), поэтому Φ не может превысить 0,9 —
+         «идеально центрального» сжатия в Еврокоде не существует.</div>`
+    : '';
+  syncSubBlocks();
+  calc();
+  if (!silent) saveState();
+}
+
+/* Видимость групп, раскрываемых чекбоксами */
+function syncSubBlocks(){
+  document.getElementById('selfWFields').style.display =
+    document.getElementById('inSelfW').checked ? '' : 'none';
+  document.getElementById('horizFields').style.display =
+    document.getElementById('inHorizOn').checked ? '' : 'none';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   φ∞ — табл. НП.2.11 даёт диапазон, а не число.
+   Диапазон определяется видом камня, который уже выбран выше,
+   поэтому подставляем сами: по умолчанию верхняя граница (в запас).
+   ═══════════════════════════════════════════════════════════════ */
+const CREEP_RANGE = {
+  clay: { name:'кирпич',                 min:0.5, max:1.5 },
+  sil:  { name:'силикатные изделия',     min:1.0, max:2.0 },
+  conc: { name:'бетонные блоки',         min:1.0, max:2.0 },
+  aac:  { name:'блоки из ячеистого бетона', min:0.5, max:1.5 }
+};
+function creepRange(){
+  const v = document.getElementById('inMasonry').value || 'clay_g1';
+  return CREEP_RANGE[v.split('_')[0]] || CREEP_RANGE.clay;
+}
+function creepRangeText(){
+  const r = creepRange();
+  return `Табл. НП.2.11: ${r.name} — ${fmt(r.min,1)}…${fmt(r.max,1)}. ` +
+         `Норма даёт вилку, одного «правильного» значения нет; подставлено верхнее (в запас).`;
+}
+/* Пересобрать φ∞ под выбранный материал, если пользователь не правил поле руками */
+function syncCreepDefault(){
+  const el = document.getElementById('inPhiInf');
+  if (el.dataset.touched) return;
+  el.value = creepRange().max;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ρn — §5.5.1.2(11), формулы (5.3)–(5.9)
+   ═══════════════════════════════════════════════════════════════ */
+function getRhoN(floor, rho2sel, lateral, h, l, t, notes){
+  const rho2 = (floor === 'timber') ? 1.0 : rho2sel;
+
+  // §5.5.1.2(7): при большой длине боковое закрепление не учитывается
+  if (lateral === 'two' && l >= 30*t){
+    notes.push(`Длина простенка l ≥ 30t (${fmt(l,0)} ≥ ${fmt(30*t,0)} мм) — по §5.5.1.2(7) боковое закрепление по двум краям не учитывается, принято закрепление только сверху и снизу.`);
+    return { rho: rho2, rho2: rho2, mode:'none' };
+  }
+  if (lateral === 'one' && l >= 15*t){
+    notes.push(`Длина простенка l ≥ 15t (${fmt(l,0)} ≥ ${fmt(15*t,0)} мм) — по §5.5.1.2(7) боковое закрепление по одному краю не учитывается, принято закрепление только сверху и снизу.`);
+    return { rho: rho2, rho2: rho2, mode:'none' };
+  }
+
+  if (lateral === 'one'){
+    const rho3 = (h <= 3.5*l)
+      ? rho2 / (1 + Math.pow(rho2*h/(3*l), 2))
+      : Math.max(1.5*l/h, 0.3);
+    return { rho: rho3, rho2: rho2, mode:'one', branch:(h<=3.5*l?'(5.6)':'(5.7)') };
+  }
+  if (lateral === 'two'){
+    const rho4 = (h <= 1.15*l)
+      ? rho2 / (1 + Math.pow(rho2*h/l, 2))
+      : 0.5*l/h;
+    return { rho: rho4, rho2: rho2, mode:'two', branch:(h<=1.15*l?'(5.8)':'(5.9)') };
+  }
+  return { rho: rho2, rho2: rho2, mode:'none' };
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Основной расчёт
+   ═══════════════════════════════════════════════════════════════ */
+let LAST = null;
+
+function calc(){
+  const errors = [], notes = [];
+
+  const t = readNum('inT', 'Толщина простенка t', errors);
+  const l = readNum('inL', 'Длина простенка l', errors);
+  const h = readNum('inH', 'Высота в свету h', errors);
+  // Ввод в тс / тс·м → дальше по тексту нормы считаем в кН / кН·м
+  const Ntop_ts = readNum('inN', 'N_Ed', errors, {min:0, minIncl:true});
+  const phiInf  = readNum('inPhiInf', 'φ∞', errors, {min:0, minIncl:true});
+
+  // Собственный вес простенка — постоянная нагрузка, с γ_G по EN 1990.
+  // Берётся полным (нижнее сечение); в середине высоты реально действует половина,
+  // поэтому принято в запас.
+  const selfWOn = document.getElementById('inSelfW').checked;
+  let rhoMas = 0, gammaG = 0, Gsw_ts = 0;
+  if (selfWOn){
+    rhoMas = readNum('inRhoMas', 'Объёмный вес кладки', errors, {min:0, minIncl:true});
+    gammaG = readNum('inGammaG', 'γ_G', errors, {min:0, minIncl:true});
+    Gsw_ts = (t/1000) * (l/1000) * (h/1000) * rhoMas * gammaG;
+  }
+  document.getElementById('selfWOut').value = selfWOn ? fmt(Gsw_ts,2) : '—';
+
+  const N_ts = Ntop_ts + Gsw_ts;
+
+  // При центральном сжатии моменты и эксцентриситеты от горизонтальных нагрузок — нули
+  const horizOn = document.getElementById('inHorizOn').checked;
+  const ecc = (loadMode === 'ecc');
+  const Mi_ts = ecc ? readNum('inMi', 'M_id', errors, {min:0, minIncl:true}) : 0;
+  const Mm_ts = ecc ? readNum('inMm', 'M_md', errors, {min:0, minIncl:true}) : 0;
+  const ehe = (ecc && horizOn) ? readNum('inEhe', 'e_he', errors, {min:0, minIncl:true}) : 0;
+  const ehm = (ecc && horizOn) ? readNum('inEhm', 'e_hm', errors, {min:0, minIncl:true}) : 0;
+
+  const N  = N_ts  * TS;
+  const Mi = Mi_ts * TS;
+  const Mm = Mm_ts * TS;
+
+  const floor   = document.getElementById('inFloor').value;
+  const rho2sel = parseFloat(document.getElementById('inRho2').value);
+  const lateral = document.getElementById('inLateral').value;
+  const cat     = document.getElementById('inCat').value;
+  const ctrl    = parseInt(document.getElementById('inCtrl').value, 10);
+
+  document.getElementById('rho2Field').style.display = (floor === 'rc') ? '' : 'none';
+  document.getElementById('rho2Hint').innerHTML =
+    'Русский текст §5.5.1.2(11) даёт ρ₂ = 1,0 при эксцентриситете по верху <b>не более</b> 0,25t, ' +
+    'что физически выглядит перевёрнутым (в оригинале EN — «greater than»). Выбор оставлен за вами; ' +
+    'ρ₂ = 1,0 — консервативнее.';
+
+  const gm = GAMMA_M[cat][ctrl-1];
+  document.getElementById('gammaHint').textContent = `γM = ${fmt(gm,2)} (табл. НП.2.1)`;
+
+  // ── Прочность кладки ──
+  let fk = null, KE = null, mat = null, fb = null, fm = null, delta = null, f0 = null;
+
+  let fkInfo = null, fkAlt = null;
+  if (matMode === 'gost'){
+    mat = MASONRY.find(m => m.id === document.getElementById('inMasonry').value);
+    f0  = parseFloat(document.getElementById('inBrick').value);
+    fm  = parseFloat(document.getElementById('inMortar').value);
+    const method     = document.getElementById('inFkMethod').value;
+    const mortarType = document.getElementById('inMortarType').value;
+    // Формат по ГОСТ подставляет размеры сам; «свои размеры» открывают поля ввода
+    const fmtVal = document.getElementById('inFormat').value;
+    const customSize = (fmtVal === 'custom');
+    document.getElementById('customSizeField').style.display = customSize ? '' : 'none';
+    if (!customSize){
+      const [fw, fh] = fmtVal.split('x');
+      document.getElementById('inBw').value = fw;
+      document.getElementById('inBh').value = fh;
+    }
+    const bw = readNum('inBw', 'Наименьший горизонтальный размер элемента', errors);
+    const bh = readNum('inBh', 'Высота элемента', errors);
+
+    // При тонкослойном растворе fm в формулу не входит (§3.6.1.2(2))
+    const isThin  = (mortarType === 'thin');
+    const isLight = (mortarType === 'lw1' || mortarType === 'lw2');
+    document.getElementById('mortarField').style.display = isThin ? 'none' : '';
+    document.getElementById('mortarTypeHint').textContent = isThin
+      ? 'Прочность раствора в формулу не входит — ф. (3.3)/(3.4)'
+      : isLight
+        ? 'K зависит от сухой плотности раствора (табл. 3.3), предел f_m ≤ 10 МПа'
+        : 'Прочность раствора входит в формулу через f_m';
+
+    document.getElementById('creepHint').textContent =
+      `Табл. НП.2.11 для этого материала: от ${fmt(mat.creep[0],1)} до ${fmt(mat.creep[1],1)}`;
+    document.getElementById('groupHint').innerHTML = GROUP_HINT[mat.id.slice(-2)] || '';
+
+    if (bw && bh){
+      delta = getDelta(bh, bw);
+      fb = delta * f0;
+      document.getElementById('deltaHint').innerHTML =
+        `${fmt(bw,0)}×${fmt(bh,0)} мм → δ = <b>${fmt(delta,3)}</b> → f<sub>b</sub> = <b>${fmt(fb,2)} МПа</b>`;
+      document.getElementById('fbHint').textContent = `Средний предел прочности f = ${fmt(f0,1)} МПа`;
+
+      fkInfo = computeFk(mat, method, mortarType, fb, fm);
+      fkAlt  = computeFk(mat, method === 'np' ? 'en' : 'np', mortarType, fb, fm);
+      if (fkInfo.err) errors.push(fkInfo.err); else fk = fkInfo.fk;
+    }
+    // KE: у силиката зависит от раствора, у ячеистого бетона — от типа раствора (табл. НП.2.9)
+    KE = (mortarType === 'thin' && mat.KEthin) ? mat.KEthin
+       : (mat.KE !== null ? mat.KE : (fm >= 5 ? 1000 : 850));
+  } else {
+    fk = readNum('inFk', 'f_k', errors);
+    KE = readNum('inKE', 'K_E', errors);
+    document.getElementById('creepHint').textContent = 'Табл. НП.2.11: кирпич 0,5…1,5; силикат и бетон 1,0…2,0';
+  }
+
+  const errEl = document.getElementById('errNote');
+  if (errors.length || fk == null){
+    errEl.innerHTML = `<div class="err-note"><b>Проверьте исходные данные:</b><br>${errors.join('<br>')}</div>`;
+    resetResult();
+    return;
+  }
+  errEl.innerHTML = '';
+
+  // ── Границы применимости ф. (3.2), §3.6.1.2(2) ──
+  const matWarn = [];
+  if (matMode === 'gost' && fb){
+    const mt = document.getElementById('inMortarType').value;
+    if (mt === 'thin'){
+      if (fb > 50) matWarn.push(`f_b = ${fmt(fb,1)} МПа > 50 МПа — за границей применимости для раствора на тонком слое (§3.6.1.2(2)).`);
+    } else {
+      if (fb > 75) matWarn.push(`f_b = ${fmt(fb,1)} МПа > 75 МПа — за границей применимости формулы (3.2).`);
+      if (mt === 'lw1' || mt === 'lw2'){
+        if (fm > 10) matWarn.push(`f_m = ${fmt(fm,1)} МПа > 10 МПа — предел для лёгкого раствора (§3.6.1.2(2)).`);
+      } else {
+        if (fm > 20) matWarn.push(`f_m = ${fmt(fm,1)} МПа > 20 МПа — за границей применимости формулы (3.2).`);
+      }
+      if (fm > 2*fb) matWarn.push(`f_m = ${fmt(fm,1)} МПа > 2·f_b = ${fmt(2*fb,1)} МПа — за границей применимости формулы (3.2).`);
+    }
+  }
+  // Сопоставление двух методов — разница может быть кратной, её надо видеть
+  let methodCmp = '';
+  if (matMode === 'gost' && fkInfo && !fkInfo.err){
+    const cur = document.getElementById('inFkMethod').value;
+    if (fkAlt && !fkAlt.err){
+      const d = (fkAlt.fk - fkInfo.fk) / fkInfo.fk * 100;
+      methodCmp = `<div class="check-row" style="margin-top:12px;">
+        <span class="cname">f<sub>k</sub> · ${fkInfo.ref}</span>
+        <span class="cval"><b style="color:#fff">${fmt(fkInfo.fk,3)} МПа</b>
+          <span style="color:var(--muted)"> · метод ${cur==='np'?'(ii)':'(i)'} дал бы
+          ${fmt(fkAlt.fk,3)} (${d>=0?'+':''}${fmt(d,1)}%)</span></span></div>`;
+    } else if (fkAlt && fkAlt.err){
+      methodCmp = `<div class="check-row" style="margin-top:12px;">
+        <span class="cname">f<sub>k</sub> · ${fkInfo.ref}</span>
+        <span class="cval"><b style="color:#fff">${fmt(fkInfo.fk,3)} МПа</b>
+          <span style="color:var(--muted)"> · второй метод недоступен</span></span></div>`;
+    }
+  }
+  document.getElementById('matNote').innerHTML = methodCmp + (matWarn.length
+    ? `<div class="warn-note">${matWarn.join('<br>')}</div>` : '');
+
+  // ── Геометрия ──
+  const R = getRhoN(floor, rho2sel, lateral, h, l, t, notes);
+  const hef = R.rho * h;
+  const tef = t;                       // однослойная стена; k_tef = 1 (НП.2.13)
+  const lam = hef / tef;
+  const einit = hef / 450;             // §5.5.1.1(4)
+
+  document.getElementById('geomNote').innerHTML = notes.length
+    ? `<div class="info-note">${notes.join('<br>')}</div>` : '';
+
+  // ── Расчётное сопротивление ──
+  const A_mm2 = t * l;
+  const A_m2  = A_mm2 / 1e6;
+  let fd = fk / gm;
+  let smallArea = false;
+  if (A_m2 < 0.1){ fd *= (0.7 + 3*A_m2); smallArea = true; }   // ф. (6.3)
+
+  // ── Φi — ф. (6.4), (6.5) ──
+  const Nsafe = (N > 0) ? N : 1e-9;
+  let ei = (Mi / Nsafe) * 1000 + ehe + einit;   // кН·м / кН = м → мм
+  const eiMin = 0.05 * t;
+  const eiGoverned = ei < eiMin;
+  if (eiGoverned) ei = eiMin;
+  const Phi_i = Math.max(1 - 2*ei/t, 0);
+
+  // ── Φm — ф. (6.6)–(6.8) + Приложение G ──
+  const em = (Mm / Nsafe) * 1000 + ehm + einit;
+  const ek = (lam <= LAMBDA_C) ? 0 : 0.002 * phiInf * (hef/tef) * Math.sqrt(t * em);
+  let emk = em + ek;
+  const emkMin = 0.05 * t;
+  const emkGoverned = emk < emkMin;
+  if (emkGoverned) emk = emkMin;
+
+  const lamG = (hef/tef) * Math.sqrt(1/KE);     // ф. (G.4) при E = KE·fk
+  const denom = 0.73 - 1.17*emk/t;
+  const A1 = 1 - 2*emk/t;
+  let Phi_m = 0;
+  if (denom > 0 && A1 > 0){
+    const u = (lamG - 0.063) / denom;
+    Phi_m = A1 * Math.exp(-u*u/2);
+  }
+  Phi_m = Math.max(Phi_m, 0);
+
+  const Phi = Math.min(Phi_i, Phi_m);
+  const governing = (Phi_i <= Phi_m) ? 'Φi (верх/низ сечения)' : 'Φm (середина высоты)';
+
+  const NRd = Phi * t * l * fd / 1000;          // Н → кН
+  const ok = (N <= NRd) && (lam <= LAMBDA_MAX);
+
+  LAST = { t,l,h,N,Mi,Mm, N_ts,Mi_ts,Mm_ts, NRd_ts: toTs(NRd), util: (NRd>0 ? N/NRd : Infinity),
+           loadMode, Ntop_ts, selfWOn, rhoMas, gammaG, Gsw_ts, horizOn,
+           ehe,ehm,phiInf, floor,rho2sel,lateral, cat,ctrl,gm,
+           mat,f0,fm,delta,fb,fk,KE,fd, fkInfo,fkAlt, R,hef,tef,lam,einit, ei,eiMin,eiGoverned,Phi_i,
+           em,ek,emk,emkGoverned,lamG,A1,Phi_m, Phi,governing, A_m2,smallArea, NRd, ok, matMode };
+
+  // ── Вывод ──
+  const box = document.getElementById('resBox');
+  box.className = 'result-box ' + (ok ? 'pass' : 'fail');
+  document.getElementById('verdict').textContent = ok
+    ? 'НЕСУЩАЯ СПОСОБНОСТЬ ОБЕСПЕЧЕНА'
+    : (lam > LAMBDA_MAX ? 'ГИБКОСТЬ ВЫШЕ ДОПУСТИМОЙ' : 'НЕСУЩАЯ СПОСОБНОСТЬ НЕ ОБЕСПЕЧЕНА');
+  const util = (NRd > 0) ? N/NRd : Infinity;
+  document.getElementById('detail').innerHTML =
+    `<span style="font-size:17px;font-weight:700;">Коэффициент использования ${isFinite(util)?fmt(util,3):'—'}</span>` +
+    `<br>N<sub>Ed</sub> = ${fmt(N_ts,2)} тс <b>${N<=NRd?'≤':'>'}</b> N<sub>Rd</sub> = ${fmt(toTs(NRd),2)} тс` +
+    ` <span style="color:var(--muted);font-weight:400;">(${fmt(NRd,1)} кН)</span>` +
+    `<br>f<sub>k</sub> = ${fmt(fk,2)} МПа · f<sub>d</sub> = ${fmt(fd,3)} МПа · λ = ${fmt(lam,2)} · Φ = ${fmt(Phi,3)}`;
+
+  document.getElementById('nKnHint').innerHTML = (Ntop_ts > 0)
+    ? `= ${fmt(Ntop_ts*TS,1)} кН.` + (Gsw_ts>0
+        ? ` В расчёт идёт ${fmt(N_ts,2)} тс — вместе с собственным весом.` : '') : '';
+
+  // φ∞ работает только при λ > 15 (§6.1.2.2(2), НП.2.14) — иначе гасим поле
+  const creepActive = lam > LAMBDA_C;
+  document.getElementById('phiInfField').classList.toggle('field-inactive', !creepActive);
+  document.getElementById('creepHint').innerHTML = creepActive
+    ? `${creepRangeText()} Влияет на e<sub>k</sub> при λ &gt; 15.`
+    : `λ = ${fmt(lam,2)} ≤ 15 — ползучесть не учитывается (§6.1.2.2(2)), поле на результат не влияет.`;
+
+  document.getElementById('checks').innerHTML = [
+    chkRow('Гибкость λ = h<sub>ef</sub>/t<sub>ef</sub>', `${fmt(lam,2)} ≤ ${LAMBDA_MAX}`, lam <= LAMBDA_MAX),
+    chkRow('Прочность N<sub>Ed</sub> ≤ N<sub>Rd</sub>', `${fmt(N_ts,2)} ≤ ${fmt(toTs(NRd),2)} тс`, N <= NRd),
+    chkRow('Определяющий коэффициент', governing + ` · Φ = ${fmt(Phi,3)}`, null)
+  ].join('');
+
+  const warns = [];
+  if (lam > LAMBDA_MAX) warns.push(`Гибкость λ = ${fmt(lam,2)} превышает предельную 27 (§5.5.1.4(2)). Расчёт по этой методике неприменим.`);
+  if (smallArea) warns.push(`Площадь сечения A = ${fmt(A_m2,4)} м² < 0,1 м² — f_d понижен коэффициентом (0,7 + 3A) = ${fmt(0.7+3*A_m2,3)} по ф. (6.3).`);
+  if (eiGoverned) warns.push(`Эксцентриситет e_i принят по минимуму нормы 0,05t = ${fmt(eiMin,1)} мм (ф. 6.5).`);
+  if (emkGoverned) warns.push(`Эксцентриситет e_mk принят по минимуму нормы 0,05t = ${fmt(emkMin,1)} мм (ф. 6.6).`);
+  if (lam <= LAMBDA_C) warns.push(`λ = ${fmt(lam,2)} ≤ λ_c = 15 — эксцентриситет от ползучести e_k принят равным нулю (§6.1.2.2(2), НП.2.14).`);
+  document.getElementById('warnNote').innerHTML = warns.length
+    ? `<div class="warn-note">${warns.join('<br>')}</div>` : '';
+
+  renderSteps();
+  renderReinforced();
+}
+
+function chkRow(name, val, ok){
+  const badge = (ok === null) ? '' : `<span class="badge ${ok?'ok':'no'}">${ok?'ОК':'НЕТ'}</span>`;
+  return `<div class="check-row"><span class="cname">${name}</span><span class="cval">${val}</span>${badge}</div>`;
+}
+
+function resetResult(){
+  document.getElementById('verdict').textContent = '—';
+  document.getElementById('detail').textContent = 'Исправьте отмеченные поля';
+  document.getElementById('resBox').className = 'result-box';
+  document.getElementById('checks').innerHTML = '';
+  document.getElementById('warnNote').innerHTML = '';
+  document.getElementById('steps').innerHTML = '';
+  document.getElementById('reinfInfo').innerHTML = '';
+  LAST = null;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Промежуточные шаги
+   ═══════════════════════════════════════════════════════════════ */
+function renderSteps(){
+  const D = LAST; if (!D) return;
+  let s = '';
+
+  if (D.matMode === 'gost'){
+    s += `<p><b>1. Приведённая (нормализованная) прочность элемента</b> — коэффициент формы δ
+      по табл. 7.14 НТП РК 06.1-2011, интерполяция по размерам элемента; средний предел прочности ${fmt(D.f0,1)} МПа:</p>
+      $$f_b = \\delta\\cdot f = ${fmt(D.delta,3)}\\times ${fmt(D.f0,1)} = ${fmt(D.fb,2)}\\ \\text{МПа}$$
+      <p><b>2. Характеристическая прочность кладки</b> — ${D.fkInfo.ref}:</p>
+      $$${D.fkInfo.formula} = ${fmt(D.fk,3)}\\ \\text{МПа}$$`;
+  } else {
+    s += `<p><b>1–2. Характеристическая прочность кладки</b> задана напрямую:</p>
+      $$f_k = ${fmt(D.fk,3)}\\ \\text{МПа}$$`;
+  }
+
+  s += `<p><b>3. Расчётное сопротивление</b> — γ<sub>M</sub> = ${fmt(D.gm,2)} по табл. НП.2.1:</p>
+    $$f_d = \\frac{f_k}{\\gamma_M} = \\frac{${fmt(D.fk,3)}}{${fmt(D.gm,2)}} = ${fmt(D.fk/D.gm,3)}\\ \\text{МПа}$$`;
+  if (D.smallArea){
+    s += `<p>Площадь сечения менее 0,1 м² — поправка по ф. (6.3):</p>
+      $$f_d' = f_d\\,(0{,}7+3A) = ${fmt(D.fk/D.gm,3)}\\times ${fmt(0.7+3*D.A_m2,3)} = ${fmt(D.fd,3)}\\ \\text{МПа}$$`;
+  }
+
+  s += `<p><b>4. Расчётная высота и гибкость</b> — ф. (5.2), ρ = ${fmt(D.R.rho,3)}${D.R.branch? ' — ф. '+D.R.branch : ''}:</p>
+    $$h_{ef} = \\rho_n h = ${fmt(D.R.rho,3)}\\times ${fmt(D.h,0)} = ${fmt(D.hef,0)}\\ \\text{мм}
+    \\qquad \\lambda = \\frac{h_{ef}}{t_{ef}} = ${fmt(D.lam,2)}$$
+    <p>Случайный эксцентриситет — §5.5.1.1(4):</p>
+    $$e_{init} = \\frac{h_{ef}}{450} = ${fmt(D.einit,2)}\\ \\text{мм}$$`;
+
+  s += `<p style="color:var(--muted);">Нагрузки переведены в единицы нормы (1 тс = 9,80665 кН):
+    N<sub>Ed</sub> = ${fmt(D.N_ts,2)} тс = ${fmt(D.N,1)} кН,
+    M<sub>id</sub> = ${fmt(D.Mi_ts,3)} тс·м = ${fmt(D.Mi,2)} кН·м,
+    M<sub>md</sub> = ${fmt(D.Mm_ts,3)} тс·м = ${fmt(D.Mm,2)} кН·м.</p>`;
+
+  s += `<p><b>5. Коэффициент Φ<sub>i</sub></b> по верху и в основании — ф. (6.5), (6.4):</p>
+    $$e_i = \\frac{M_{id}}{N_{id}}+e_{he}+e_{init} = ${fmt(D.ei,2)}\\ \\text{мм}${D.eiGoverned?'\\ (\\text{принят минимум }0{,}05t)':''}$$
+    $$\\Phi_i = 1-\\frac{2e_i}{t} = 1-\\frac{2\\times ${fmt(D.ei,2)}}{${fmt(D.t,0)}} = ${fmt(D.Phi_i,3)}$$`;
+
+  s += `<p><b>6. Коэффициент Φ<sub>m</sub></b> в середине высоты — ф. (6.6)–(6.8) и Приложение G:</p>
+    $$e_m = \\frac{M_{md}}{N_{md}}+e_{hm}+e_{init} = ${fmt(D.em,2)}\\ \\text{мм}
+    \\qquad e_k = ${fmt(D.ek,3)}\\ \\text{мм}$$
+    $$e_{mk} = e_m+e_k = ${fmt(D.emk,2)}\\ \\text{мм}${D.emkGoverned?'\\ (\\text{принят минимум }0{,}05t)':''}$$
+    $$\\lambda_G = \\frac{h_{ef}}{t_{ef}}\\sqrt{\\frac{f_k}{E}} = \\frac{${fmt(D.lam,2)}}{\\sqrt{${D.KE}}} = ${fmt(D.lamG,4)}
+    \\qquad A_1 = 1-\\frac{2e_{mk}}{t} = ${fmt(D.A1,3)}$$
+    $$\\Phi_m = A_1 e^{-u^2/2} = ${fmt(D.Phi_m,3)}$$`;
+
+  s += `<p><b>7. Несущая способность</b> — ф. (6.2), Φ = min(Φ<sub>i</sub>, Φ<sub>m</sub>) = ${fmt(D.Phi,3)}:</p>
+    $$N_{Rd} = \\Phi\\, t\\, l\\, f_d = ${fmt(D.Phi,3)}\\times ${fmt(D.t,0)}\\times ${fmt(D.l,0)}\\times ${fmt(D.fd,3)} = ${fmt(D.NRd,1)}\\ \\text{кН} = ${fmt(D.NRd_ts,2)}\\ \\text{тс}$$
+    <p>Проверка — ф. (6.1):</p>
+    $$N_{Ed} = ${fmt(D.N_ts,2)}\\ \\text{тс} ${D.N<=D.NRd?'\\leq':'>'} N_{Rd} = ${fmt(D.NRd_ts,2)}\\ \\text{тс}$$`;
+
+  const el = document.getElementById('steps');
+  el.innerHTML = s;
+  renderMath(el);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Армированная кладка — §6.6
+   ═══════════════════════════════════════════════════════════════ */
+function renderReinforced(){
+  const D = LAST; if (!D) return;
+  const el = document.getElementById('reinfInfo');
+  const det = document.getElementById('reinfDetails');
+  const ref = document.getElementById('reinfRef');
+
+  // Раскрываем сам, только когда внутри есть что делать (λ > 12 → появляется M_ad)
+  const actionable = D.lam > LAMBDA_REINF_LIMIT;
+  if (actionable && !det.dataset.touched) det.open = true;
+  ref.textContent = actionable ? '§6.6.2(7) — есть M_ad' : '§6.6 — не применяется при λ ≤ 12';
+  ref.style.color = actionable ? 'var(--warn)' : '';
+
+  if (D.lam > LAMBDA_REINF_LIMIT){
+    const Mad = D.N * Math.pow(D.hef,2) / (2000 * D.t) / 1000;  // кН·мм → кН·м
+    el.innerHTML = `
+      <div class="info-note">
+        Гибкость λ = <b>${fmt(D.lam,2)}</b> &gt; 12, поэтому по <b>§6.6.2(7)</b> армированный простенок
+        <b>допускается</b> рассчитывать по правилам неармированной кладки (§6.1, расчёт выше),
+        учитывая эффекты второго порядка дополнительным моментом M<sub>ad</sub> по ф. (6.25).
+      </div>
+      <div class="check-row"><span class="cname">M<sub>ad</sub> = N<sub>Ed</sub>·h<sub>ef</sub>²/(2000·t)</span>
+        <span class="cval">${fmt(toTs(Mad),3)} тс·м <span style="color:var(--muted);font-weight:400;">(${fmt(Mad,2)} кН·м)</span></span></div>
+      <div class="warn-note">
+        Этот момент нужно <b>добавить к M<sub>md</sub></b> в блоке нагрузок и пересчитать.
+        Автоматически он не подставляется: норма говорит «допускается», а не «следует», и решение
+        о применении упрощённого метода принимает конструктор.
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="info-note">
+        Гибкость λ = <b>${fmt(D.lam,2)}</b> ≤ 12 — упрощение §6.6.2(7) неприменимо. В этом случае норма
+        требует расчёта сечения по общим принципам §6.6.1: плоские сечения, прямоугольная эпюра
+        напряжений в сжатой зоне, ε<sub>mu</sub> = 0,0035 для группы 1 и 0,002 для групп 2–4,
+        ε<sub>s</sub> ≤ 0,01.
+      </div>
+      <div class="warn-note">
+        <b>Этот раздел пока не реализован.</b> Норма даёт готовую формулу (6.22) только для
+        <b>чистого изгиба</b>; для совместного действия N и M требуется построение кривой
+        взаимодействия, и подставлять сюда самодельную формулу было бы неправильно.
+        Пока используйте неармированный расчёт выше — для простенка он идёт в запас.
+      </div>`;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Печатная записка
+   ═══════════════════════════════════════════════════════════════ */
+function makeQR(text, size){
+  if (typeof QRCode === 'undefined') return '';
+  const tmp = document.createElement('div');
+  new QRCode(tmp, { text: text, width:size, height:size, correctLevel: QRCode.CorrectLevel.L });
+  const img = tmp.querySelector('img'), cv = tmp.querySelector('canvas');
+  if (img && img.src) return `<img src="${img.src}" width="${size}" height="${size}">`;
+  if (cv) return `<img src="${cv.toDataURL()}" width="${size}" height="${size}">`;
+  return '';
+}
+
+function doPrint(){
+  const D = LAST;
+  if (!D){ alert('Сначала заполните исходные данные — расчёт не выполнен.'); return; }
+
+  const url = location.origin + location.pathname + '#' + encodeState();
+  const rows = (arr) => arr.map(([a,b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+  document.getElementById('printReport').innerHTML = `
+    <h1>Расчёт простенка из кирпичной кладки</h1>
+    <div>СП РК EN 1996-1-1:2005/2011, §6.1.2 и Приложение G · ${new Date().toLocaleDateString('ru-RU')}</div>
+
+    <div class="print-section"><h2>Исходные данные</h2><table>${rows([
+      ['Толщина t, мм', fmt(D.t,0)],
+      ['Длина l, мм', fmt(D.l,0)],
+      ['Высота в свету h, мм', fmt(D.h,0)],
+      ['Закрепление', D.floor==='rc'?'ж/б перекрытия':'деревянное перекрытие'],
+      ['ρn', fmt(D.R.rho,3)],
+      ['Материал', D.matMode==='gost' ? D.mat.label : 'f_k задано напрямую'],
+      ['γM (кат. '+D.cat+', класс '+D.ctrl+')', fmt(D.gm,2)],
+      ['Режим нагружения', D.loadMode==='central' ? 'центральное сжатие' : 'внецентренное сжатие'],
+      ['Нагрузка сверху, тс', fmt(D.Ntop_ts,2)],
+      ['Собственный вес (γG = '+(D.selfWOn?fmt(D.gammaG,2):'—')+'), тс',
+        D.selfWOn ? fmt(D.Gsw_ts,2)+' (ρ = '+fmt(D.rhoMas,1)+' Т/м³)' : 'не учитывается'],
+      ['<b>N_Ed, тс</b>', '<b>'+fmt(D.N_ts,2)+'</b> (= '+fmt(D.N,1)+' кН)'],
+      ['M_id / M_md, тс·м', D.loadMode==='central' ? '0 / 0 — центральное сжатие'
+        : fmt(D.Mi_ts,3)+' / '+fmt(D.Mm_ts,3)+' (= '+fmt(D.Mi,2)+' / '+fmt(D.Mm,2)+' кН·м)'],
+      ['e_he / e_hm, мм', (D.loadMode==='ecc' && D.horizOn) ? fmt(D.ehe,1)+' / '+fmt(D.ehm,1)
+        : 'горизонтальных нагрузок нет'],
+      ['φ∞', fmt(D.phiInf,1) + (D.lam > LAMBDA_C ? '' : ' (λ ≤ 15 — ползучесть не учитывается)')]
+    ])}</table></div>
+
+    <div class="print-section"><h2>Результаты</h2><table>${rows([
+      ['f_k, МПа', fmt(D.fk,3)],
+      ['f_d, МПа', fmt(D.fd,3)],
+      ['h_ef, мм', fmt(D.hef,0)],
+      ['Гибкость λ', fmt(D.lam,2)+' (предел 27)'],
+      ['e_i, мм', fmt(D.ei,2)],
+      ['Φi', fmt(D.Phi_i,3)],
+      ['e_mk, мм', fmt(D.emk,2)],
+      ['Φm', fmt(D.Phi_m,3)],
+      ['Φ = min(Φi, Φm)', fmt(D.Phi,3)],
+      ['<b>N_Rd, тс</b>', '<b>'+fmt(D.NRd_ts,2)+'</b> (= '+fmt(D.NRd,1)+' кН)'],
+      ['<b>Коэффициент использования</b>', '<b>'+(isFinite(D.util)?fmt(D.util,3):'—')+'</b>'],
+      ['<b>Проверка</b>', '<b>N_Ed = '+fmt(D.N_ts,2)+' '+(D.N<=D.NRd?'≤':'>')+' N_Rd = '+fmt(D.NRd_ts,2)+' тс — '+(D.ok?'обеспечена':'НЕ обеспечена')+'</b>']
+    ])}</table></div>
+
+    <div class="print-section" style="text-align:center;page-break-inside:avoid;">
+      <h2>Проверка расчёта</h2>
+      ${makeQR(url, 110)}
+      <div style="font-size:8pt;word-break:break-all;margin-top:4pt;">${url}</div>
+    </div>`;
+
+  // Двойной requestAnimationFrame: даём браузеру отрисовать QR до вызова печати.
+  requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Сохранение состояния
+   ═══════════════════════════════════════════════════════════════ */
+// v2 — нагрузки переведены из кН в тс (сохранённые 150 кН прочитались бы как 150 тс)
+// v3 — добавлены режим нагружения, собственный вес, чекбокс горизонтальных нагрузок
+const STORAGE_KEY = 'psdpro-prostenok-kladka-v3';
+const FIELDS = ['inT','inL','inH','inFloor','inRho2','inLateral','inMasonry','inFkMethod','inMortarType',
+                'inBrick','inMortar','inFormat','inBw','inBh','inFk','inKE','inCat','inCtrl','inN','inPhiInf',
+                'inMi','inMm','inEhe','inEhm','inRhoMas','inGammaG'];
+const CHECKS = ['inSelfW','inHorizOn'];
+
+function collectState(){
+  const s = {m:matMode, lm:loadMode, pt:(document.getElementById('inPhiInf').dataset.touched||'')};
+  FIELDS.forEach(id => { const el = document.getElementById(id); if (el) s[id] = el.value; });
+  CHECKS.forEach(id => { const el = document.getElementById(id); if (el) s[id] = el.checked; });
+  return s;
+}
+
+function encodeState(){ return encodeURIComponent(JSON.stringify(collectState())); }
+
+function applyState(s){
+  if (!s) return;
+  FIELDS.forEach(id => {
+    if (!(id in s)) return;
+    const el = document.getElementById(id);
+    if (el) el.value = s[id];
+  });
+  CHECKS.forEach(id => {
+    if (!(id in s)) return;
+    const el = document.getElementById(id);
+    if (el) el.checked = !!s[id];
+  });
+  if (s.pt) document.getElementById('inPhiInf').dataset.touched = '1';
+  if (s.m) setMatMode(s.m);
+  // silent — иначе setLoadMode перезапишет localStorage раньше, чем состояние дочитано
+  setLoadMode(s.lm || 'central', true);
+}
+
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState())); } catch(e){}
+}
+
+function loadState(){
+  try {
+    if (location.hash.length > 1){
+      applyState(JSON.parse(decodeURIComponent(location.hash.slice(1))));
+      return;
+    }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) applyState(JSON.parse(raw));
+  } catch(e){}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Инициализация
+   ═══════════════════════════════════════════════════════════════ */
+populate();
+['geomCard','matCard','loadCard'].forEach(id => {
+  const c = document.getElementById(id);
+  c.addEventListener('input',  () => { calc(); saveState(); });
+  c.addEventListener('change', () => { calc(); saveState(); });
+});
+// Если пользователь сам трогал блок армирования — больше не раскрываем его автоматически
+document.getElementById('reinfDetails').addEventListener('toggle', function(){ this.dataset.touched = '1'; });
+
+// Чекбоксы раскрывают свои группы полей
+['inSelfW','inHorizOn'].forEach(id =>
+  document.getElementById(id).addEventListener('change', syncSubBlocks));
+
+// φ∞ подставляется по виду камня, пока пользователь не правил его руками
+document.getElementById('inPhiInf').addEventListener('input', function(){ this.dataset.touched = '1'; });
+document.getElementById('inMasonry').addEventListener('change', syncCreepDefault);
+
+loadState();
+setLoadMode(loadMode, true);   // применяет видимость блоков и пояснение к режиму
+syncCreepDefault();
+calc();
+</script>
+
+<script src="site-structure.js"></script>
+<script src="site-header.js"></script>
+<script src="site-footer.js"></script>
+
+</body>
+</html>

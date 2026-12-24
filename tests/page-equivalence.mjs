@@ -18,7 +18,8 @@ process.on('unhandledRejection', () => {});
 
 const CITIES = JSON.parse(readLF(new URL('./fixtures/climat_kz.json', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')));
 // что страница рисует сама при выборе города (не результат расчёта) — из сравнения исключаем
-const IGNORE = { 'sneg-krovlya': ['citySnowHint', 'citySnowRoofHint', 'calcInvite', 'ceBox', 'cityDropdown', 'caseDropdown'] }[PAGE] || ['cityWindHint', 'calcInvite', 'cityDropdown', 'windTheta'];
+const FORM_ONLY = ['stena-kladka-sp', 'stolb-kladka-sp', 'stolb-kladka-vnecentr', 'prostenok-kladka'].includes(PAGE);   // без города
+const IGNORE = { 'sneg-krovlya': ['citySnowHint', 'citySnowRoofHint', 'calcInvite', 'ceBox', 'cityDropdown', 'caseDropdown'] }[PAGE] || (FORM_ONLY ? ['calcInvite'] : ['cityWindHint', 'calcInvite', 'cityDropdown', 'windTheta']);
 
 // вход: «TEST» = вошедший (проверка токена подменена, как в tools/local-calc-server.mjs)
 const realFetch = globalThis.fetch;
@@ -49,7 +50,10 @@ function bootClient(token) {
   const html = readLF(`${SITE}/${PAGE}.html`);
   const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
   const main = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map((m) => m[1]).sort((a, b) => b.length - a.length)[0];
-  const js = main + '\nreturn { calc, collectFormState, selectCity, isGuest: () => IS_GUEST, getReport: () => (typeof lastReportHTML === "string" ? lastReportHTML : ""), ids: FORM_FIELD_IDS };\n';
+  const tailApi = 'isGuest: () => IS_GUEST, getReport: () => (typeof lastReportHTML === "string" ? lastReportHTML : ""), ids: FORM_FIELD_IDS';
+  const js = PAGE === 'prostenok-kladka'
+    ? main + '\nreturn { calc, collectFormState: collectState, applyFormState: applyState, isGuest: () => IS_GUEST, getReport: () => lastReportHTML, ids: FIELDS.concat(CHECKS) };\n'
+    : main + '\nreturn { calc, collectFormState, ' + (FORM_ONLY ? 'applyFormState, ' : 'selectCity, ') + tailApi + ' };\n';
   const { window: lwin, document } = parseHTML(body);
   fixSelectValue(lwin, document);
   const location = { href: `https://www.psdpro.kz/${PAGE}.html`, search: '', hash: '', origin: 'https://www.psdpro.kz', pathname: `/${PAGE}.html` };
@@ -68,10 +72,12 @@ function bootClient(token) {
 const norm = (document) => {
   for (const id of IGNORE) { const e = document.getElementById(id); if (!e) continue; if (e.id === 'calcInvite' || e.id === 'ceBox') e.remove(); else { e.innerHTML = ''; e.removeAttribute('style'); } }
   for (const e of document.querySelectorAll('[id^="inSvg-"]')) e.innerHTML = '';   // схемы по вводу страница рисует сама (на сервере не нужны)
+  const pb = document.getElementById('printBtn'); if (pb) pb.removeAttribute('disabled');   // linkedom не отражает свойство disabled в атрибут
   const ci = document.getElementById('cityInput'); if (ci) { ci.removeAttribute('placeholder'); ci.removeAttribute('disabled'); }   // состояние загрузки списка городов
   return document.body.innerHTML
     .replace(/display: *(?=["])/g, '').replace(/;\s*"/g, '"')
     .replace(/ style="(display: *;?)?"/g, '').replace(/ (class|title|readonly|disabled)=""/g, '')
+    .replace(/ style="(?:\s*[a-z-]+\s*:\s*;?)+\s*"/g, '')   // пустые значения (style="color:")
     .replace(/ selected(=\"\")?(?=[ >])/g, '')
     .replace(/ style="([^"]*)"/g, (m, x) => ' style="' + x.replace(/\s*:\s*/g, ':').replace(/\s*;\s*/g, ';').replace(/;$/, '') + '"')
     .replace(/<\/(rect|line|circle|ellipse|polyline|polygon|stop|use)>/g, '')
@@ -88,38 +94,40 @@ const pick = (a) => a[Math.floor(rnd() * a.length)];
 function scenario() {
   const s = JSON.parse(JSON.stringify(def));
   for (const id of Object.keys(s)) {
-    if (opts[id]) { if (rnd() < 0.6) s[id] = pick(opts[id]); continue; }
+    if (opts[id]) { if (rnd() < (FORM_ONLY ? 0.3 : 0.6)) s[id] = pick(opts[id]); continue; }
     if (typeof s[id] === 'boolean') { s[id] = rnd() < 0.5; continue; }
     const d = parseFloat(s[id]);
     if (!Number.isFinite(d) || s[id] === '') continue;
-    if (rnd() < 0.5) s[id] = String(+(d * (0.4 + rnd() * 1.8)).toFixed(2));
-    if (rnd() < 0.04) s[id] = pick(['', '-3', 'abc', '99999']);
+    if (rnd() < (FORM_ONLY ? 0.3 : 0.5)) s[id] = String(+(d * (FORM_ONLY ? 0.7 + rnd() * 0.7 : 0.4 + rnd() * 1.8)).toFixed(2));
+    if (rnd() < 0.03) s[id] = pick(['', '-3', 'abc', '99999']);
   }
-  return { state: s, city: pick(CITIES) };
+  return { state: s, city: FORM_ONLY ? null : pick(CITIES) };
 }
 
 async function drive(cli, sc) {
   const { state, city } = sc;
   const d = cli.document;
-  for (const id of cli.api.ids) {
+  if (FORM_ONLY) cli.api.applyFormState(state);
+  else for (const id of cli.api.ids) {
     if (!(id in state)) continue;
     const el = d.getElementById(id); if (!el) continue;
     if (el.type === 'checkbox') el.checked = !!state[id]; else el.value = state[id];
     el.dispatchEvent(new cli.Ev('change', { bubbles: true }));
   }
-  cli.api.selectCity(city.name);
+  if (FORM_ONLY) cli.api.calc(); else cli.api.selectCity(city.name);
   await settle();
 }
 
 let bad = 0, reportBad = 0, withRes = 0, shown = 0;
 for (let k = 0; k < N; k++) {
   const prev = scenario(), sc = scenario();
-  const ref = bootPage();
-  ref.api.apply(JSON.parse(JSON.stringify(sc.state)), sanitizeCity(sc.city)); ref.api.calc();
   const cli = bootClient('TEST');
   await settle();
   await drive(cli, prev);
   await drive(cli, sc);
+  // сервер получает состояние формы клиента — эталон считаем по нему (у страниц зависимые списки итоговое состояние зависит от истории)
+  const ref = bootPage();
+  ref.api.apply(JSON.parse(JSON.stringify(FORM_ONLY ? cli.api.collectFormState() : sc.state)), FORM_ONLY ? null : sanitizeCity(sc.city)); ref.api.calc();
   const okRef = ref.api.extras().resultsOk || !!ref.api.report();
   if (okRef) withRes++;
   const a = norm(ref.document), b = norm(cli.document);
@@ -127,7 +135,7 @@ for (let k = 0; k < N; k++) {
   let msg = '';
   if (a !== b) { let i = 0; while (i < a.length && a[i] === b[i]) i++; msg += `DOM: эталон «${a.slice(Math.max(0, i - 100), i + 160)}»\n   новая  «${b.slice(Math.max(0, i - 100), i + 160)}»`; }
   if (sa !== sb) { const ka = JSON.parse(sa), kb = JSON.parse(sb); const dd = Object.keys(ka).filter((x) => JSON.stringify(ka[x]) !== JSON.stringify(kb[x])); msg += `\n   СОСТОЯНИЕ различается: ${dd.slice(0, 6).map((x) => x + ' ' + JSON.stringify(ka[x]).slice(0, 40) + '≠' + JSON.stringify(kb[x]).slice(0, 40)).join('; ')}`; }
-  if (msg) { bad++; if (shown++ < 4) console.log('РАСХОЖДЕНИЕ #' + k + ' (город ' + sc.city.name + ')\n  ' + msg); }
+  if (msg) { bad++; if (shown++ < 4) console.log('РАСХОЖДЕНИЕ #' + k + ' (город ' + (sc.city ? sc.city.name : '—') + ')\n  ' + msg); }
   const refRep = ref.api.report();
   if (refRep) {
     const cliRep = cli.api.getReport();

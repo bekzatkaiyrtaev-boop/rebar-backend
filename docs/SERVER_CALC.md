@@ -26,7 +26,8 @@
 | peremychka-ugolok.html, peremychka-2ugolka.html | `/api/calc-peremychka-ugolok`, `/api/calc-peremychka-2ugolka` | `_calc-peremychki.js`, `_peremychki-run.js`, `_peremychka-<имя>-core.js` | вариант C: скрипт страницы в linkedom (`tools/gen-peremychki-core.mjs <имя>`); состояние = поля формы (`FORM_FIELD_IDS`); регионы `output`, `ownAngleSelect` (✓/✗), `lintelSummary`, `battenInfo`; гость — только приглашение |
 | peremychka-arochnaya.html | `/api/calc-peremychka-arochnaya` | те же модули, `_peremychka-arochnaya-core.js` | вариант C (`gen-peremychki-core.mjs arochnaya`); регионы `resultBox`, `checks`, `thrustNote`, `steps`, `errNote`, `supOut`, `supHint`, `schemeHint`, `spanHint`; на странице — только списки выбора и проверка ввода |
 | sneg-krovlya, veter-krovlya, veter-steny, veter-shchit | `/api/calc-<имя>` | `_calc-pages.js`, `_page-run.js`, `_page-<имя>-core.js` | вариант C с автоматическими правками DOM (`gen-page-core.mjs <имя>`): сервер выполняет скрипт страницы, сравнивает элементы с id до/после `calc()` и отдаёт патчи; «абсолютные» id (в которые пишет calc) отдаются всегда — иначе страница залипает в прошлом состоянии; город приходит в запросе (`sanitizeCity`); гость — приглашение входа |
-Не сделаны (по ценности): стальные балка/стойка, кладка ×4,
+| stena-kladka-sp, stolb-kladka-sp, stolb-kladka-vnecentr, prostenok-kladka | `/api/calc-<имя>` | `_calc-pages.js`, `_page-run.js`, `_page-abs.js`, `_page-<имя>-core.js` | то же, что снег/ветер, но без города: состояние = поля формы (`applyFormState`/`applyState`); дополнительно «абсолютные» id и пути элементов без id из `_page-abs.js` (найдены `tools/discover-page-ids.mjs`) — иначе скрытые/показанные ряды и результаты залипают после прошлого расчёта |
+Не сделаны (по ценности): стальные балка/стойка,
 перегородка, местная прочность, смета/каталоги. Готовы: свая, продавливание ×2 (вариант C).
 
 ## ЛИМИТ: 12 серверных функций Vercel (грабли 2026-12-20)

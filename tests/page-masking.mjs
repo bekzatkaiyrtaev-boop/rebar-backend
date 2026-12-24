@@ -6,7 +6,7 @@ globalThis.fetch = async (url, opts) => String(url).includes('identitytoolkit') 
 let bad = 0;
 const chk = (c, m) => { if (!c) { bad++; console.log('ОШИБКА:', m); } };
 const city = { name: 'Астана', snow_g_kpa: '1,5', wind_speed: '30' };
-for (const page of (process.argv.length > 2 ? process.argv.slice(2) : ['sneg-krovlya', 'veter-steny', 'veter-shchit', 'veter-krovlya'])) {
+for (const page of (process.argv.length > 2 ? process.argv.slice(2) : ['sneg-krovlya', 'veter-steny', 'veter-shchit', 'veter-krovlya', 'stena-kladka-sp', 'stolb-kladka-sp', 'stolb-kladka-vnecentr', 'prostenok-kladka'])) {
   const handler = makeHandler(page);
   const { bootPage } = await import(`../api/_page-${page}-core.js`);
   const def = bootPage().api.collect();

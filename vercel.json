@@ -55,6 +55,22 @@
     {
       "source": "/api/calc-veter-krovlya",
       "destination": "/api/calc?calc=veter-krovlya"
+    },
+    {
+      "source": "/api/calc-stena-kladka-sp",
+      "destination": "/api/calc?calc=stena-kladka-sp"
+    },
+    {
+      "source": "/api/calc-stolb-kladka-sp",
+      "destination": "/api/calc?calc=stolb-kladka-sp"
+    },
+    {
+      "source": "/api/calc-stolb-kladka-vnecentr",
+      "destination": "/api/calc?calc=stolb-kladka-vnecentr"
+    },
+    {
+      "source": "/api/calc-prostenok-kladka",
+      "destination": "/api/calc?calc=prostenok-kladka"
     }
   ]
 }
