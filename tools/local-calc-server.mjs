@@ -13,7 +13,7 @@ http.createServer((req, res) => {
   let data = ''; req.on('data', c => data += c); req.on('end', async () => {
     res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
     if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization'); res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS'); res.statusCode = 200; return res.end(); }
-    const m = req.url.match(/\/calc-([a-z-]+)/); req.query = { calc: m ? m[1] : '' }; req.body = data ? JSON.parse(data) : {};
+    const m = req.url.match(/\/calc-([a-z0-9-]+)/); req.query = { calc: m ? m[1] : '' }; req.body = data ? JSON.parse(data) : {};
     const r = { setHeader: (k, v) => res.setHeader(k, v), status(c) { res.statusCode = c; return this; }, json(b) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(b)); }, end() { res.end(); } };
     await router(req, r);
   });

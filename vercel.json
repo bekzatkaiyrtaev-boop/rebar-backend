@@ -27,6 +27,14 @@
     {
       "source": "/api/calc-svai",
       "destination": "/api/calc?calc=svai"
+    },
+    {
+      "source": "/api/calc-peremychka-ugolok",
+      "destination": "/api/calc?calc=peremychka-ugolok"
+    },
+    {
+      "source": "/api/calc-peremychka-2ugolka",
+      "destination": "/api/calc?calc=peremychka-2ugolka"
     }
   ]
 }
