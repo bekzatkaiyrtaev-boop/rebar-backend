@@ -23,6 +23,10 @@
     {
       "source": "/api/calc-prodavlivanie-fundament",
       "destination": "/api/calc?calc=prodavlivanie-fundament"
+    },
+    {
+      "source": "/api/calc-svai",
+      "destination": "/api/calc?calc=svai"
     }
   ]
 }
