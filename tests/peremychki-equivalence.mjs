@@ -41,7 +41,9 @@ function bootClient(token) {
   const html = readLF(`${SITE}/peremychka-${PAGE}.html`);
   const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
   const js = html.match(/<script>\n([\s\S]*?)<\/script>/)[1]
-    + '\nreturn { applyFormState, calc, collectFormState, getReport: () => lastReportHTML, isGuest: () => IS_GUEST, printReport };\n';
+    + (PAGE === 'arochnaya'
+      ? '\nreturn { applyFormState: applyState, calc, collectFormState: collectState, getReport: () => lastReportHTML, isGuest: () => IS_GUEST, printReport: doPrint, fillPrintReport };\n'
+      : '\nreturn { applyFormState, calc, collectFormState, getReport: () => lastReportHTML, isGuest: () => IS_GUEST, printReport };\n');
   const { window: lwin, document } = parseHTML(body);
   fixSelectValue(lwin, document);
   const location = { href: `https://www.psdpro.kz/peremychka-${PAGE}.html`, search: '', hash: '', origin: 'https://www.psdpro.kz', pathname: `/peremychka-${PAGE}.html` };
@@ -57,6 +59,8 @@ function bootClient(token) {
 }
 
 const norm = (document) => document.body.innerHTML
+  .replace(/<br>(Лёгкий раствор таблицей|Этот материал в таблице|Для этого материала таблица|Такое сочетание)[^<]*/g, '')   // ошибки таблиц fk: при ошибках ввода страница показывает только свои (остальные — после исправления)
+  .replace(/;?\s*height: *0px/g, '')   // высота блока схемы — раскладка браузера (на сервере не считается)
   .replace(/display: *(?=["])/g, '').replace(/;\s*"/g, '"')
   .replace(/ style=""/g, '').replace(/ class=""/g, '').replace(/ title=""/g, '').replace(/ readonly=""/g, '').replace(/ disabled=""/g, '').replace(/ selected(="")?(?=[ >])/g, '')
   .replace(/<\/(rect|line|circle|ellipse|polyline|polygon|stop|use)>/g, '')
@@ -81,7 +85,17 @@ function scenario() {
   }
   if ('Lpr' in s) s.Lpr = pick([num(0, 400, 4300, 50), '1000', '1500', '2400', '3200']);
   if ('twall' in s) s.twall = PAGE === 'ugolok' ? pick(['100', '120', '140', num(0, 100, 142, 10)]) : pick(['120', '250', '380', num(0, 100, 510, 10)]);
-  if (rnd() < 0.1) { const ks = Object.keys(s).filter((k) => !opts[k]); const k = pick(ks); s[k] = pick(['', '-5', 'abc', '99999']); }
+  if (PAGE === 'arochnaya') {
+    s.m = rnd() < 0.8 ? 'gost' : 'direct';
+    const L = +pick([num(0, 600, 3600, 50), '1000', '1500', '2400', '3000']); s.inL = String(L);
+    s.inF = String(Math.round(L / 12 + rnd() * (L / 5 - L / 12)));
+    s.inH = pick([String(Math.round(L / (8 + rnd() * 10))), '380', '510', '250']);
+    s.inT = pick(['250', '380', '510', '640']); s.inHw = pick(['300', '800', '1800', '3000', '0']);
+    s.inQext = pick(['0', '0', num(0, 5, 60, 1)]); s.inGamma = pick(['16', '18', '19']);
+    s.inFk = pick(['2.85', num(0, 1.5, 8, 0.05)]);
+    if (s.inSpan === 'edge') { s.inPierW = pick(['400', '640', '900', '1200']); s.inPierH = pick(['0', '1000', '2000', '3000']); }
+  }
+  if (rnd() < 0.1) { const ks = Object.keys(s).filter((k) => !opts[k] && k !== 'm'); const k = pick(ks); s[k] = pick(['', '-5', 'abc', '99999']); }
   return s;
 }
 

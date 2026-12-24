@@ -18,27 +18,57 @@ function patch(from, to, count = 1) {
   if (parts.length - 1 !== count) throw new Error(`патч «${from.slice(0, 80)}»: найдено ${parts.length - 1}, ожидалось ${count}`);
   js = parts.join(to); n++;
 }
+const NL = '\n';
 
-// ── общее для страниц-перемычек ──
-// в конце страницы: ссылка ?d= / localStorage / первый расчёт — на сервере не нужны (расчёт идёт по запросу)
-patch('if(applyShareStateFromUrl()) saveFormState();\nelse loadFormState();\ncalc();\n', '\n');
-// применение состояния шлёт события change на каждое поле — расчёт при этом не запускаем (один расчёт в конце)
-patch("document.getElementById('inputsCard').addEventListener('input', calc);", "let SRV_APPLY = false;\ndocument.getElementById('inputsCard').addEventListener('input', () => { if (!SRV_APPLY) calc(); });");
-patch("document.getElementById('inputsCard').addEventListener('change', calc);", "document.getElementById('inputsCard').addEventListener('change', () => { if (!SRV_APPLY) calc(); });");
-// записка: дату и QR подставляет страница
-patch("const prDate = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});", "const prDate = '%%DATE%%';");
-patch('const prQr = generateQrDataUrl(qrShareUrl);', "const prQr = '%%QR_IMG%%';");
-
-// ── программный вход для сервера (внутри области видимости страницы) ──
-js += `
-return {
-  apply(state){ SRV_APPLY = true; try { applyFormState(state); } finally { SRV_APPLY = false; } },
-  calc(){ calc(); },
-  report(){ return lastReportHTML; },
-  ids: FORM_FIELD_IDS,
-  collect: collectFormState,
-};
-`;
+if (name === 'arochnaya') {
+  // инициализация: заполнение списков остаётся; слушатели, загрузка состояния и первый расчёт — на сервере не нужны
+  patch(['populate();',
+    "['geomCard'].forEach(id => {",
+    '  const c = document.getElementById(id);',
+    "  c.addEventListener('input',  () => { calc(); saveState(); });",
+    "  c.addEventListener('change', () => { calc(); saveState(); });",
+    '});',
+    '',
+    'loadState();',
+    'calc();',
+    ''].join(NL), 'populate();' + NL);
+  // применение состояния вызывает setMatMode → calc(): расчёт при этом не запускаем (один расчёт в конце)
+  patch(['function calc(){', '  const errors = [], notes = [];'].join(NL),
+    ['let SRV_APPLY = false;', 'function calc(){', '  if (SRV_APPLY) return;', '  const errors = [], notes = [];'].join(NL));
+  // подгонка высоты схемы — раскладка браузера, на сервере не нужна
+  patch('function syncSchemeHeight(){', 'function syncSchemeHeight(){ return;');
+  // записка: дату и QR подставляет страница
+  patch("const dateStr = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});", "const dateStr = '%%DATE%%';");
+  patch('const qr = makeQR(qrTarget.toString(), 110);', "const qr = '%%QR_IMG%%';");
+  js += NL + [
+    'return {',
+    '  apply(state){ SRV_APPLY = true; try { applyState(state); } finally { SRV_APPLY = false; } },',
+    '  calc(){ calc(); },',
+    '  report(){ return buildReport(); },',
+    '  ids: FIELDS,',
+    '  collect: collectState,',
+    '};', ''].join(NL);
+} else {
+  // ── уголок / два уголка ──
+  // в конце страницы: ссылка ?d= / localStorage / первый расчёт — на сервере не нужны (расчёт идёт по запросу)
+  patch(['if(applyShareStateFromUrl()) saveFormState();', 'else loadFormState();', 'calc();', ''].join(NL), NL);
+  // применение состояния шлёт события change на каждое поле — расчёт при этом не запускаем (один расчёт в конце)
+  patch("document.getElementById('inputsCard').addEventListener('input', calc);",
+    ['let SRV_APPLY = false;', "document.getElementById('inputsCard').addEventListener('input', () => { if (!SRV_APPLY) calc(); });"].join(NL));
+  patch("document.getElementById('inputsCard').addEventListener('change', calc);",
+    "document.getElementById('inputsCard').addEventListener('change', () => { if (!SRV_APPLY) calc(); });");
+  // записка: дату и QR подставляет страница
+  patch("const prDate = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});", "const prDate = '%%DATE%%';");
+  patch('const prQr = generateQrDataUrl(qrShareUrl);', "const prQr = '%%QR_IMG%%';");
+  js += NL + [
+    'return {',
+    '  apply(state){ SRV_APPLY = true; try { applyFormState(state); } finally { SRV_APPLY = false; } },',
+    '  calc(){ calc(); },',
+    '  report(){ return lastReportHTML; },',
+    '  ids: FORM_FIELD_IDS,',
+    '  collect: collectFormState,',
+    '};', ''].join(NL);
+}
 
 const out = `// api/_peremychka-${name}-core.js
 // АВТОГЕНЕРИРУЕТСЯ из tests/fixtures/peremychka-${name}.reference.html скриптом tools/gen-peremychki-core.mjs — руками не править.
