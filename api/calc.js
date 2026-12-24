@@ -8,6 +8,7 @@ import lentochny from './_calc-lentochny.js';
 import fundamentKolonna from './_calc-fundament-kolonna.js';
 import raschetKolonny from './_calc-raschet-kolonny.js';
 import prodavPerekrytie from './_calc-prodavlivanie-perekrytie.js';
+import prodavFundament from './_calc-prodavlivanie-fundament.js';
 import { applyCors } from './_cors.js';
 
 const CALCS = {
@@ -16,6 +17,7 @@ const CALCS = {
   'fundament-kolonna': fundamentKolonna,
   'raschet-kolonny': raschetKolonny,
   'prodavlivanie-perekrytie': prodavPerekrytie,
+  'prodavlivanie-fundament': prodavFundament,
 };
 
 export default async function handler(req, res) {
