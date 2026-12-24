@@ -9,9 +9,12 @@ import * as kStena from './_page-stena-kladka-sp-core.js';
 import * as kStolb from './_page-stolb-kladka-sp-core.js';
 import * as kVnecentr from './_page-stolb-kladka-vnecentr-core.js';
 import * as kProstenok from './_page-prostenok-kladka-core.js';
+import * as mSmyatie from './_page-mestnoe-smyatie-sp-core.js';
+import * as mEuro from './_page-mestnaya-prochnost-kladki-core.js';
 
 const MODS = { 'sneg-krovlya': sneg, 'veter-steny': vSteny, 'veter-shchit': vShchit, 'veter-krovlya': vKrovlya,
-  'stena-kladka-sp': kStena, 'stolb-kladka-sp': kStolb, 'stolb-kladka-vnecentr': kVnecentr, 'prostenok-kladka': kProstenok };
+  'stena-kladka-sp': kStena, 'stolb-kladka-sp': kStolb, 'stolb-kladka-vnecentr': kVnecentr, 'prostenok-kladka': kProstenok,
+  'mestnoe-smyatie-sp': mSmyatie, 'mestnaya-prochnost-kladki': mEuro };
 const BOOT = Object.fromEntries(Object.entries(MODS).map(([k, m]) => [k, m.bootPage]));
 export const PAGES = Object.keys(BOOT);
 // skip — элементы, которые страница перерисовывает сама (схемы по вводу): серверу их отдавать не нужно;
@@ -24,6 +27,8 @@ const CFG = {
   'stena-kladka-sp': { abs: ['validationBanner', 'printBtn'], fieldClass: true },
   'stolb-kladka-sp': { abs: ['validationBanner', 'printBtn'], fieldClass: true },
   'stolb-kladka-vnecentr': { abs: ['validationBanner', 'printBtn'], fieldClass: true },
+  'mestnoe-smyatie-sp': { skip: /^(smPlan|smPickName)$/, abs: ['validationBanner', 'printBtn'], fieldClass: true },
+  'mestnaya-prochnost-kladki': { abs: ['errNote', 'validationBanner'], fieldClass: true },
   'prostenok-kladka': { abs: ['errNote', 'resBox', 'verdict', 'detail', 'checks', 'warnNote', 'steps', 'reinfInfo'], fieldClass: true },
 };
 

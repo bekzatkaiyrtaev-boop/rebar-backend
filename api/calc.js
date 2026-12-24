@@ -33,6 +33,8 @@ const CALCS = {
   'stolb-kladka-sp': makePage('stolb-kladka-sp'),
   'stolb-kladka-vnecentr': makePage('stolb-kladka-vnecentr'),
   'prostenok-kladka': makePage('prostenok-kladka'),
+  'mestnoe-smyatie-sp': makePage('mestnoe-smyatie-sp'),
+  'mestnaya-prochnost-kladki': makePage('mestnaya-prochnost-kladki'),
 };
 
 export default async function handler(req, res) {

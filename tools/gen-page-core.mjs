@@ -12,7 +12,9 @@ const html = read(`../tests/fixtures/${name}.reference.html`);
 const scripts = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const withCalc = scripts.filter((x) => x.includes('function calc(){'));
 if (withCalc.length !== 1) throw new Error('ожидался один скрипт с calc(), найдено ' + withCalc.length);
-let js = withCalc[0];
+// у «Местной прочности» (Еврокод) записка — во втором скрипте страницы (общая область видимости), на сервере он нужен
+const JOIN_ALL = ['mestnaya-prochnost-kladki'];
+let js = JOIN_ALL.includes(name) ? scripts.join('\n') : withCalc[0];
 const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
 let n = 0;
 function patch(from, to, count = 1) {
@@ -54,9 +56,18 @@ if (name === 'sneg-krovlya') {
   patch("${new Date().toLocaleDateString('ru-RU')}", '%%DATE%%');
   patch('${makeQR(url, 110)}', '%%QR_IMG%%');
   patch('${url}</div>', '%%QR_URL%%</div>');
+} else if (name === 'mestnoe-smyatie-sp') {
+  patch('if (applyShareStateFromUrl()) saveFormState(); else loadFormState();' + NL, '');
+  patch(['});', 'calc();', ''].join(NL), '});' + NL);
+  patch("const dateStr = new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });", "const dateStr = '%%DATE%%';");
+  patch('const qr = generateQrDataUrl(buildShareUrl());', "const qr = '%%QR_IMG%%';");
+} else if (name === 'mestnaya-prochnost-kladki') {
+  patch(['// Ссылка из QR (?d=…) приоритетнее сохранённого в браузере состояния', 'if (loadStateFromUrl()) saveState(); else loadState();', 'calc();', ''].join(NL), '');
+  patch('const dateStr = ' + DATE_RU + ';', "const dateStr = '%%DATE%%';");
+  patch('const qr = generateQrDataUrl(shareUrl);', "const qr = '%%QR_IMG%%';");
 } else throw new Error('неизвестная страница: ' + name);
 
-const formKind = name === 'stena-kladka-sp' || name === 'stolb-kladka-sp' || name === 'stolb-kladka-vnecentr';
+const formKind = ['stena-kladka-sp', 'stolb-kladka-sp', 'stolb-kladka-vnecentr', 'mestnoe-smyatie-sp'].includes(name);
 
 // id элементов, в которые пишет calc() (их состояние сервер отдаёт «абсолютно», а не только разницей с исходным)
 const calcStart = js.indexOf('function calc(){');
@@ -77,6 +88,19 @@ if (name === 'prostenok-kladka') {
     "  report(){ if (!LAST) return ''; document.getElementById('printReport').innerHTML = ''; doPrint(); return document.getElementById('printReport').innerHTML; },",
     '  extras(){ return { resultsOk: !!LAST }; },',
     '  ids: FIELDS.concat(CHECKS),',
+    '  collect(){ return collectState(); },',
+    '};', ''].join(NL);
+} else if (name === 'mestnaya-prochnost-kladki') {
+  js += NL + [
+    'return {',
+    '  apply(state){',
+    '    SRV_APPLY = true;',
+    '    try { applyState(state); } finally { SRV_APPLY = false; }',
+    '  },',
+    '  calc(){ calc(); },',
+    "  report(){ return LAST_RES ? buildReport() : ''; },",
+    '  extras(){ return { resultsOk: !!LAST_RES }; },',
+    '  ids: FIELDS,',
     '  collect(){ return collectState(); },',
     '};', ''].join(NL);
 } else if (formKind) {
