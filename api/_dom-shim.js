@@ -21,5 +21,7 @@ export function fixSelectValue(window, document) {
   });
   const chosen = (sel) => { const opts = [...sel.querySelectorAll('option')]; return opts.find((o) => o.hasAttribute('selected')) || opts[0]; };
   if (!('selectedOptions' in proto)) Object.defineProperty(proto, 'selectedOptions', { configurable: true, get() { const o = chosen(this); return o ? [o] : []; } });
+  const tproto = Object.getPrototypeOf(document.createElement('table'));
+  if (!('rows' in tproto)) Object.defineProperty(tproto, 'rows', { configurable: true, get() { return [...this.querySelectorAll('tr')].filter((r) => r.closest('table') === this); } });
   if (!('selectedIndex' in proto)) Object.defineProperty(proto, 'selectedIndex', { configurable: true, get() { const o = chosen(this); return o ? [...this.querySelectorAll('option')].indexOf(o) : -1; } });
 }

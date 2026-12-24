@@ -11,6 +11,7 @@ import prodavPerekrytie from './_calc-prodavlivanie-perekrytie.js';
 import prodavFundament from './_calc-prodavlivanie-fundament.js';
 import svai from './_calc-svai.js';
 import { makeHandler as makePeremychka } from './_calc-peremychki.js';
+import { makeHandler as makePage } from './_calc-pages.js';
 import { applyCors } from './_cors.js';
 
 const CALCS = {
@@ -24,6 +25,10 @@ const CALCS = {
   'peremychka-ugolok': makePeremychka('ugolok'),
   'peremychka-2ugolka': makePeremychka('2ugolka'),
   'peremychka-arochnaya': makePeremychka('arochnaya'),
+  'sneg-krovlya': makePage('sneg-krovlya'),
+  'veter-steny': makePage('veter-steny'),
+  'veter-shchit': makePage('veter-shchit'),
+  'veter-krovlya': makePage('veter-krovlya'),
 };
 
 export default async function handler(req, res) {

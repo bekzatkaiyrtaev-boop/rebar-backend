@@ -1,0 +1,98 @@
+// tools/gen-page-core.mjs <имя>     (имя: sneg-krovlya | veter-krovlya | veter-steny | veter-shchit)
+// Генерирует api/_page-<имя>-core.js из ЭТАЛОНА страницы (tests/fixtures/<имя>.reference.html): разметка и ВЕСЬ скрипт страницы
+// (формулы, таблицы, схемы, записка) выполняются на сервере в linkedom. Ответ — правки DOM (см. api/_page-run.js).
+// Правки — только здесь (патчи) или в эталоне, затем перегенерировать:   node tools/gen-page-core.mjs sneg-krovlya
+import fs from 'fs';
+
+const name = process.argv[2];
+const CRLF = String.fromCharCode(13, 10);
+const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8').split(CRLF).join('\n');
+const html = read(`../tests/fixtures/${name}.reference.html`);
+const scripts = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
+if (scripts.length !== 1) throw new Error('ожидался один встроенный скрипт, найдено ' + scripts.length);
+let js = scripts[0];
+const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
+let n = 0;
+function patch(from, to, count = 1) {
+  const parts = js.split(from);
+  if (parts.length - 1 !== count) throw new Error(`патч «${from.slice(0, 80)}»: найдено ${parts.length - 1}, ожидалось ${count}`);
+  js = parts.join(to); n++;
+}
+const NL = '\n';
+
+// ── общее ──
+// применение состояния шлёт события change на каждое поле — расчёт при этом не запускаем (один расчёт в конце)
+patch('function calc(){', ['let SRV_APPLY = false;', 'function calc(){', '  if (SRV_APPLY) return;'].join(NL));
+// в конце страницы: ссылка ?d= / localStorage / загрузка городов (сеть) — на сервере не нужны (город приходит в запросе)
+if (name === 'sneg-krovlya') {
+  const tail = ['syncCaseFields();', '_savedCityName = loadFormState();', 'loadCities();', ''].join(NL);
+  patch(tail, '');
+} else {
+  const i = js.indexOf('// Ссылка из QR-кода (?d=...)');
+  if (i < 0) throw new Error('нет маркера хвоста');
+  js = js.slice(0, i) + NL; n++;
+  // записка: дату и QR подставляет страница
+  patch("const prDate = new Date().toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});", "const prDate = '%%DATE%%';");
+  patch('const prQr = generateQrDataUrl(prShareUrl);', "const prQr = '%%QR_IMG%%';");
+}
+// id элементов, в которые пишет calc() (их состояние сервер отдаёт «абсолютно», а не только разницей с исходным)
+const calcStart = js.indexOf('function calc(){');
+const calcEnd = (() => { const i = js.indexOf(NL + '}' + NL, calcStart); return i < 0 ? js.length : i + 3; })();
+const calcBody = js.slice(calcStart, calcEnd);
+const WRITE = new Set();
+for (const m of calcBody.matchAll(/getElementById\('([A-Za-z0-9_-]+)'\)\.(?:innerHTML|textContent|className|title|value|checked|style\.[a-zA-Z]+|classList\.(?:add|remove|toggle))\s*(?:=[^=]|\()/g)) WRITE.add(m[1]);
+// программный вход для сервера (внутри области видимости страницы)
+js += NL + [
+  'return {',
+  '  apply(state, city){',
+  '    SRV_APPLY = true;',
+  '    try {',
+  '      window._currentCity = city || null;',
+  "      const ci = document.getElementById('cityInput'); if (ci) ci.value = city ? city.name : '';",
+  '      FORM_FIELD_IDS.forEach(id => {',
+  '        if (!(id in state)) return;',
+  '        const el = document.getElementById(id); if (!el) return;',
+  "        if (el.type === 'checkbox') el.checked = !!state[id]; else el.value = state[id];",
+  "        el.dispatchEvent(new Event('change', {bubbles:true}));",
+  '      });',
+  '    } finally { SRV_APPLY = false; }',
+  '  },',
+  '  calc(){ calc(); },',
+  "  report(){ return typeof lastReportHTML === 'string' ? lastReportHTML : ''; },",
+  '  extras(){ return { resultsOk: !!window._resultsOk }; },',
+  '  ids: FORM_FIELD_IDS,',
+  '  collect(){',
+  '    const s = {};',
+  '    FORM_FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (!el) return; s[id] = (el.type === "checkbox") ? el.checked : el.value; });',
+  '    return s;',
+  '  },',
+  '};', ''].join(NL);
+
+const out = `// api/_page-${name}-core.js
+// АВТОГЕНЕРИРУЕТСЯ из tests/fixtures/${name}.reference.html скриптом tools/gen-page-core.mjs — руками не править.
+// Расчёт: разметка и скрипт страницы выполняются на сервере (linkedom).
+import { parseHTML } from 'linkedom';
+import { fixSelectValue } from './_dom-shim.js';
+
+const BODY_HTML = ${JSON.stringify(body)};
+const PAGE_SCRIPT = ${JSON.stringify(js)};
+const PAGE_URL = 'https://www.psdpro.kz/${name}.html';
+export const WRITE_IDS = ${JSON.stringify([...WRITE])};
+
+const compiled = new Function('window', 'document', 'localStorage', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'Event', 'console', 'URL', 'URLSearchParams', 'btoa', 'atob', 'navigator', 'QRCode', 'fetch', 'location', 'alert', 'unescape', PAGE_SCRIPT);
+
+// Новая страница (документ) на каждый запрос. У linkedom «window» общий между документами — странице отдаём свой простой объект.
+export function bootPage() {
+  const { window: lwin, document } = parseHTML(BODY_HTML);
+  fixSelectValue(lwin, document);
+  const location = { href: PAGE_URL, search: '', hash: '', origin: 'https://www.psdpro.kz', pathname: '/${name}.html' };
+  const window = { document, location, print() {}, addEventListener() {}, removeEventListener() {}, innerWidth: 1200, innerHeight: 900 };
+  const noop = () => 0;
+  const api = compiled(window, document, { getItem() { return null; }, setItem() {} }, noop, noop, noop, lwin.Event, { log() {}, warn() {}, error() {} },
+    URL, URLSearchParams, (s) => Buffer.from(String(s), 'binary').toString('base64'), (s) => Buffer.from(String(s), 'base64').toString('binary'), {}, undefined,
+    () => Promise.reject(new Error('offline')), location, noop, unescape);
+  return { api, document, window };
+}
+`;
+fs.writeFileSync(new URL(`../api/_page-${name}-core.js`, import.meta.url), out);
+console.log(`сгенерировано: api/_page-${name}-core.js, патчей: ${n}, размер ${(out.length / 1024).toFixed(0)} КБ`);
