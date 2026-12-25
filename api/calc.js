@@ -10,6 +10,7 @@ import raschetKolonny from './_calc-raschet-kolonny.js';
 import prodavPerekrytie from './_calc-prodavlivanie-perekrytie.js';
 import prodavFundament from './_calc-prodavlivanie-fundament.js';
 import svai from './_calc-svai.js';
+import peregorodka from './_calc-peregorodka.js';
 import { makeHandler as makePeremychka } from './_calc-peremychki.js';
 import { makeHandler as makePage } from './_calc-pages.js';
 import { applyCors } from './_cors.js';
@@ -22,6 +23,7 @@ const CALCS = {
   'prodavlivanie-perekrytie': prodavPerekrytie,
   'prodavlivanie-fundament': prodavFundament,
   'svai': svai,
+  'peregorodka': peregorodka,
   'peremychka-ugolok': makePeremychka('ugolok'),
   'peremychka-2ugolka': makePeremychka('2ugolka'),
   'peremychka-arochnaya': makePeremychka('arochnaya'),
