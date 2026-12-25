@@ -79,6 +79,10 @@
     {
       "source": "/api/calc-mestnaya-prochnost-kladki",
       "destination": "/api/calc?calc=mestnaya-prochnost-kladki"
+    },
+    {
+      "source": "/api/calc-peregorodka",
+      "destination": "/api/calc?calc=peregorodka"
     }
   ]
 }
